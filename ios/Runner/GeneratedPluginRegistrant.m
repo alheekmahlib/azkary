@@ -12,34 +12,10 @@
 @import awesome_notifications;
 #endif
 
-#if __has_include(<awesome_notifications_core/AwesomeNotificationsCorePlugin.h>)
-#import <awesome_notifications_core/AwesomeNotificationsCorePlugin.h>
-#else
-@import awesome_notifications_core;
-#endif
-
 #if __has_include(<clipboard/ClipboardPlugin.h>)
 #import <clipboard/ClipboardPlugin.h>
 #else
 @import clipboard;
-#endif
-
-#if __has_include(<device_info_plus/FPPDeviceInfoPlusPlugin.h>)
-#import <device_info_plus/FPPDeviceInfoPlusPlugin.h>
-#else
-@import device_info_plus;
-#endif
-
-#if __has_include(<flutter_timezone/FlutterTimezonePlugin.h>)
-#import <flutter_timezone/FlutterTimezonePlugin.h>
-#else
-@import flutter_timezone;
-#endif
-
-#if __has_include(<image_gallery_saver_plus/ImageGallerySaverPlusPlugin.h>)
-#import <image_gallery_saver_plus/ImageGallerySaverPlusPlugin.h>
-#else
-@import image_gallery_saver_plus;
 #endif
 
 #if __has_include(<image_picker_ios/FLTImagePickerPlugin.h>)
@@ -100,11 +76,7 @@
 
 + (void)registerWithRegistry:(NSObject<FlutterPluginRegistry>*)registry {
   [AwesomeNotificationsPlugin registerWithRegistrar:[registry registrarForPlugin:@"AwesomeNotificationsPlugin"]];
-  [AwesomeNotificationsCorePlugin registerWithRegistrar:[registry registrarForPlugin:@"AwesomeNotificationsCorePlugin"]];
   [ClipboardPlugin registerWithRegistrar:[registry registrarForPlugin:@"ClipboardPlugin"]];
-  [FPPDeviceInfoPlusPlugin registerWithRegistrar:[registry registrarForPlugin:@"FPPDeviceInfoPlusPlugin"]];
-  [FlutterTimezonePlugin registerWithRegistrar:[registry registrarForPlugin:@"FlutterTimezonePlugin"]];
-  [ImageGallerySaverPlusPlugin registerWithRegistrar:[registry registrarForPlugin:@"ImageGallerySaverPlusPlugin"]];
   [FLTImagePickerPlugin registerWithRegistrar:[registry registrarForPlugin:@"FLTImagePickerPlugin"]];
   [InAppReviewPlugin registerWithRegistrar:[registry registrarForPlugin:@"InAppReviewPlugin"]];
   [FPPPackageInfoPlusPlugin registerWithRegistrar:[registry registrarForPlugin:@"FPPPackageInfoPlusPlugin"]];

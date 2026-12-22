@@ -1,7 +1,9 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:desktop_window/desktop_window.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
@@ -26,7 +28,14 @@ void main() async {
   await GetStorage.init();
 
   // تهيئة الإشعارات / Initialize notifications
-  await init();
+  // لا يمنع فشلها فتح التطبيق / A failure here must not block launch
+  try {
+    await init();
+  } catch (e) {
+    log('Notifications init failed: $e', name: 'main');
+  }
+
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
   // تسجيل المتحكمات العامة (تُستخدم قبل أي مسار وأثناء دورة حياة التطبيق)
   // Register global controllers (used before any route and across app lifecycle)
@@ -54,10 +63,9 @@ Future<void> windowSize() async {
 // تهيئة الإشعارات / Initialize notifications
 Future<void> init() async {
   // تهيئة Awesome Notifications / Initialize Awesome Notifications
-  notify.NotifyHelper.initAwesomeNotifications();
+  await notify.NotifyHelper.initAwesomeNotifications();
 
-  // تهيئة المستمعين والأذونات / Initialize listeners and permissions
-  final notifyHelper = notify.NotifyHelper();
-  notifyHelper.setNotificationsListeners();
-  await notifyHelper.requistPermissions();
+  // الإذن يُطلب عند تفعيل أول تذكير، لا عند الإقلاع
+  // Permission is requested when the first reminder is enabled, not at launch
+  await notify.NotifyHelper().setNotificationsListeners();
 }

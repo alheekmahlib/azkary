@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'reminder_model.dart';
-import '../../core/widgets/widgets.dart';
+import '../../core/services/notification_ids.dart';
 import '../../core/services/notifications_helper.dart';
 
 /// ReminderController - تحكم في التذكيرات والإشعارات المجدولة
@@ -16,13 +16,17 @@ import '../../core/services/notifications_helper.dart';
 /// منطق التذكيرات المستخرج من AzkaryController لفصل المسؤوليات.
 /// Reminders logic extracted from AzkaryController for separation of concerns.
 class ReminderController extends GetxController {
+  ReminderController({ReminderNotifications? notifications})
+      : _notifications = notifications ?? NotifyHelper();
+
+  final ReminderNotifications _notifications;
+
   static ReminderController get instance =>
       Get.isRegistered<ReminderController>()
           ? Get.find<ReminderController>()
           : Get.put(ReminderController());
 
   // المتغيرات التفاعلية للتذكيرات / Reactive reminder variables
-  final Rx<TimeOfDay?> changedTimeOfDay = Rx<TimeOfDay?>(null);
   final RxBool isReminderEnabled = false.obs;
   final Rx<Time> time = Time(hour: 11, minute: 30, second: 20).obs;
   final RxBool iosStyle = true.obs;
@@ -31,12 +35,12 @@ class ReminderController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    loadReminders();
+    unawaited(loadReminders().then((_) => syncSchedules()));
     log('ReminderController initialized', name: 'ReminderController');
   }
 
   /// تحميل التذكيرات / Load reminders
-  void loadReminders() async {
+  Future<void> loadReminders() async {
     try {
       List<Reminder> loadedReminders = await ReminderStorage.loadReminders();
       reminders.value = loadedReminders;
@@ -46,68 +50,45 @@ class ReminderController extends GetxController {
     }
   }
 
-  /// عرض منتقي الوقت / Show time picker
-  Future<bool> showTimePicker(BuildContext context, Reminder reminder) async {
-    bool isConfirmed = false;
-    Time initialTime = time.value;
-    TimeOfDay initialTimeOfDay =
-        TimeOfDay(hour: initialTime.hour, minute: initialTime.minute);
-
+  /// مطابقة الجداول مع التذكيرات المحفوظة عند كل تشغيل
+  /// Match schedules to the stored reminders on every launch
+  ///
+  /// تُلغى جداول الإصدارات القديمة مرة واحدة لأن أرقامها ومواعيدها غير صالحة.
+  /// Schedules from old releases are cancelled once: their ids and dates are wrong.
+  Future<void> syncSchedules() async {
     try {
-      await Navigator.of(context).push(
-        showPicker(
-          context: context,
-          value: time.value,
-          onChange: (selectedTime) {
-            changedTimeOfDay.value = selectedTime;
-            log('Time changed: ${changedTimeOfDay.value}',
-                name: 'ReminderController');
-          },
-          accentColor: Theme.of(context).colorScheme.surface,
-          okText: 'ok'.tr,
-          okStyle: TextStyle(
-            fontFamily: 'kufi',
-            fontSize: 14,
-            color: Theme.of(context).colorScheme.surface,
-          ),
-          cancelText: 'cancel'.tr,
-          cancelStyle: TextStyle(
-              fontFamily: 'kufi',
-              fontSize: 14,
-              color: Theme.of(context).colorScheme.surface),
-          themeData: ThemeData(
-            cardColor: Theme.of(context).colorScheme.surface,
-          ),
-        ),
-      );
-
-      if (changedTimeOfDay.value != null &&
-          changedTimeOfDay.value != initialTimeOfDay) {
-        final int hour = changedTimeOfDay.value!.hour;
-        final int minute = changedTimeOfDay.value!.minute;
-        // تحديث وقت التذكير
-        // Update reminder time
-        reminder.time = Time(hour: hour, minute: minute);
-
-        // جدولة الإشعار للتذكير
-        // Schedule notification for reminder
-        await _scheduleReminderNotification(reminder);
-
-        // تأكيد تحديد الوقت
-        // Confirm time selection
-        isConfirmed = true;
-
-        // تحديث واجهة المستخدم
-        // Update UI
-        update(['main_screen']);
-
-        log('Reminder time updated: $hour:$minute', name: 'ReminderController');
+      if (!ReminderStorage.legacySchedulesCleared) {
+        await _notifications.cancelAllSchedules();
+        await ReminderStorage.markLegacySchedulesCleared();
+      }
+      if (!await _notifications.isAllowed()) return;
+      for (final reminder in reminders.where((r) => r.isEnabled).toList()) {
+        await _schedule(reminder);
       }
     } catch (e) {
-      log('Error showing time picker: $e', name: 'ReminderController');
+      log('Error syncing schedules: $e', name: 'ReminderController');
     }
+  }
 
-    return isConfirmed;
+  /// عرض منتقي الوقت، ويعيد null عند الإلغاء / Show time picker; null when cancelled
+  Future<TimeOfDay?> pickTime(BuildContext context, Reminder reminder) async {
+    TimeOfDay? picked;
+    final color = Theme.of(context).colorScheme.surface;
+    final style = TextStyle(fontFamily: 'kufi', fontSize: 14, color: color);
+    await Navigator.of(context).push(
+      showPicker(
+        context: context,
+        value: reminder.time,
+        onChange: (selectedTime) => picked = selectedTime,
+        accentColor: color,
+        okText: 'ok'.tr,
+        okStyle: style,
+        cancelText: 'cancel'.tr,
+        cancelStyle: style,
+        themeData: ThemeData(cardColor: color),
+      ),
+    );
+    return picked;
   }
 
   /// إضافة تذكير جديد / Add new reminder
@@ -118,7 +99,7 @@ class ReminderController extends GetxController {
       Time currentTime = Time(hour: now.hour, minute: now.minute);
 
       reminders.add(Reminder(
-          id: reminders.length,
+          id: reminders.fold(-1, (max, r) => r.id > max ? r.id : max) + 1,
           isEnabled: false,
           time: currentTime,
           name: reminderName));
@@ -131,36 +112,13 @@ class ReminderController extends GetxController {
     }
   }
 
-  /// حذف تذكير / Delete reminder
-  Future<void> deleteReminder(BuildContext context, int index) async {
-    try {
-      // إلغاء الإشعار المجدول
-      // Cancel scheduled notification
-      await _cancelReminderNotification(reminders[index].id);
-
-      // حذف التذكير
-      // Delete reminder
-      await ReminderStorage.deleteReminder(index).then((value) =>
-          customSnackBar(
-              context, 'deletedReminder'.tr));
-
-      // تحديث قائمة التذكيرات
-      // Update reminders list
-      reminders.removeAt(index);
-
-      // تحديث معرفات التذكيرات
-      // Update reminder IDs
-      for (int i = index; i < reminders.length; i++) {
-        reminders[i].id = i;
-      }
-
-      // حفظ قائمة التذكيرات المحدثة
-      // Save updated reminders list
-      await ReminderStorage.saveReminders(reminders);
-      log('Reminder deleted at index: $index', name: 'ReminderController');
-    } catch (e) {
-      log('Error deleting reminder: $e', name: 'ReminderController');
-    }
+  /// حذف تذكير وإلغاء إشعاره، ورقم كل تذكير آخر يبقى ثابتاً
+  /// Delete a reminder and its schedule; every other reminder keeps its id
+  Future<void> deleteReminder(int index) async {
+    if (index < 0 || index >= reminders.length) return;
+    final reminder = reminders.removeAt(index);
+    await ReminderStorage.saveReminders(reminders);
+    await _cancel(reminder);
   }
 
   /// تغيير الوقت / Change time
@@ -170,71 +128,66 @@ class ReminderController extends GetxController {
         name: 'ReminderController');
   }
 
-  /// تحديث اسم تذكير وحفظه ثم تحديث الواجهة
-  /// Update a reminder's name, persist, then refresh the UI
+  /// تحديث اسم تذكير، ونص إشعاره إن كان مفعّلاً
+  /// Rename a reminder, and its notification text when enabled
   Future<void> updateReminderName(int index, String name) async {
     if (index < 0 || index >= reminders.length) return;
-    reminders[index].name = name;
-    await ReminderStorage.saveReminders(reminders);
-    update(['main_screen']);
+    final reminder = reminders[index]..name = name;
+    await _save();
+    if (reminder.isEnabled) await _schedule(reminder);
   }
 
-  /// تبديل تفعيل تذكير وحفظه ثم تحديث الواجهة
-  /// Toggle a reminder's enabled flag, persist, then refresh the UI
-  Future<void> toggleReminder(int index, bool value) async {
-    if (index < 0 || index >= reminders.length) return;
-    reminders[index].isEnabled = value;
-    await ReminderStorage.saveReminders(reminders);
-    update(['main_screen']);
-  }
-
-  /// جدولة إشعار التذكير / Schedule reminder notification
-  Future<void> _scheduleReminderNotification(Reminder reminder) async {
+  /// طلب إذن الإشعارات عند تفعيل تذكير فقط / Ask only when enabling a reminder
+  Future<bool> requestPermission() async {
     try {
-      final notifyHelper = NotifyHelper();
-
-      // إنشاء وقت الجدولة
-      // Create scheduled time
-      final now = DateTime.now();
-      final scheduledTime = DateTime(
-        now.year,
-        now.month,
-        now.day,
-        reminder.time.hour,
-        reminder.time.minute,
-      );
-
-      // إذا كان الوقت المحدد قد مضى اليوم، جدوله للغد
-      // If the scheduled time has passed today, schedule for tomorrow
-      final finalScheduledTime = scheduledTime.isBefore(now)
-          ? scheduledTime.add(const Duration(days: 1))
-          : scheduledTime;
-
-      await notifyHelper.scheduleReminderNotification(
-        reminderId: reminder.id,
-        reminderName: reminder.name,
-        scheduledTime: finalScheduledTime,
-        isRepeating: true, // تكرار يومي / Daily repeat
-      );
-
-      log('Notification scheduled for reminder ${reminder.id} at ${reminder.time.hour}:${reminder.time.minute}',
-          name: 'ReminderController');
+      return await _notifications.requestPermission();
     } catch (e) {
-      log('Error scheduling reminder notification: $e',
-          name: 'ReminderController');
+      log('Error requesting permission: $e', name: 'ReminderController');
+      return false;
     }
   }
 
-  /// إلغاء إشعار التذكير / Cancel reminder notification
-  Future<void> _cancelReminderNotification(int reminderId) async {
+  /// تفعيل تذكير يومياً في وقت محدد / Enable a reminder daily at a given time
+  Future<void> enableReminder(Reminder reminder, TimeOfDay at) async {
+    reminder
+      ..time = Time(hour: at.hour, minute: at.minute)
+      ..isEnabled = true;
+    await _save();
+    await _schedule(reminder);
+  }
+
+  /// إيقاف تذكير وإلغاء إشعاره / Disable a reminder and cancel its schedule
+  Future<void> disableReminder(Reminder reminder) async {
+    reminder.isEnabled = false;
+    await _save();
+    await _cancel(reminder);
+  }
+
+  Future<void> _save() async {
+    await ReminderStorage.saveReminders(reminders);
+    reminders.refresh();
+    update(['main_screen']);
+  }
+
+  Future<void> _schedule(Reminder reminder) async {
     try {
-      final notifyHelper = NotifyHelper();
-      await notifyHelper.cancelNotification(reminderId);
-      log('Notification cancelled for reminder $reminderId',
-          name: 'ReminderController');
+      await _notifications.scheduleDaily(
+        notificationId: NotificationIds.reminder(reminder.id),
+        name: reminder.name,
+        hour: reminder.time.hour,
+        minute: reminder.time.minute,
+      );
     } catch (e) {
-      log('Error cancelling reminder notification: $e',
-          name: 'ReminderController');
+      log('Error scheduling reminder: $e', name: 'ReminderController');
+    }
+  }
+
+  Future<void> _cancel(Reminder reminder) async {
+    try {
+      await _notifications
+          .cancelNotification(NotificationIds.reminder(reminder.id));
+    } catch (e) {
+      log('Error cancelling reminder: $e', name: 'ReminderController');
     }
   }
 }

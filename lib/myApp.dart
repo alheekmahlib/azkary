@@ -22,10 +22,22 @@ class MyApp extends StatelessWidget {
   }) : super(key: key);
   final ThemeData theme;
 
+  // تُنشأ مرة واحدة حتى لا تُعاد طبقة التنبيهات مع كل بناء
+  // Created once so the toast layer is not rebuilt with every build
+  static final TransitionBuilder _toastBuilder = BotToastInit();
+
+  /// أيقونات شريط الحالة تتباين مع خلفية الشاشة / Status icons contrast the page
+  static SystemUiOverlayStyle _overlayStyle(BuildContext context) {
+    final background = Theme.of(context).colorScheme.primaryContainer;
+    final base =
+        ThemeData.estimateBrightnessForColor(background) == Brightness.dark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark;
+    return base.copyWith(statusBarColor: Colors.transparent);
+  }
+
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: []);
-
     return ScreenUtilInit(
       designSize: const Size(360, 690),
       minTextAdapt: true,
@@ -60,9 +72,12 @@ class MyApp extends StatelessWidget {
             themeMode: themeController.currentThemeId.value == 'dark'
                 ? ThemeMode.dark
                 : ThemeMode.light,
-            builder: BotToastInit(),
+            builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+              value: _overlayStyle(context),
+              child: _toastBuilder(context, child),
+            ),
             navigatorObservers: [BotToastNavigatorObserver()],
-            initialRoute: AppRoutes.splash,
+            initialRoute: AppRoutes.home,
             getPages: AppPages.pages,
           );
         });

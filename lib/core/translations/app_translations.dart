@@ -93,6 +93,8 @@ class AppTranslations extends Translations {
           'addBookmark': 'تم إضافة الفاصلة',
           'deletedBookmark': 'تم حذف الفاصلة!',
           'deletedReminder': 'تم حذف التذكير!',
+          'notificationsDenied':
+              'الإشعارات موقوفة. اسمح بها من إعدادات الجهاز ثم فعّل التذكير.',
           'fillAllFields': 'يرجى ملء جميع الخانات!',
           'version': 'الإصدار',
           'share': 'شارك التطبيق',
@@ -247,6 +249,8 @@ class AppTranslations extends Translations {
           'addBookmark': 'Bookmark added!',
           'deletedBookmark': 'Bookmark deleted!',
           'deletedReminder': 'Reminder deleted!',
+          'notificationsDenied':
+              'Notifications are off. Allow them in your device settings, then turn the reminder on.',
           'fillAllFields': 'Please fill in the fields!',
           'version': 'Version',
           'share': 'Share The App',
@@ -401,6 +405,8 @@ class AppTranslations extends Translations {
           'addBookmark': '¡Marcador añadido!',
           'deletedBookmark': '¡Marcador eliminado!',
           'deletedReminder': '¡Recordatorio eliminado!',
+          'notificationsDenied':
+              'Las notificaciones están desactivadas. Permítelas en los ajustes del dispositivo y activa el recordatorio.',
           'fillAllFields': '¡Por favor complete los campos!',
           'version': 'Versión',
           'share': 'Comparte la aplicación',
@@ -425,7 +431,7 @@ class AppTranslations extends Translations {
           'aboutApp': 'Acerca de la aplicación',
           'readMore': 'Leer más',
           'readLess': 'Leer menos',
-          'ok': 'Cancelar',
+          'ok': 'Aceptar',
           'cancel': 'Cancelar',
           'searchToSurah': 'Buscar a Sura',
           'addReminder': 'Agregar nuevo recordatorio',

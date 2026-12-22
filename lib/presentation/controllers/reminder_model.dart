@@ -39,6 +39,14 @@ class Reminder {
 class ReminderStorage {
   static final GetStorage _box = GetStorage();
   static const String _storageKey = 'reminders';
+  static const String _legacyClearedKey = 'reminders_legacy_schedules_cleared';
+
+  /// هل أُلغيت جداول الإصدارات حتى 1.0.13؟ / Were pre-2.0 schedules cancelled?
+  static bool get legacySchedulesCleared =>
+      _box.read<bool>(_legacyClearedKey) ?? false;
+
+  static Future<void> markLegacySchedulesCleared() =>
+      _box.write(_legacyClearedKey, true);
 
   static Future<void> saveReminders(List<Reminder> reminders) async {
     await _box.write(
@@ -52,11 +60,5 @@ class ReminderStorage {
         .cast<Map<String, dynamic>>()
         .map((r) => Reminder.fromJson(r))
         .toList();
-  }
-
-  static Future<void> deleteReminder(int id) async {
-    List<Reminder> reminders = await loadReminders();
-    reminders.removeWhere((r) => r.id == id);
-    await saveReminders(reminders);
   }
 }

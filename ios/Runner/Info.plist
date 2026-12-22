@@ -30,6 +30,27 @@
 	<string>نحتاج للوصول إلى مكتبة الصور لإرفاق صور أو مقاطع فيديو بملاحظاتك عندما تشاركنا رأيك أو تبلغ عن مشكلة</string>
 	<key>NSUserNotificationsUsageDescription</key>
 	<string>نحتاج لإذن الإشعارات لتذكيرك بالأذكار في الأوقات المحددة</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>FlutterSceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

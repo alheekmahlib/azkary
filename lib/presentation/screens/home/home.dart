@@ -22,6 +22,7 @@ import '../../../core/widgets/style.dart';
 import '../../../core/widgets/svg_picture.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../presentation/controllers/azkary_controller.dart';
+import '../../../presentation/controllers/reminder_controller.dart';
 import '../../../presentation/controllers/reminder_model.dart';
 import '../../screens/books/books.dart';
 import '../../screens/onboarding/onboarding.dart';

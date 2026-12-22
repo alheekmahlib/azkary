@@ -47,13 +47,11 @@ class LocalNotificationsController extends GetxController {
             String body = post.body;
             int id = post.id;
 
-            await NotifyHelper().scheduledNotification(
-              reminderId: id,
+            await NotifyHelper().showNotification(
+              id: NotificationIds.post(id),
               title: title,
               summary: title,
               body: body,
-              time: DateTime.now().add(const Duration(seconds: 10)),
-              isRepeats: false,
             );
 
             if (id > newLastSeenPostId) {

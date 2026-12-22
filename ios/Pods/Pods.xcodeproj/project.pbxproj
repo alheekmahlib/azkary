@@ -19,35 +19,34 @@
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
-		000524BE827C3F07BF28147F4B2676DB /* Pods-Runner-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = E794494AB90477BA94C681E994ADF341 /* Pods-Runner-dummy.m */; };
 		00E069AA415D9637822E066B082A90F4 /* NotificationLifeCycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70FCAFAFE017CB23FF546F30FF9F1DCA /* NotificationLifeCycle.swift */; };
 		024FDBFA7B2C21839357981017941E3A /* NotificationReceived.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6296EE5E9019DBD0A973225F152919F9 /* NotificationReceived.swift */; };
-		0633999D1EE0EA8FAE6C9DFAFBEFFC51 /* FlutterAudioUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92D950DB85F5E42B65C6520D7B71F34F /* FlutterAudioUtils.swift */; };
-		06C0E3CBADB9277FC0AE21CE8A93C809 /* awesome_notifications-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = D526B6A52F8730510C8E84420E8267A8 /* awesome_notifications-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		06C0E3CBADB9277FC0AE21CE8A93C809 /* awesome_notifications-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = EBBCE1700E044EBE3B2939D27F46BFC9 /* awesome_notifications-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		0946EC40AD3A7B53447B8D5F281489A3 /* DateUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D13C3DB65A5CA06F2DFE2389A5E3B4D /* DateUtils.swift */; };
+		0970C9440817AFA864C87F2DFA6AE92D /* DartAwesomeNotificationsExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A5556F944BFCB94968879E97DF4C4A2 /* DartAwesomeNotificationsExtension.swift */; };
 		106BB132F594DE1FD8A76B29ABC7CE44 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFA42E38136D81DC195B5CA4CF1450ED /* Log.swift */; };
 		1196A3D6D4222B89059250A75E7C2375 /* DoubleUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5511B99B3E919CF86BE13C9808C96E5 /* DoubleUtils.swift */; };
 		12AF5572AAB115E066397A0257882810 /* BundleExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92AD9A1891B8E841CD4F24A91726D202 /* BundleExtension.swift */; };
 		15172511C9CC4206D1387A69C1C1288B /* DateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EF1EC672431AA0CAA54A10F436C1CBA /* DateExtension.swift */; };
 		152A9E52955C3BB4655A0864AF83F2AE /* DismissedNotificationReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BB2D9AD9E41F0D1E5F35041CB62820E /* DismissedNotificationReceiver.swift */; };
+		15644000B934E958738DFED90E7F076A /* Pods-Runner-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 6C9BB9247CF9D418C3A48BE7C920AB50 /* Pods-Runner-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		160CB016B45985F3D338AFFA2BE8FBA6 /* NotificationContentModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A295B757C356F0D3C658A44405833560 /* NotificationContentModel.swift */; };
 		16BD9C17D83C2390B39F0AFA8792E605 /* FormatterExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D93E3A4E36109CD5379F71165A1A42E /* FormatterExtension.swift */; };
 		18EB3308A62CB3169A4A6FDB8BEC3A29 /* MD5.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE4832F48595206F20D064FC39348C8 /* MD5.swift */; };
+		194B40F9F879FD711E82020181EEFE72 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */; };
 		1A12FD25A9BC799D75B919A346F15193 /* NotificationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3673F76B4601292F95002DFE2BB534B2 /* NotificationModel.swift */; };
 		1B8F2D9876A2217CCEBB4BAE54E15B0B /* NotificationAttatchment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F28E3C8C56C8D26879C081DA8152084 /* NotificationAttatchment.swift */; };
 		1DEB312552C7E5D3AFCE6E14135CC27F /* NotificationLocalizationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAB559BC06EBAE01CD58D720701D610C /* NotificationLocalizationModel.swift */; };
 		1E4891DAF6D06D62CD3A9941E58140C5 /* MediaUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B88E88031BFF40D79C81F2222188FB /* MediaUtils.swift */; };
 		1F1A0AB10970EE08040060185FCF5993 /* TreeSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD571A9D0D0D2DE49C46F01C7256A5AE /* TreeSet.swift */; };
 		1FD63F2D3C3633A3576616BF6C62B6A2 /* ExceptionFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01880FABCB1D0D90C87E6BF71C1070F6 /* ExceptionFactory.swift */; };
-		211553BF3CFCAF6DB9AB8F148B166BE7 /* SwiftAwesomeNotificationsPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AC42BBF8ED9DB0305B563990EA72249 /* SwiftAwesomeNotificationsPlugin.swift */; };
 		22AF3745525321C0856159BE031BAF96 /* BackgroundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AF95AE559E1D870B4E6584E7F25C16C /* BackgroundService.swift */; };
+		2376253A488F17B14D93930CF40CBEEF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */; };
 		2796DB0652AEFC7701B4D6B2E216BB6F /* RealDateTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83D4BEA61FC1D688824941EB1C9F9709 /* RealDateTime.swift */; };
 		28A2E337FFCE99A3259D05021C02614E /* AwesomeExceptionReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9E048E80830E72AAAF90F097E7F5EED /* AwesomeExceptionReceiver.swift */; };
 		2AAC8EDE5DA7853797F1E9E060E24045 /* IosAwnCore-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = D0493E43FD831D1A35F465A9A1B27B2D /* IosAwnCore-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		2B7311D169E5F892C0ED5EFF13D7825F /* ChannelManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11A27F16800CB08FC482533133439211 /* ChannelManager.swift */; };
-		2E47126B7C3D324D8915F4CA5A3BAECD /* Pods-Runner-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 499E3722E8DACDC2AAA6C15AD1796520 /* Pods-Runner-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		2ED8ACAACFA620EB55439D5573834C8F /* ScheduleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB645FDD64075E7F99636DA33A12BC74 /* ScheduleManager.swift */; };
-		2F900AFD98302DE136CEA14185E59A55 /* awesome_notifications_core-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 91810D19B5917E4C3FB041B1927FC18B /* awesome_notifications_core-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		3196EFE253354CF1A55A8B49A4FE76A0 /* DefaultsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92AFA8A0C48B2F0A9FD980FFADE5F1EA /* DefaultsManager.swift */; };
 		3A77E0A7CFDF34B6ABED9CD1C524F2E9 /* NotificationChannelModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6D0428ACD40FA4DC520AF65A3D7FE0C /* NotificationChannelModel.swift */; };
 		3B79885A3F86C551DFB32E96BB5C9D7A /* BooleanUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B2AB0F0552B0F32126C7811DB919092 /* BooleanUtils.swift */; };
@@ -61,7 +60,7 @@
 		4BA73C355D27428D68030BF2246D7D8B /* NotificationSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B55BB65CAC57C63B777E90D0614158E6 /* NotificationSource.swift */; };
 		4CFA7A7CE5F42CDAECD7409A358B866F /* RefreshSchedulesReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFF98962C3E4D8AF4EF988402478433C /* RefreshSchedulesReceiver.swift */; };
 		4D61A4AA6CDC8DF2FC188A13FA7D9015 /* AwesomeContentExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B5AFBA993494C6B062AB6A88015E6E4 /* AwesomeContentExtension.swift */; };
-		4E468FF35D159CB076123F328DF3E447 /* AwesomeNotificationsPlugin.h in Headers */ = {isa = PBXBuildFile; fileRef = 77E1BBCB3B886B2B2EF32F2C7D9CEE4C /* AwesomeNotificationsPlugin.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		4F74B19F7269FF2954F7A28B390F80B5 /* DartBackgroundExecutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA6156D19C19C0D2428BC603202FD16 /* DartBackgroundExecutor.swift */; };
 		52F05972114DC58C07B18DE8AE0A4DDE /* AbstractModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF6CD5BC4402A23CF003632C0A4A20CE /* AbstractModel.swift */; };
 		5508B2ADF0D046C13E9E08960D86AE5B /* BadgeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF517EBC5C82F676A78A90BDF561492 /* BadgeManager.swift */; };
 		559DDE02E5DFF4BBA8F2887F62107757 /* SilentActionRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 627440C433A4320C983D89BB05744894 /* SilentActionRequest.swift */; };
@@ -77,40 +76,37 @@
 		699141C8FFE39150137719A25E82003B /* StringExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682A0DB7D2298324134A3B1A1A366750 /* StringExtension.swift */; };
 		6C850C62864F83E4DB821DE3988F6DF3 /* AwesomeLifeCycleEventListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6143DC102BBA8FA8E32A6A8927884A3 /* AwesomeLifeCycleEventListener.swift */; };
 		6D474EF10E063C3C434D3AE2C6E9A96E /* BitmapUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7F1D60A219A80A538F327F21133E573 /* BitmapUtils.swift */; };
-		6F84364B430B7D0249367F317AF3208D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
 		72A7AFB516DB6109627BAF5DAED26DA6 /* GroupAlertBehaviour.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4119D0E4827B4A239B0AFE9A53790DA5 /* GroupAlertBehaviour.swift */; };
 		7385F58EF1F304E4F5FF4CF638C721D2 /* AudioUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C6395719444E9BD2CA8100DA7C834B /* AudioUtils.swift */; };
 		74AEB9842F863EDEC744054F631E1577 /* DisplayedManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F36ECF6A789EE63EFC03E9F2814410B /* DisplayedManager.swift */; };
-		75971CB6063D61CBE0729F0E8689DCFC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
 		763FCE189D6B991251CF0A9DF93A09D3 /* StatusBarManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3B1CB931F4ECB4869A37CB5BD18A867 /* StatusBarManager.swift */; };
-		7A372F67AB1B97EA69B18615934D5684 /* awesome_notifications_core-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 625BC1E9553F8C158643D17043E78CD6 /* awesome_notifications_core-dummy.m */; };
 		7C8409A2FDD9E76BA60281F38FD811A2 /* BackgroundExecutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758951033A8AE9059C802D3640200C83 /* BackgroundExecutor.swift */; };
 		7CD39099B12EB762D9511A46C5A7CC56 /* NotificationCalendarModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C13E08A2691550AFA17D0E24A7AA806 /* NotificationCalendarModel.swift */; };
 		7D28A774C8C9801869093C53057BC3ED /* BroadcastSender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85A2817C065487E8C4A3B785194E5652 /* BroadcastSender.swift */; };
 		7DBAE3FF3DE6F4AB7E538B85AE3D47F8 /* ActionType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 219ECAFF7EEF1EB3FCEC096E397677A7 /* ActionType.swift */; };
+		7E969BD444FDBC2B8625664C6A0E3CB3 /* Pods-Runner-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = B5272D6CEF28BDD6741387685299EE3E /* Pods-Runner-dummy.m */; };
 		80B41F5964B6E9CD966589F948135FB6 /* AwesomeNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E4A221F44F49862152C7F392E21924 /* AwesomeNotifications.swift */; };
-		8509F679E380C4C1050BABC9834A0F9C /* AwesomeNotificationsCorePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88653FC614DF09CA57FDF0DD8C108C19 /* AwesomeNotificationsCorePlugin.swift */; };
 		87B21341DFAD13032B6709F7D36B6E3F /* NotificationBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36B259BA725ED43F11C0C7F0415E1375 /* NotificationBuilder.swift */; };
 		897C8F3A78D4C18BFC063248069563E4 /* RegexExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E9B62FBBFC618142BEB87E76D73FC2 /* RegexExtension.swift */; };
 		8A23A0EEA9A21813D70C1B7CAF4900D0 /* LostEventsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E53A962F88F46B2D70BDDAB3B09336 /* LostEventsManager.swift */; };
 		8C127437C183E4E44B428A732789C8F5 /* NotificationPrivacy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6B01770C5227289514DEB18293013D8 /* NotificationPrivacy.swift */; };
 		8C7D4A5BBC92883AFD0873B565BA270A /* LifeCycleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1008715FC03D8A815DD1ACB2316681F0 /* LifeCycleManager.swift */; };
-		8D8F5B3017AB583E94739CC450BD2C8A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
 		901BC17ED90252ABC2AA922834EB9256 /* StringUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 915EE972ADC0D9EBD9AFF224D77FF6AE /* StringUtils.swift */; };
-		95A19FFFAD8B8B199BB087CD12F58530 /* awesome_notifications-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = CD665CF3426E95B6CA95EE66E21AD232 /* awesome_notifications-dummy.m */; };
+		95A19FFFAD8B8B199BB087CD12F58530 /* awesome_notifications-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = AFB516695875C9781D195F35DEAA7964 /* awesome_notifications-dummy.m */; };
 		974F05A472FF8B26E9E77FC78BABB7AE /* SyncronizedArray.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99B9465C72BD18EBCAAB98E6655CB045 /* SyncronizedArray.swift */; };
 		9D3B3087555462AEA396D37C5A970420 /* AwesomeEventListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C428A033AA2242AAF5B869AAF86C70 /* AwesomeEventListener.swift */; };
 		A013602CE94650E4A50B7A4234ABDE64 /* NotificationIntervalModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 976B4215FC32B5607808A1FCCBADFDE2 /* NotificationIntervalModel.swift */; };
 		A608877BC14413EE36C2766377DBC561 /* IntUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBC15FC6411A3B4916C610B2275D409 /* IntUtils.swift */; };
+		AB40D87DE55890FEED9E9BBAC094ED9C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */; };
 		AEC82C5D9783CF6C3CFE632221802FBA /* AwesomeServiceExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63BF5286E27C15EF704FA832FCFA74D4 /* AwesomeServiceExtension.swift */; };
-		AF326C65B75FDF8A312FE35F65F40A36 /* FPPDeviceInfoPlusPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 47366649CFE2D7A42BB0C2380F72F180 /* FPPDeviceInfoPlusPlugin.m */; };
 		B159F9DFDA3D30689461D95A19FD30BF /* UNCrontabNotificationTrigger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AE6F3E22FC1C6B6EA2C6B10D3D9CC3B /* UNCrontabNotificationTrigger.swift */; };
 		B173A3B37556EEFA37E9162BA2F05B8F /* NotificationButtonModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4975A93CE87C6E1FA43452A80A8850ED /* NotificationButtonModel.swift */; };
-		B375EA128E6579366091BAA390BBDD34 /* Pods-RunnerTests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D3DB54C128E3D88C0C9C7DDEA475ED7 /* Pods-RunnerTests-dummy.m */; };
+		B375EA128E6579366091BAA390BBDD34 /* Pods-RunnerTests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = C69FAB2EA6ACF53E34EEA3D89EE0A1EB /* Pods-RunnerTests-dummy.m */; };
 		B71E26A38CBA0ED20C2A981CE408AB8D /* SwiftUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEB1544AA75B2B49EE9C80BE317494E2 /* SwiftUtils.swift */; };
 		B7FB0DFC3FDAFD44664FE06C914FE57F /* TimeZoneUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = A23C8EED0F1A719AD4EF6C62B305ED5F /* TimeZoneUtils.swift */; };
-		BAA942CD21C0FEA69EB8F7DAE22C82D2 /* DartBackgroundExecutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3244130DD6F321F14FF952EDB6DC026B /* DartBackgroundExecutor.swift */; };
-		BDEBED02C297741CABF8E1F47C28C9B8 /* device_info_plus-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 28F3A9132DB7B008D2DF03A6E24D7F82 /* device_info_plus-dummy.m */; };
+		BAB87BBFF2A7237061AF538E5E40826F /* AwesomeNotificationsPlugin.h in Headers */ = {isa = PBXBuildFile; fileRef = 14C8A7955D5874CA193CF854B7F9007A /* AwesomeNotificationsPlugin.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		C009B641347C323A65F4A9884128A438 /* FlutterAudioUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8199219D2E471287CF7D1B9218A9D24 /* FlutterAudioUtils.swift */; };
+		C0AFD0716C45280AEBBB028881AB2CB0 /* FlutterBitmapUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D4BD77D835D49197F8C62BDC5E305EA /* FlutterBitmapUtils.swift */; };
 		C13D3EBB59B127EDA1E2D184FF10AE20 /* ExceptionCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73E3017F442C20965B0820AA99A5F578 /* ExceptionCode.swift */; };
 		C401FACA3095093C8B99592226645DB4 /* IosAwnCore-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 2F6F395902465487F9787799CC703704 /* IosAwnCore-dummy.m */; };
 		C40C4ADE925DE79AA8FAF3DE2F19EF19 /* FloatUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBE72A0D7F1551C5416349FCE7C5F12A /* FloatUtils.swift */; };
@@ -119,176 +115,122 @@
 		C6A1E8584912203C3C03748C65239A42 /* SharedManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 893C7965522C02BC56CB3063D5EFC810 /* SharedManager.swift */; };
 		CC9E2CA13836FEA65360C9F7075DF3B0 /* NotificationLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FFA42D7AB5F1FD1A726ECA7ED5AC88E /* NotificationLayout.swift */; };
 		CCDFC8FAFCE9AD85BDB2E2D47464E71B /* CreatedManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B214B37A36E915611B6392296C1B7048 /* CreatedManager.swift */; };
-		CEBD84922D2CCEF26C272418EC3EB3A6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
-		CFA1F786005CFA74F37DF523CAE8CE4E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
 		D18EA68C659A498B56453B15E8D74CE3 /* ListUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1FAEFB4DAE5E2AD5F4DB8122A39CB2 /* ListUtils.swift */; };
-		D2AED31E73C9FFFD72644304204BBC91 /* device_info_plus-device_info_plus_privacy in Resources */ = {isa = PBXBuildFile; fileRef = AF5281419A326DD7CD6E32341946DFEE /* device_info_plus-device_info_plus_privacy */; };
+		D4107F3DD8A8F2C8D6CD19A412A67D73 /* SwiftAwesomeNotificationsPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = E48EF7B57E34DE9E3CDBC42A5057E891 /* SwiftAwesomeNotificationsPlugin.swift */; };
 		D775DB721DDA2A5236726C18912507F7 /* CancellationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 719E64B346305086F6F278389924F6E9 /* CancellationManager.swift */; };
-		DC12F30FF294396B9BAD6813E8F613F6 /* device_info_plus-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = FEAEC7DC75905D8E4E7A471ECC420907 /* device_info_plus-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		DCFFD4725C4F6FABFD797B607A1DB6CA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8B57D48E7854C4EFACF7D8359F2F2D69 /* PrivacyInfo.xcprivacy */; };
-		DDE74CD5A4F1E3105DDDA911BF2BD97F /* FPPDeviceInfoPlusPlugin.h in Headers */ = {isa = PBXBuildFile; fileRef = 5569C690ADA8D03CF4305CC0FB8874A0 /* FPPDeviceInfoPlusPlugin.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		E17929220CBAE114258AB87BBB2E396F /* FlutterBitmapUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0501B7ECE4FD73B517E4BCF5185273A /* FlutterBitmapUtils.swift */; };
+		E1BD4E32B0EBD022C038A1B2A624C6B0 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */; };
 		E31EDD9029287C34DD35B3AE62F3F9AC /* NotificationSenderAndScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A304275D167C3EEC0EB3C290E253604 /* NotificationSenderAndScheduler.swift */; };
 		E500CE2B49765301444626E6C77B5DF4 /* AwesomeExceptionListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D97B67277DE0860D67B8FA41AF1CA42 /* AwesomeExceptionListener.swift */; };
 		E53A062AF08108F842CDF8BCA032C601 /* Definitions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52318F576AE65E52EA264F7BD5B0CA0E /* Definitions.swift */; };
 		E89CA5799FAE2EEDC48991C6D1C8DE2E /* NotificationPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 909B3DA46667369D5DE94B444B72FCA3 /* NotificationPermission.swift */; };
+		EB07ED989AD36D8CBDCD9483DF2090CB /* AwesomeNotificationsPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 3CA50AB115F0E039596F6B5281F1F1D8 /* AwesomeNotificationsPlugin.m */; };
 		EB1657C2E0DD10C4C85E9D158BED9AF7 /* AwesomeActionEventListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8384408BD1C30ECF4C9521F0DE87C7B6 /* AwesomeActionEventListener.swift */; };
-		EB2DC96CDCF638AB89007D2DB0F3119A /* Pods-RunnerTests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 9E9B12BCE5540D02A80250C3EC16D399 /* Pods-RunnerTests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		ED070B0076F01730ED10D4323227EA18 /* DartAwesomeNotificationsExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA7EA6D8C21100A4E0ABA3A58CE4FB33 /* DartAwesomeNotificationsExtension.swift */; };
+		EB2DC96CDCF638AB89007D2DB0F3119A /* Pods-RunnerTests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 25161AFB13EEF2027B6BEDD59F823AC4 /* Pods-RunnerTests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		EF950F38DA56EF251A2C512DCA486E19 /* JsonUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE66BA404CDC2986003812DF87A8A51C /* JsonUtils.swift */; };
 		F068901AD4D9CE5D56D30A9006629EC7 /* NotificationImportance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6725EA2DDE214514E0149100C6BDB142 /* NotificationImportance.swift */; };
 		F2C13DB12A88651F001D39C3930A5FC1 /* SQLitePrimitivesDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71AF26068706034CCB28AEB92A6A21A2 /* SQLitePrimitivesDB.swift */; };
 		F66437236F41ECE95154CA331C691C9D /* AwesomeNotificationsExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12C287EB2E08BA108A8E791A229ADF25 /* AwesomeNotificationsExtension.swift */; };
 		FA127B218386DC582B1588382408A3A5 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528831C8D9C0093FAC6A09A9742BD912 /* PermissionManager.swift */; };
-		FA70A665283F794C554A6BBC7DE9CEA7 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
-		FAC9D01DF4C2B36A751ACF1B45EA2506 /* AwesomeNotificationsPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D88053234EE725805009D312D62EEDB /* AwesomeNotificationsPlugin.m */; };
 		FD5A9F74B311BA34EF40398E2247B21A /* NotificationScheduleModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 458D3F0E0E73DD396C68C9A8A693C911 /* NotificationScheduleModel.swift */; };
 		FF7628D584CDE81D3BADB89A205575B2 /* EventManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E5FFC3B03E4C979CD57AD0BFACF437 /* EventManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		4654004F0C836B5DA51D77EEA2BBE943 /* PBXContainerItemProxy */ = {
+		0D650AAA307243CFB692EF080548D993 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 953894DFC6134A20D38BD66B1B64B44E;
 			remoteInfo = IosAwnCore;
 		};
-		4862C8C01E94723F5B93E1851D711234 /* PBXContainerItemProxy */ = {
+		1D5861A71998C08F8AD665FFD79740BC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = E367E56E14775331055061615FED1E9B;
-			remoteInfo = "device_info_plus-device_info_plus_privacy";
+			remoteGlobalIDString = 1EFDDC32A34D56D411E640A81DCD9E73;
+			remoteInfo = Flutter;
 		};
-		699C9DD636A00C33FCB16D632BF597D8 /* PBXContainerItemProxy */ = {
+		5499B3A885FC000E804C6013AD65131F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 8B74B458B450D74B75744B87BD747314;
 			remoteInfo = "Pods-Runner";
 		};
-		6C3E8A556586B2D207A7875394E9324B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 9DCE21D218B1DF6CC578ECDF07EA13F3;
-			remoteInfo = awesome_notifications_core;
-		};
-		89243F880EB41A033929D08A033CC5AC /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 95AE53E0C32BA58ECAF2214A68A3BED0;
-			remoteInfo = awesome_notifications;
-		};
-		97AD5F8615AC2FA5C9837B579F8D9315 /* PBXContainerItemProxy */ = {
+		7003431215545D0D632F46DEAA003DFC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 953894DFC6134A20D38BD66B1B64B44E;
 			remoteInfo = IosAwnCore;
 		};
-		9863D12931C96747D98036FD7E377799 /* PBXContainerItemProxy */ = {
+		A136D55886721B79CC5F207DD7599DB5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 95AE53E0C32BA58ECAF2214A68A3BED0;
+			remoteInfo = awesome_notifications;
+		};
+		DC14285DA8505CB0094E6C040E54644A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 1EFDDC32A34D56D411E640A81DCD9E73;
 			remoteInfo = Flutter;
-		};
-		A5F008298B4457767D46A40AA40DE69C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 1EFDDC32A34D56D411E640A81DCD9E73;
-			remoteInfo = Flutter;
-		};
-		DC8888E4F3ABC622A747B1657D6F731E /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 1EFDDC32A34D56D411E640A81DCD9E73;
-			remoteInfo = Flutter;
-		};
-		FCCE5EA79EBDBEAF596CDB0BC7878B7C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 1EFDDC32A34D56D411E640A81DCD9E73;
-			remoteInfo = Flutter;
-		};
-		FFC25322D266CC79CEE021EFDFC70190 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 77A51E6814DE611A5B73D37FF0402B9A;
-			remoteInfo = device_info_plus;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		01880FABCB1D0D90C87E6BF71C1070F6 /* ExceptionFactory.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExceptionFactory.swift; path = IosAwnCore/Classes/exceptions/ExceptionFactory.swift; sourceTree = "<group>"; };
 		023862AA52E98027C58DEB5D86DAAFEF /* EnumUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EnumUtils.swift; path = IosAwnCore/Classes/utils/EnumUtils.swift; sourceTree = "<group>"; };
-		02A736E1BDACFC0A6CAE810130768C55 /* device_info_plus */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = device_info_plus; path = device_info_plus.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		03E8AD2E8B75443E12D3D3BD12A9900E /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
 		04AA384FC8D4BDDAC5E03628D5CFF292 /* ActionManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ActionManager.swift; path = IosAwnCore/Classes/managers/ActionManager.swift; sourceTree = "<group>"; };
-		0A8201CF3D3DCF5AEDEB5A8099EA9BE0 /* awesome_notifications.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = awesome_notifications.debug.xcconfig; sourceTree = "<group>"; };
-		0AC42BBF8ED9DB0305B563990EA72249 /* SwiftAwesomeNotificationsPlugin.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SwiftAwesomeNotificationsPlugin.swift; path = "../../../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/lib/SwiftAwesomeNotificationsPlugin.swift"; sourceTree = "<group>"; };
-		0AFB643DA4919253F749E2836A5AAFDC /* Pods-Runner-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Runner-Info.plist"; sourceTree = "<group>"; };
+		07D4984E9E173C9B448E6D8403F02481 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
+		07E5D38FA87C3B8BE1EA38CFE5BDDF42 /* awesome_notifications.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = awesome_notifications.debug.xcconfig; sourceTree = "<group>"; };
+		0A5556F944BFCB94968879E97DF4C4A2 /* DartAwesomeNotificationsExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DartAwesomeNotificationsExtension.swift; path = "../../../../../../../../../Applications/Dart/pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/lib/DartAwesomeNotificationsExtension.swift"; sourceTree = "<group>"; };
 		0B03087177A3EA690DFE696C5F14A9AC /* AwesomeEventsReceiver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeEventsReceiver.swift; path = IosAwnCore/Classes/broadcasters/receivers/AwesomeEventsReceiver.swift; sourceTree = "<group>"; };
 		0B5AFBA993494C6B062AB6A88015E6E4 /* AwesomeContentExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeContentExtension.swift; path = IosAwnCore/Classes/extensions/AwesomeContentExtension.swift; sourceTree = "<group>"; };
-		0C3BA2E52AC349333BBC3D96958287B2 /* device_info_plus.podspec */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = device_info_plus.podspec; path = "../../../../../../../../.pub-cache/hosted/pub.dev/device_info_plus-10.1.2/ios/device_info_plus.podspec"; sourceTree = "<group>"; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		0EF1EC672431AA0CAA54A10F436C1CBA /* DateExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DateExtension.swift; path = IosAwnCore/Classes/extensions/DateExtension.swift; sourceTree = "<group>"; };
 		1008715FC03D8A815DD1ACB2316681F0 /* LifeCycleManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LifeCycleManager.swift; path = IosAwnCore/Classes/managers/LifeCycleManager.swift; sourceTree = "<group>"; };
 		11A27F16800CB08FC482533133439211 /* ChannelManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ChannelManager.swift; path = IosAwnCore/Classes/managers/ChannelManager.swift; sourceTree = "<group>"; };
-		11AA7018F95317D959D9D2E76CBB2377 /* Pods-RunnerTests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-RunnerTests-acknowledgements.markdown"; sourceTree = "<group>"; };
 		1281CBB9CA6A2C54A7BD95D559B33575 /* IosAwnCore-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "IosAwnCore-prefix.pch"; sourceTree = "<group>"; };
 		12C287EB2E08BA108A8E791A229ADF25 /* AwesomeNotificationsExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeNotificationsExtension.swift; path = IosAwnCore/Classes/AwesomeNotificationsExtension.swift; sourceTree = "<group>"; };
+		14C8A7955D5874CA193CF854B7F9007A /* AwesomeNotificationsPlugin.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AwesomeNotificationsPlugin.h; path = "../../../../../../../../Applications/Dart/pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/AwesomeNotificationsPlugin.h"; sourceTree = "<group>"; };
 		1A304275D167C3EEC0EB3C290E253604 /* NotificationSenderAndScheduler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationSenderAndScheduler.swift; path = IosAwnCore/Classes/threads/NotificationSenderAndScheduler.swift; sourceTree = "<group>"; };
-		1B136F41D5B5FAE96EA576E768A5771D /* Pods-Runner-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Runner-acknowledgements.plist"; sourceTree = "<group>"; };
-		1B47161E62C5303B7AE6E5BE43ADACA3 /* awesome_notifications_core.podspec */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = awesome_notifications_core.podspec; path = "../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications_core-0.10.1/ios/awesome_notifications_core.podspec"; sourceTree = "<group>"; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		1BB2D9AD9E41F0D1E5F35041CB62820E /* DismissedNotificationReceiver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DismissedNotificationReceiver.swift; path = IosAwnCore/Classes/broadcasters/receivers/DismissedNotificationReceiver.swift; sourceTree = "<group>"; };
-		1D88053234EE725805009D312D62EEDB /* AwesomeNotificationsPlugin.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AwesomeNotificationsPlugin.m; path = "../../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/AwesomeNotificationsPlugin.m"; sourceTree = "<group>"; };
+		1E1A72237FA35083A242BD421D6220C4 /* Pods-Runner-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Runner-acknowledgements.plist"; sourceTree = "<group>"; };
 		219ECAFF7EEF1EB3FCEC096E397677A7 /* ActionType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ActionType.swift; path = IosAwnCore/Classes/enumerators/ActionType.swift; sourceTree = "<group>"; };
-		228FA8213CF3C0017A91B95802266655 /* awesome_notifications-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "awesome_notifications-Info.plist"; sourceTree = "<group>"; };
-		28F3A9132DB7B008D2DF03A6E24D7F82 /* device_info_plus-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "device_info_plus-dummy.m"; sourceTree = "<group>"; };
+		25161AFB13EEF2027B6BEDD59F823AC4 /* Pods-RunnerTests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-RunnerTests-umbrella.h"; sourceTree = "<group>"; };
+		26DE95758EBBCCDB627172E60B5513CD /* awesome_notifications.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = awesome_notifications.modulemap; sourceTree = "<group>"; };
+		279AE9926F964056B799B1F79C21C108 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
 		2C9D98AB36A1904531227600349C6F1E /* awesome_notifications */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = awesome_notifications; path = awesome_notifications.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		2CF52DAFF89699ADB7B22F7975E22CD3 /* awesome_notifications_core-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "awesome_notifications_core-Info.plist"; sourceTree = "<group>"; };
+		2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		2F6F395902465487F9787799CC703704 /* IosAwnCore-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "IosAwnCore-dummy.m"; sourceTree = "<group>"; };
 		2FFA42D7AB5F1FD1A726ECA7ED5AC88E /* NotificationLayout.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationLayout.swift; path = IosAwnCore/Classes/enumerators/NotificationLayout.swift; sourceTree = "<group>"; };
-		3244130DD6F321F14FF952EDB6DC026B /* DartBackgroundExecutor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DartBackgroundExecutor.swift; path = "../../../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/lib/DartBackgroundExecutor.swift"; sourceTree = "<group>"; };
 		34B41E81C868C3AFBE0C2B4ED362E0E3 /* IosAwnCore.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = IosAwnCore.debug.xcconfig; sourceTree = "<group>"; };
 		35CE5135BBFFA668D6EF3A0898BB664F /* TimeAndDate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TimeAndDate.swift; path = IosAwnCore/Classes/enumerators/TimeAndDate.swift; sourceTree = "<group>"; };
 		3673F76B4601292F95002DFE2BB534B2 /* NotificationModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationModel.swift; path = IosAwnCore/Classes/models/NotificationModel.swift; sourceTree = "<group>"; };
 		36B259BA725ED43F11C0C7F0415E1375 /* NotificationBuilder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationBuilder.swift; path = IosAwnCore/Classes/builders/NotificationBuilder.swift; sourceTree = "<group>"; };
 		381530C07341C09DF8425750AF527237 /* GroupSort.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GroupSort.swift; path = IosAwnCore/Classes/enumerators/GroupSort.swift; sourceTree = "<group>"; };
-		384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		3D850F5551E47ED2E12B39020192E8B0 /* awesome_notifications_core.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = awesome_notifications_core.modulemap; sourceTree = "<group>"; };
+		3CA50AB115F0E039596F6B5281F1F1D8 /* AwesomeNotificationsPlugin.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AwesomeNotificationsPlugin.m; path = "../../../../../../../../Applications/Dart/pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/AwesomeNotificationsPlugin.m"; sourceTree = "<group>"; };
 		3E69A0F5884FADCEDB76A1139C7712DF /* MediaSource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MediaSource.swift; path = IosAwnCore/Classes/enumerators/MediaSource.swift; sourceTree = "<group>"; };
+		3FA6156D19C19C0D2428BC603202FD16 /* DartBackgroundExecutor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DartBackgroundExecutor.swift; path = "../../../../../../../../../Applications/Dart/pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/lib/DartBackgroundExecutor.swift"; sourceTree = "<group>"; };
 		4119D0E4827B4A239B0AFE9A53790DA5 /* GroupAlertBehaviour.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GroupAlertBehaviour.swift; path = IosAwnCore/Classes/enumerators/GroupAlertBehaviour.swift; sourceTree = "<group>"; };
 		458D3F0E0E73DD396C68C9A8A693C911 /* NotificationScheduleModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationScheduleModel.swift; path = IosAwnCore/Classes/models/NotificationScheduleModel.swift; sourceTree = "<group>"; };
-		47366649CFE2D7A42BB0C2380F72F180 /* FPPDeviceInfoPlusPlugin.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FPPDeviceInfoPlusPlugin.m; path = "../../../../../../../../../.pub-cache/hosted/pub.dev/device_info_plus-10.1.2/ios/Classes/FPPDeviceInfoPlusPlugin.m"; sourceTree = "<group>"; };
 		47745FE2547F29EEB429937D47C7C567 /* IosAwnCore */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = IosAwnCore; path = IosAwnCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		4975A93CE87C6E1FA43452A80A8850ED /* NotificationButtonModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationButtonModel.swift; path = IosAwnCore/Classes/models/NotificationButtonModel.swift; sourceTree = "<group>"; };
-		499E3722E8DACDC2AAA6C15AD1796520 /* Pods-Runner-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-Runner-umbrella.h"; sourceTree = "<group>"; };
 		4B2AB0F0552B0F32126C7811DB919092 /* BooleanUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BooleanUtils.swift; path = IosAwnCore/Classes/utils/BooleanUtils.swift; sourceTree = "<group>"; };
-		4C349C663FB9E721E8503FF139D22E5A /* device_info_plus-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "device_info_plus-prefix.pch"; sourceTree = "<group>"; };
-		4D3DB54C128E3D88C0C9C7DDEA475ED7 /* Pods-RunnerTests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-RunnerTests-dummy.m"; sourceTree = "<group>"; };
 		4DE4832F48595206F20D064FC39348C8 /* MD5.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MD5.swift; path = IosAwnCore/Classes/externalLibs/MD5.swift; sourceTree = "<group>"; };
+		4EAEAD39F53F5102ADF5507B18D6F538 /* Pods-RunnerTests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-RunnerTests.modulemap"; sourceTree = "<group>"; };
+		51621013DFC25C62756BAA7EE1F2C370 /* Flutter.podspec */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; path = Flutter.podspec; sourceTree = "<group>"; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		52318F576AE65E52EA264F7BD5B0CA0E /* Definitions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Definitions.swift; path = IosAwnCore/Classes/Definitions.swift; sourceTree = "<group>"; };
 		528831C8D9C0093FAC6A09A9742BD912 /* PermissionManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PermissionManager.swift; path = IosAwnCore/Classes/managers/PermissionManager.swift; sourceTree = "<group>"; };
 		52B88E88031BFF40D79C81F2222188FB /* MediaUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MediaUtils.swift; path = IosAwnCore/Classes/utils/MediaUtils.swift; sourceTree = "<group>"; };
-		5569C690ADA8D03CF4305CC0FB8874A0 /* FPPDeviceInfoPlusPlugin.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FPPDeviceInfoPlusPlugin.h; path = "../../../../../../../../../.pub-cache/hosted/pub.dev/device_info_plus-10.1.2/ios/Classes/FPPDeviceInfoPlusPlugin.h"; sourceTree = "<group>"; };
-		57EB7024A7E156DD4C7EFD8C24A93D15 /* Flutter.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Flutter.release.xcconfig; sourceTree = "<group>"; };
 		586386C59E0EA5A6BD1DE385532BB90C /* AwesomeNotificationsException.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeNotificationsException.swift; path = IosAwnCore/Classes/exceptions/AwesomeNotificationsException.swift; sourceTree = "<group>"; };
-		5BD5CF2E4726E109BF54090682313A0D /* device_info_plus-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "device_info_plus-Info.plist"; sourceTree = "<group>"; };
 		5D97B67277DE0860D67B8FA41AF1CA42 /* AwesomeExceptionListener.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeExceptionListener.swift; path = IosAwnCore/Classes/listeners/AwesomeExceptionListener.swift; sourceTree = "<group>"; };
 		5E1FAEFB4DAE5E2AD5F4DB8122A39CB2 /* ListUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ListUtils.swift; path = IosAwnCore/Classes/utils/ListUtils.swift; sourceTree = "<group>"; };
-		5ECD673FF6BB8D3F5580931F7AC90881 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; name = LICENSE; path = "../../../../../../../../.pub-cache/hosted/pub.dev/device_info_plus-10.1.2/LICENSE"; sourceTree = "<group>"; };
 		5F28E3C8C56C8D26879C081DA8152084 /* NotificationAttatchment.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationAttatchment.swift; path = IosAwnCore/Classes/extensions/NotificationAttatchment.swift; sourceTree = "<group>"; };
 		5F36ECF6A789EE63EFC03E9F2814410B /* DisplayedManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DisplayedManager.swift; path = IosAwnCore/Classes/managers/DisplayedManager.swift; sourceTree = "<group>"; };
 		60FE2A84BCC286D8F5B93236AC16791B /* MapUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MapUtils.swift; path = IosAwnCore/Classes/utils/MapUtils.swift; sourceTree = "<group>"; };
-		625BC1E9553F8C158643D17043E78CD6 /* awesome_notifications_core-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "awesome_notifications_core-dummy.m"; sourceTree = "<group>"; };
 		627440C433A4320C983D89BB05744894 /* SilentActionRequest.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SilentActionRequest.swift; path = IosAwnCore/Classes/background/SilentActionRequest.swift; sourceTree = "<group>"; };
 		6296EE5E9019DBD0A973225F152919F9 /* NotificationReceived.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationReceived.swift; path = IosAwnCore/Classes/models/returnedData/NotificationReceived.swift; sourceTree = "<group>"; };
 		63BF5286E27C15EF704FA832FCFA74D4 /* AwesomeServiceExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeServiceExtension.swift; path = IosAwnCore/Classes/extensions/AwesomeServiceExtension.swift; sourceTree = "<group>"; };
@@ -299,114 +241,99 @@
 		682A0DB7D2298324134A3B1A1A366750 /* StringExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StringExtension.swift; path = IosAwnCore/Classes/extensions/StringExtension.swift; sourceTree = "<group>"; };
 		6AF95AE559E1D870B4E6584E7F25C16C /* BackgroundService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BackgroundService.swift; path = IosAwnCore/Classes/services/BackgroundService.swift; sourceTree = "<group>"; };
 		6C3345B1B3CAEDF5B03B1F731FDC492E /* Pods-RunnerTests */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-RunnerTests"; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		7020C1875A2A1876E7955072D8E396C0 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; name = LICENSE; path = "../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications_core-0.10.1/LICENSE"; sourceTree = "<group>"; };
+		6C9BB9247CF9D418C3A48BE7C920AB50 /* Pods-Runner-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-Runner-umbrella.h"; sourceTree = "<group>"; };
+		70EE0A6CCA6850DD6C9D30E662C40258 /* awesome_notifications-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "awesome_notifications-Info.plist"; sourceTree = "<group>"; };
 		70FCAFAFE017CB23FF546F30FF9F1DCA /* NotificationLifeCycle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationLifeCycle.swift; path = IosAwnCore/Classes/enumerators/NotificationLifeCycle.swift; sourceTree = "<group>"; };
 		719E64B346305086F6F278389924F6E9 /* CancellationManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CancellationManager.swift; path = IosAwnCore/Classes/managers/CancellationManager.swift; sourceTree = "<group>"; };
 		71AF26068706034CCB28AEB92A6A21A2 /* SQLitePrimitivesDB.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SQLitePrimitivesDB.swift; path = IosAwnCore/Classes/databases/SQLitePrimitivesDB.swift; sourceTree = "<group>"; };
-		728A5ED1DD60BAC8C8F382A87B976F84 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		73E3017F442C20965B0820AA99A5F578 /* ExceptionCode.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExceptionCode.swift; path = IosAwnCore/Classes/exceptions/ExceptionCode.swift; sourceTree = "<group>"; };
+		7414912FC0EFF2A6E3C1F7389ED1F468 /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
+		741AF7A479589D468A9AB7C5439FD263 /* Pods-Runner.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-Runner.modulemap"; sourceTree = "<group>"; };
 		74F9D4F89ABB600202A87991006662B9 /* IosAwnCore.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = IosAwnCore.modulemap; sourceTree = "<group>"; };
 		758951033A8AE9059C802D3640200C83 /* BackgroundExecutor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BackgroundExecutor.swift; path = IosAwnCore/Classes/background/BackgroundExecutor.swift; sourceTree = "<group>"; };
-		773BFCE41424EB8EBB72EF3F6A5FB719 /* Pods-Runner-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-Runner-frameworks.sh"; sourceTree = "<group>"; };
-		77E1BBCB3B886B2B2EF32F2C7D9CEE4C /* AwesomeNotificationsPlugin.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AwesomeNotificationsPlugin.h; path = "../../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/AwesomeNotificationsPlugin.h"; sourceTree = "<group>"; };
-		79F83F4D505FA40C1CD18A8029181D59 /* Pods-RunnerTests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-RunnerTests-acknowledgements.plist"; sourceTree = "<group>"; };
-		7CA4FDE3B3C099B0FE3410D5E0F4EA44 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; name = LICENSE; path = "../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/LICENSE"; sourceTree = "<group>"; };
+		79AFEE92822856D3728059112A977DEF /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
 		7F8E9E1095CDB136F566CF0E4FCBBDF0 /* CronUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CronUtils.swift; path = IosAwnCore/Classes/utils/CronUtils.swift; sourceTree = "<group>"; };
 		8384408BD1C30ECF4C9521F0DE87C7B6 /* AwesomeActionEventListener.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeActionEventListener.swift; path = IosAwnCore/Classes/listeners/AwesomeActionEventListener.swift; sourceTree = "<group>"; };
-		83A29FA426E7A0B52CA9C68FDC17438E /* Flutter.podspec */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; path = Flutter.podspec; sourceTree = "<group>"; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		83D4BEA61FC1D688824941EB1C9F9709 /* RealDateTime.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RealDateTime.swift; path = IosAwnCore/Classes/extensions/RealDateTime.swift; sourceTree = "<group>"; };
 		85A2817C065487E8C4A3B785194E5652 /* BroadcastSender.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BroadcastSender.swift; path = IosAwnCore/Classes/broadcasters/senders/BroadcastSender.swift; sourceTree = "<group>"; };
-		88653FC614DF09CA57FDF0DD8C108C19 /* AwesomeNotificationsCorePlugin.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeNotificationsCorePlugin.swift; path = "../../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications_core-0.10.1/ios/Classes/AwesomeNotificationsCorePlugin.swift"; sourceTree = "<group>"; };
 		893C7965522C02BC56CB3063D5EFC810 /* SharedManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SharedManager.swift; path = IosAwnCore/Classes/managers/SharedManager.swift; sourceTree = "<group>"; };
-		8B57D48E7854C4EFACF7D8359F2F2D69 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = "../../../../../../../../.pub-cache/hosted/pub.dev/device_info_plus-10.1.2/ios/PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
 		8C13E08A2691550AFA17D0E24A7AA806 /* NotificationCalendarModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationCalendarModel.swift; path = IosAwnCore/Classes/models/NotificationCalendarModel.swift; sourceTree = "<group>"; };
 		8D13C3DB65A5CA06F2DFE2389A5E3B4D /* DateUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DateUtils.swift; path = IosAwnCore/Classes/utils/DateUtils.swift; sourceTree = "<group>"; };
 		8D93E3A4E36109CD5379F71165A1A42E /* FormatterExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FormatterExtension.swift; path = IosAwnCore/Classes/extensions/FormatterExtension.swift; sourceTree = "<group>"; };
 		909B3DA46667369D5DE94B444B72FCA3 /* NotificationPermission.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationPermission.swift; path = IosAwnCore/Classes/enumerators/NotificationPermission.swift; sourceTree = "<group>"; };
 		915EE972ADC0D9EBD9AFF224D77FF6AE /* StringUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StringUtils.swift; path = IosAwnCore/Classes/utils/StringUtils.swift; sourceTree = "<group>"; };
-		91810D19B5917E4C3FB041B1927FC18B /* awesome_notifications_core-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "awesome_notifications_core-umbrella.h"; sourceTree = "<group>"; };
 		92AD9A1891B8E841CD4F24A91726D202 /* BundleExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BundleExtension.swift; path = IosAwnCore/Classes/extensions/BundleExtension.swift; sourceTree = "<group>"; };
 		92AFA8A0C48B2F0A9FD980FFADE5F1EA /* DefaultsManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DefaultsManager.swift; path = IosAwnCore/Classes/managers/DefaultsManager.swift; sourceTree = "<group>"; };
-		92D950DB85F5E42B65C6520D7B71F34F /* FlutterAudioUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FlutterAudioUtils.swift; path = "../../../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/lib/FlutterAudioUtils.swift"; sourceTree = "<group>"; };
-		967A8020326C04680A093F74AD3AE7F2 /* awesome_notifications.podspec */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = awesome_notifications.podspec; path = "../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/awesome_notifications.podspec"; sourceTree = "<group>"; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		976B4215FC32B5607808A1FCCBADFDE2 /* NotificationIntervalModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationIntervalModel.swift; path = IosAwnCore/Classes/models/NotificationIntervalModel.swift; sourceTree = "<group>"; };
 		99B9465C72BD18EBCAAB98E6655CB045 /* SyncronizedArray.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SyncronizedArray.swift; path = IosAwnCore/Classes/externalLibs/SyncronizedArray.swift; sourceTree = "<group>"; };
 		9AE6F3E22FC1C6B6EA2C6B10D3D9CC3B /* UNCrontabNotificationTrigger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = UNCrontabNotificationTrigger.swift; path = IosAwnCore/Classes/extensions/UNCrontabNotificationTrigger.swift; sourceTree = "<group>"; };
 		9AF517EBC5C82F676A78A90BDF561492 /* BadgeManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BadgeManager.swift; path = IosAwnCore/Classes/managers/BadgeManager.swift; sourceTree = "<group>"; };
+		9D4BD77D835D49197F8C62BDC5E305EA /* FlutterBitmapUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FlutterBitmapUtils.swift; path = "../../../../../../../../../Applications/Dart/pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/lib/FlutterBitmapUtils.swift"; sourceTree = "<group>"; };
 		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
-		9E9B12BCE5540D02A80250C3EC16D399 /* Pods-RunnerTests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-RunnerTests-umbrella.h"; sourceTree = "<group>"; };
-		9F8866D9407959B9D9E5075F39FCFE8A /* awesome_notifications.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = awesome_notifications.release.xcconfig; sourceTree = "<group>"; };
+		9E292B6EBE067A7AD030FBE71792CCD9 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; name = LICENSE; path = "../../../../../../../Applications/Dart/pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/LICENSE"; sourceTree = "<group>"; };
+		9FEE4433B19693AADE6B37A2FCDF4436 /* Pods-RunnerTests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-RunnerTests-Info.plist"; sourceTree = "<group>"; };
 		A23C8EED0F1A719AD4EF6C62B305ED5F /* TimeZoneUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TimeZoneUtils.swift; path = IosAwnCore/Classes/utils/TimeZoneUtils.swift; sourceTree = "<group>"; };
 		A295B757C356F0D3C658A44405833560 /* NotificationContentModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationContentModel.swift; path = IosAwnCore/Classes/models/NotificationContentModel.swift; sourceTree = "<group>"; };
-		A4B30CE572682F69523160B972B031AD /* awesome_notifications-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "awesome_notifications-prefix.pch"; sourceTree = "<group>"; };
-		A55605334044AD92B61B75F31607F0F4 /* awesome_notifications_core.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = awesome_notifications_core.debug.xcconfig; sourceTree = "<group>"; };
 		A6143DC102BBA8FA8E32A6A8927884A3 /* AwesomeLifeCycleEventListener.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeLifeCycleEventListener.swift; path = IosAwnCore/Classes/listeners/AwesomeLifeCycleEventListener.swift; sourceTree = "<group>"; };
 		A7F1D60A219A80A538F327F21133E573 /* BitmapUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BitmapUtils.swift; path = IosAwnCore/Classes/utils/BitmapUtils.swift; sourceTree = "<group>"; };
-		AC8FE152530FBDCE460186B326C1A8FB /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
-		AF5281419A326DD7CD6E32341946DFEE /* device_info_plus-device_info_plus_privacy */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; name = "device_info_plus-device_info_plus_privacy"; path = device_info_plus_privacy.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
-		B00A5ECAED4CA0C16FF7C65365BC0334 /* Pods-RunnerTests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-RunnerTests-Info.plist"; sourceTree = "<group>"; };
-		B0501B7ECE4FD73B517E4BCF5185273A /* FlutterBitmapUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FlutterBitmapUtils.swift; path = "../../../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/lib/FlutterBitmapUtils.swift"; sourceTree = "<group>"; };
-		B0BD57AB3672E53828D11C2A3368023A /* Pods-RunnerTests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-RunnerTests.modulemap"; sourceTree = "<group>"; };
+		A8199219D2E471287CF7D1B9218A9D24 /* FlutterAudioUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FlutterAudioUtils.swift; path = "../../../../../../../../../Applications/Dart/pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/lib/FlutterAudioUtils.swift"; sourceTree = "<group>"; };
+		AB8F24093B213A9456669904F3E1262C /* awesome_notifications.podspec */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = awesome_notifications.podspec; path = "../../../../../../../Applications/Dart/pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/awesome_notifications.podspec"; sourceTree = "<group>"; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
+		AFB516695875C9781D195F35DEAA7964 /* awesome_notifications-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "awesome_notifications-dummy.m"; sourceTree = "<group>"; };
 		B214B37A36E915611B6392296C1B7048 /* CreatedManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CreatedManager.swift; path = IosAwnCore/Classes/managers/CreatedManager.swift; sourceTree = "<group>"; };
 		B51A70891D4197DA9FE1EEC2A8D495EB /* AwesomeNotificationEventListener.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeNotificationEventListener.swift; path = IosAwnCore/Classes/listeners/AwesomeNotificationEventListener.swift; sourceTree = "<group>"; };
+		B5272D6CEF28BDD6741387685299EE3E /* Pods-Runner-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-Runner-dummy.m"; sourceTree = "<group>"; };
 		B55BB65CAC57C63B777E90D0614158E6 /* NotificationSource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationSource.swift; path = IosAwnCore/Classes/enumerators/NotificationSource.swift; sourceTree = "<group>"; };
-		B703785507B22BAF0B800737429577EC /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
-		B70D45ED919A7D8120F72394449C6F51 /* awesome_notifications.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = awesome_notifications.modulemap; sourceTree = "<group>"; };
+		B83C1361E8F9540E4F7C49F51687CF69 /* Pods-Runner-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-Runner-acknowledgements.markdown"; sourceTree = "<group>"; };
 		B8C428A033AA2242AAF5B869AAF86C70 /* AwesomeEventListener.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeEventListener.swift; path = IosAwnCore/Classes/listeners/AwesomeEventListener.swift; sourceTree = "<group>"; };
 		BBE72A0D7F1551C5416349FCE7C5F12A /* FloatUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FloatUtils.swift; path = IosAwnCore/Classes/utils/FloatUtils.swift; sourceTree = "<group>"; };
 		BD571A9D0D0D2DE49C46F01C7256A5AE /* TreeSet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TreeSet.swift; path = IosAwnCore/Classes/externalLibs/TreeSet.swift; sourceTree = "<group>"; };
 		BEB1544AA75B2B49EE9C80BE317494E2 /* SwiftUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SwiftUtils.swift; path = IosAwnCore/Classes/utils/SwiftUtils.swift; sourceTree = "<group>"; };
 		BFA42E38136D81DC195B5CA4CF1450ED /* Log.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Log.swift; path = IosAwnCore/Classes/utils/Log.swift; sourceTree = "<group>"; };
-		C08C6C9791265A69559B0E1D6DCD7269 /* device_info_plus.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = device_info_plus.modulemap; sourceTree = "<group>"; };
-		C172FF251E2FA4692C5188CFDC82BD97 /* awesome_notifications_core-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "awesome_notifications_core-prefix.pch"; sourceTree = "<group>"; };
-		C24C1A035F22D24883C6F1876F274C6F /* Pods-Runner.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-Runner.modulemap"; sourceTree = "<group>"; };
-		C50FD10CD19FF6999637BA5ECAF1681B /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
+		C021E4AABEF8EAA06CAB941E0A3F6EEE /* Pods-Runner-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Runner-Info.plist"; sourceTree = "<group>"; };
+		C69FAB2EA6ACF53E34EEA3D89EE0A1EB /* Pods-RunnerTests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-RunnerTests-dummy.m"; sourceTree = "<group>"; };
 		C984B7FBA3A83BDC7A65C3440E760760 /* IosAwnCore-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "IosAwnCore-Info.plist"; sourceTree = "<group>"; };
 		C9E048E80830E72AAAF90F097E7F5EED /* AwesomeExceptionReceiver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeExceptionReceiver.swift; path = IosAwnCore/Classes/broadcasters/receivers/AwesomeExceptionReceiver.swift; sourceTree = "<group>"; };
-		C9E4A7B73486D4E808FF519219C377CA /* Flutter.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Flutter.debug.xcconfig; sourceTree = "<group>"; };
 		CB645FDD64075E7F99636DA33A12BC74 /* ScheduleManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScheduleManager.swift; path = IosAwnCore/Classes/managers/ScheduleManager.swift; sourceTree = "<group>"; };
 		CCBC15FC6411A3B4916C610B2275D409 /* IntUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = IntUtils.swift; path = IosAwnCore/Classes/utils/IntUtils.swift; sourceTree = "<group>"; };
-		CD665CF3426E95B6CA95EE66E21AD232 /* awesome_notifications-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "awesome_notifications-dummy.m"; sourceTree = "<group>"; };
 		CE66BA404CDC2986003812DF87A8A51C /* JsonUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JsonUtils.swift; path = IosAwnCore/Classes/utils/JsonUtils.swift; sourceTree = "<group>"; };
 		CF9D306E9C214272A8B4CEB86BFCCB86 /* UNMutableNotificationContentExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = UNMutableNotificationContentExtension.swift; path = IosAwnCore/Classes/extensions/UNMutableNotificationContentExtension.swift; sourceTree = "<group>"; };
 		CFF98962C3E4D8AF4EF988402478433C /* RefreshSchedulesReceiver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RefreshSchedulesReceiver.swift; path = IosAwnCore/Classes/broadcasters/receivers/RefreshSchedulesReceiver.swift; sourceTree = "<group>"; };
 		D0493E43FD831D1A35F465A9A1B27B2D /* IosAwnCore-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "IosAwnCore-umbrella.h"; sourceTree = "<group>"; };
-		D119F237B149D475FBA595C3B37EEEA6 /* device_info_plus.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = device_info_plus.release.xcconfig; sourceTree = "<group>"; };
+		D3EE933D3F4BCEBC298AF2CD2BE35204 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		D3F1C2716BD463C582269E4A9351D409 /* LocalizationManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LocalizationManager.swift; path = IosAwnCore/Classes/managers/LocalizationManager.swift; sourceTree = "<group>"; };
-		D526B6A52F8730510C8E84420E8267A8 /* awesome_notifications-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "awesome_notifications-umbrella.h"; sourceTree = "<group>"; };
 		D6B01770C5227289514DEB18293013D8 /* NotificationPrivacy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationPrivacy.swift; path = IosAwnCore/Classes/enumerators/NotificationPrivacy.swift; sourceTree = "<group>"; };
 		D6D0428ACD40FA4DC520AF65A3D7FE0C /* NotificationChannelModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationChannelModel.swift; path = IosAwnCore/Classes/models/NotificationChannelModel.swift; sourceTree = "<group>"; };
-		D6F368FDBB00DBB2F129A5DC7846569A /* device_info_plus.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = device_info_plus.debug.xcconfig; sourceTree = "<group>"; };
+		D8B4AD31A3A037E9E2FA5B1152347AB5 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		D8E53A962F88F46B2D70BDDAB3B09336 /* LostEventsManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LostEventsManager.swift; path = IosAwnCore/Classes/managers/LostEventsManager.swift; sourceTree = "<group>"; };
-		DA7EA6D8C21100A4E0ABA3A58CE4FB33 /* DartAwesomeNotificationsExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DartAwesomeNotificationsExtension.swift; path = "../../../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/lib/DartAwesomeNotificationsExtension.swift"; sourceTree = "<group>"; };
+		DC444BADAD90CC97436FD2D67270D573 /* Pods-RunnerTests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-RunnerTests-acknowledgements.plist"; sourceTree = "<group>"; };
+		DD4AD5BE810A5B4A05DD851B032E76F5 /* Flutter.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Flutter.release.xcconfig; sourceTree = "<group>"; };
 		DD74955BD6FA4B0E31C36A929D5944FF /* ActionReceived.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ActionReceived.swift; path = IosAwnCore/Classes/models/returnedData/ActionReceived.swift; sourceTree = "<group>"; };
+		E48EF7B57E34DE9E3CDBC42A5057E891 /* SwiftAwesomeNotificationsPlugin.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SwiftAwesomeNotificationsPlugin.swift; path = "../../../../../../../../../Applications/Dart/pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios/Classes/lib/SwiftAwesomeNotificationsPlugin.swift"; sourceTree = "<group>"; };
 		E5511B99B3E919CF86BE13C9808C96E5 /* DoubleUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DoubleUtils.swift; path = IosAwnCore/Classes/utils/DoubleUtils.swift; sourceTree = "<group>"; };
 		E5E5FFC3B03E4C979CD57AD0BFACF437 /* EventManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EventManager.swift; path = IosAwnCore/Classes/managers/EventManager.swift; sourceTree = "<group>"; };
-		E736E0C9C5B73D27B8865E363E2108AC /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
-		E794494AB90477BA94C681E994ADF341 /* Pods-Runner-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-Runner-dummy.m"; sourceTree = "<group>"; };
+		E6021DAAABBC58B9047AB2CDEF8ED887 /* Pods-RunnerTests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-RunnerTests-acknowledgements.markdown"; sourceTree = "<group>"; };
 		E7E4A221F44F49862152C7F392E21924 /* AwesomeNotifications.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AwesomeNotifications.swift; path = IosAwnCore/Classes/AwesomeNotifications.swift; sourceTree = "<group>"; };
 		E872910F64DFCC54EEFFBD60D7CF1F18 /* DismissedManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DismissedManager.swift; path = IosAwnCore/Classes/managers/DismissedManager.swift; sourceTree = "<group>"; };
-		EC2D86C412C18C5BD112520373EDBD46 /* awesome_notifications_core */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = awesome_notifications_core; path = awesome_notifications_core.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		ECDF6AA713870989438BA93B395DC557 /* Pods-Runner-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-Runner-acknowledgements.markdown"; sourceTree = "<group>"; };
-		EDB1140CB7533F86C80CB10D09C9B6F6 /* ResourceBundle-device_info_plus_privacy-device_info_plus-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "ResourceBundle-device_info_plus_privacy-device_info_plus-Info.plist"; sourceTree = "<group>"; };
+		EBBCE1700E044EBE3B2939D27F46BFC9 /* awesome_notifications-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "awesome_notifications-umbrella.h"; sourceTree = "<group>"; };
 		F0DBC3C7FE8007757FB9F00DA08AA024 /* NotificationActionReceiver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationActionReceiver.swift; path = IosAwnCore/Classes/broadcasters/receivers/NotificationActionReceiver.swift; sourceTree = "<group>"; };
+		F1613BB6D51A803707B71C769A14FE47 /* Flutter.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Flutter.debug.xcconfig; sourceTree = "<group>"; };
+		F1CFD5164B0305606169C11C041239E9 /* awesome_notifications-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "awesome_notifications-prefix.pch"; sourceTree = "<group>"; };
 		F23475AF3FEC293C8167FEC5B85AB850 /* IosAwnCore.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = IosAwnCore.release.xcconfig; sourceTree = "<group>"; };
 		F3B1CB931F4ECB4869A37CB5BD18A867 /* StatusBarManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StatusBarManager.swift; path = IosAwnCore/Classes/managers/StatusBarManager.swift; sourceTree = "<group>"; };
 		F3C6395719444E9BD2CA8100DA7C834B /* AudioUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AudioUtils.swift; path = IosAwnCore/Classes/utils/AudioUtils.swift; sourceTree = "<group>"; };
 		F3E9B62FBBFC618142BEB87E76D73FC2 /* RegexExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RegexExtension.swift; path = IosAwnCore/Classes/extensions/RegexExtension.swift; sourceTree = "<group>"; };
+		F625D2DDD935A2D28062E034EC70D33F /* awesome_notifications.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = awesome_notifications.release.xcconfig; sourceTree = "<group>"; };
 		F6B3C1EA8F00E28F29F9F9D9C9C31FAC /* Logger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Logger.swift; path = IosAwnCore/Classes/logs/Logger.swift; sourceTree = "<group>"; };
-		F8521C8F022C4B458FFD32584C01C793 /* awesome_notifications_core.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = awesome_notifications_core.release.xcconfig; sourceTree = "<group>"; };
 		FAB559BC06EBAE01CD58D720701D610C /* NotificationLocalizationModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationLocalizationModel.swift; path = IosAwnCore/Classes/models/NotificationLocalizationModel.swift; sourceTree = "<group>"; };
-		FEAEC7DC75905D8E4E7A471ECC420907 /* device_info_plus-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "device_info_plus-umbrella.h"; sourceTree = "<group>"; };
 		FF6CD5BC4402A23CF003632C0A4A20CE /* AbstractModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AbstractModel.swift; path = IosAwnCore/Classes/models/AbstractModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		4088E36E60AE3EB12D934A07B2FEB9E5 /* Frameworks */ = {
+		391927E7AA40DFE767008F636B8F84A3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				75971CB6063D61CBE0729F0E8689DCFC /* Foundation.framework in Frameworks */,
+				194B40F9F879FD711E82020181EEFE72 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -414,30 +341,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CEBD84922D2CCEF26C272418EC3EB3A6 /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		70EA83173C59468EB3A070F08DAFE2EA /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				CFA1F786005CFA74F37DF523CAE8CE4E /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8480915820020C98560C443434441D92 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				FA70A665283F794C554A6BBC7DE9CEA7 /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		D149129226EF4467F5969B5D598F0126 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				2376253A488F17B14D93930CF40CBEEF /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -445,7 +349,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6F84364B430B7D0249367F317AF3208D /* Foundation.framework in Frameworks */,
+				AB40D87DE55890FEED9E9BBAC094ED9C /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -453,352 +357,126 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8D8F5B3017AB583E94739CC450BD2C8A /* Foundation.framework in Frameworks */,
+				E1BD4E32B0EBD022C038A1B2A624C6B0 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		00A4F7B3E5C99A3D778224FB6CDF4346 /* GitHub */ = {
+		06F31A997A25F1DA3DBE41B408E0BE05 /* .. */ = {
 			isa = PBXGroup;
 			children = (
-				B9C692BF8759952B20DC4A3E747E2D8A /* azkary */,
-			);
-			name = GitHub;
-			path = GitHub;
-			sourceTree = "<group>";
-		};
-		0300D77F05CD6B2CE681E7169A1DC93D /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				8B5D6AAFEB7951930648AEF9215885CC /* Documents */,
+				164819670D1782F66C1EB797562BD476 /* .. */,
 			);
 			name = ..;
 			path = ..;
 			sourceTree = "<group>";
 		};
-		06320056F21F848A0CBAD92B39F0B74A /* .. */ = {
+		1516E0DD9B412D31595D139DB75ED635 /* lib */ = {
 			isa = PBXGroup;
 			children = (
-				0300D77F05CD6B2CE681E7169A1DC93D /* .. */,
+				0A5556F944BFCB94968879E97DF4C4A2 /* DartAwesomeNotificationsExtension.swift */,
+				3FA6156D19C19C0D2428BC603202FD16 /* DartBackgroundExecutor.swift */,
+				A8199219D2E471287CF7D1B9218A9D24 /* FlutterAudioUtils.swift */,
+				9D4BD77D835D49197F8C62BDC5E305EA /* FlutterBitmapUtils.swift */,
+				E48EF7B57E34DE9E3CDBC42A5057E891 /* SwiftAwesomeNotificationsPlugin.swift */,
+			);
+			name = lib;
+			path = lib;
+			sourceTree = "<group>";
+		};
+		164819670D1782F66C1EB797562BD476 /* .. */ = {
+			isa = PBXGroup;
+			children = (
+				1DE41FED67F0E26165D92B834BBDFFC0 /* .. */,
 			);
 			name = ..;
 			path = ..;
 			sourceTree = "<group>";
 		};
-		06A35EB97201F17F05DD4E33B5EF4224 /* Flutter */ = {
+		1DE41FED67F0E26165D92B834BBDFFC0 /* .. */ = {
 			isa = PBXGroup;
 			children = (
-				DA592A1D62F3B29E464B2DE8F12AE6E5 /* Pod */,
-				51880D74388C6D7597F2758534E10915 /* Support Files */,
+				791C9D83FBB2DE41F1B48494A4D38721 /* .. */,
+			);
+			name = ..;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		23B55E070AC97350CB4B21CFBC99F1F7 /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				53C22AF4BC63C99DF57BD12F1662BA01 /* Classes */,
+			);
+			name = ios;
+			path = ios;
+			sourceTree = "<group>";
+		};
+		3B2A7ED621A5D9CAACD77A353BA6D912 /* Flutter */ = {
+			isa = PBXGroup;
+			children = (
+				F1B74FEA91F51072D327E40142B4B6CC /* Pod */,
+				8BF23D30BCEB5817C65D8FA470621C76 /* Support Files */,
 			);
 			name = Flutter;
 			path = ../Flutter;
 			sourceTree = "<group>";
 		};
-		0744FD3EFA178D61ADFE00A51D89FEB0 /* awesome_notifications_core */ = {
+		3E5EFD0BD42A2B062A9F018795570B6F /* .. */ = {
 			isa = PBXGroup;
 			children = (
-				E7FF480CCB5E8F0D55F631A566F0EB69 /* .. */,
-				E17E091A954D2F12D5DBE1C6B2B6821D /* Pod */,
-				C2F93690A5586135F862DAD6F5BDA0F5 /* Support Files */,
-			);
-			name = awesome_notifications_core;
-			path = ../.symlinks/plugins/awesome_notifications_core/ios;
-			sourceTree = "<group>";
-		};
-		147EA3F296CFBF4640A7632A52D6F658 /* Documents */ = {
-			isa = PBXGroup;
-			children = (
-				B4B61B535F95BAD887A4F029492EF4EC /* GitHub */,
-			);
-			name = Documents;
-			path = Documents;
-			sourceTree = "<group>";
-		};
-		18FDD0F44575782C0A6BB986E9DD5B5F /* ios */ = {
-			isa = PBXGroup;
-			children = (
-				5D7B08150EE9D08B6FDAE80356656CB0 /* .symlinks */,
-			);
-			name = ios;
-			path = ios;
-			sourceTree = "<group>";
-		};
-		1906AA8BB144B832562C694D7608DE9A /* plugins */ = {
-			isa = PBXGroup;
-			children = (
-				777720D762A4603F61EE20C16150C432 /* awesome_notifications */,
-			);
-			name = plugins;
-			path = plugins;
-			sourceTree = "<group>";
-		};
-		19D97186F665D7E2C17ADE64F587385A /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				9C000DA7F70A64920ADFF4F16D335E34 /* .. */,
+				06F31A997A25F1DA3DBE41B408E0BE05 /* .. */,
 			);
 			name = ..;
 			path = ..;
 			sourceTree = "<group>";
 		};
-		1E585F7B8C2880D4381D7D9D041F7F3E /* Documents */ = {
+		416A2F9DFA28154FB818671C6ADFA785 /* .. */ = {
 			isa = PBXGroup;
 			children = (
-				00A4F7B3E5C99A3D778224FB6CDF4346 /* GitHub */,
+				C7FC28231E10D53A9B44415B65BCC537 /* .. */,
 			);
-			name = Documents;
-			path = ../Documents;
+			name = ..;
+			path = "../../../../../../../Applications/Dart/pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios";
 			sourceTree = "<group>";
 		};
-		2222F02518CD5CB92CCA341857B4DA35 /* .symlinks */ = {
+		53C22AF4BC63C99DF57BD12F1662BA01 /* Classes */ = {
 			isa = PBXGroup;
 			children = (
-				1906AA8BB144B832562C694D7608DE9A /* plugins */,
+				14C8A7955D5874CA193CF854B7F9007A /* AwesomeNotificationsPlugin.h */,
+				3CA50AB115F0E039596F6B5281F1F1D8 /* AwesomeNotificationsPlugin.m */,
+				1516E0DD9B412D31595D139DB75ED635 /* lib */,
+			);
+			name = Classes;
+			path = Classes;
+			sourceTree = "<group>";
+		};
+		5B1F3594718189D0BAA2BC0116AE73AC /* .. */ = {
+			isa = PBXGroup;
+			children = (
+				3E5EFD0BD42A2B062A9F018795570B6F /* .. */,
+			);
+			name = ..;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		5D9D81D576271BD8E9C49C3346CF24CF /* Pod */ = {
+			isa = PBXGroup;
+			children = (
+				AB8F24093B213A9456669904F3E1262C /* awesome_notifications.podspec */,
+				9E292B6EBE067A7AD030FBE71792CCD9 /* LICENSE */,
+			);
+			name = Pod;
+			sourceTree = "<group>";
+		};
+		6921291AAF6EA9AA65C23B3DEC81E3BA /* .symlinks */ = {
+			isa = PBXGroup;
+			children = (
+				88B11257427F608C0BCC2A957F8EE130 /* plugins */,
 			);
 			name = .symlinks;
 			path = .symlinks;
-			sourceTree = "<group>";
-		};
-		2AA66FE75937983A51AE3C91B0D782E5 /* device_info_plus */ = {
-			isa = PBXGroup;
-			children = (
-				A274CD4974995413E1AD8EFD7D746B43 /* ios */,
-			);
-			name = device_info_plus;
-			path = device_info_plus;
-			sourceTree = "<group>";
-		};
-		2DB8426A477BA92773F00012EBA84D53 /* Targets Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				E806A4F97D48F5FD3B4CA1BC617EA1F5 /* Pods-Runner */,
-				537E840C4F4E30B706FD9D64B15C53A7 /* Pods-RunnerTests */,
-			);
-			name = "Targets Support Files";
-			sourceTree = "<group>";
-		};
-		33BDD5F6EBA1C5F941F30D8B757DD302 /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				19D97186F665D7E2C17ADE64F587385A /* .. */,
-			);
-			name = ..;
-			path = "../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications-0.10.1/ios";
-			sourceTree = "<group>";
-		};
-		3879F235EE2FD76D6D265FE523A4DFDE /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				45D1B0AE6E295DE73851EFC4BE3E468D /* .. */,
-			);
-			name = ..;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		4183171EE5810C1B47F113F3A9C2F2CD /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				F35A62BE1148C9AF2F29466D13217DF0 /* .. */,
-			);
-			name = ..;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		45D1B0AE6E295DE73851EFC4BE3E468D /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				9ECDF80E4941FB20CC58AA647E6D47F0 /* .. */,
-			);
-			name = ..;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		4A0A96F8211275A8879E071E5B43D5AE /* Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				B70D45ED919A7D8120F72394449C6F51 /* awesome_notifications.modulemap */,
-				CD665CF3426E95B6CA95EE66E21AD232 /* awesome_notifications-dummy.m */,
-				228FA8213CF3C0017A91B95802266655 /* awesome_notifications-Info.plist */,
-				A4B30CE572682F69523160B972B031AD /* awesome_notifications-prefix.pch */,
-				D526B6A52F8730510C8E84420E8267A8 /* awesome_notifications-umbrella.h */,
-				0A8201CF3D3DCF5AEDEB5A8099EA9BE0 /* awesome_notifications.debug.xcconfig */,
-				9F8866D9407959B9D9E5075F39FCFE8A /* awesome_notifications.release.xcconfig */,
-			);
-			name = "Support Files";
-			path = "../../../../Pods/Target Support Files/awesome_notifications";
-			sourceTree = "<group>";
-		};
-		4A2121184BF368D13A073D8DE8A6B2BC /* ios */ = {
-			isa = PBXGroup;
-			children = (
-				E8D82EDF2E247E07DBFC2884220BA3C2 /* .symlinks */,
-			);
-			name = ios;
-			path = ios;
-			sourceTree = "<group>";
-		};
-		4DA61C3916719359C8C9C8F4DADC8496 /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				6632C428F3C4E1BC46CE0E0172A9B5A0 /* .. */,
-			);
-			name = ..;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		4DCDFD4C3376DFD2F8E360D1CDCCEACD /* Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				C08C6C9791265A69559B0E1D6DCD7269 /* device_info_plus.modulemap */,
-				28F3A9132DB7B008D2DF03A6E24D7F82 /* device_info_plus-dummy.m */,
-				5BD5CF2E4726E109BF54090682313A0D /* device_info_plus-Info.plist */,
-				4C349C663FB9E721E8503FF139D22E5A /* device_info_plus-prefix.pch */,
-				FEAEC7DC75905D8E4E7A471ECC420907 /* device_info_plus-umbrella.h */,
-				D6F368FDBB00DBB2F129A5DC7846569A /* device_info_plus.debug.xcconfig */,
-				D119F237B149D475FBA595C3B37EEEA6 /* device_info_plus.release.xcconfig */,
-				EDB1140CB7533F86C80CB10D09C9B6F6 /* ResourceBundle-device_info_plus_privacy-device_info_plus-Info.plist */,
-			);
-			name = "Support Files";
-			path = "../../../../Pods/Target Support Files/device_info_plus";
-			sourceTree = "<group>";
-		};
-		51880D74388C6D7597F2758534E10915 /* Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				C9E4A7B73486D4E808FF519219C377CA /* Flutter.debug.xcconfig */,
-				57EB7024A7E156DD4C7EFD8C24A93D15 /* Flutter.release.xcconfig */,
-			);
-			name = "Support Files";
-			path = "../Pods/Target Support Files/Flutter";
-			sourceTree = "<group>";
-		};
-		537E840C4F4E30B706FD9D64B15C53A7 /* Pods-RunnerTests */ = {
-			isa = PBXGroup;
-			children = (
-				B0BD57AB3672E53828D11C2A3368023A /* Pods-RunnerTests.modulemap */,
-				11AA7018F95317D959D9D2E76CBB2377 /* Pods-RunnerTests-acknowledgements.markdown */,
-				79F83F4D505FA40C1CD18A8029181D59 /* Pods-RunnerTests-acknowledgements.plist */,
-				4D3DB54C128E3D88C0C9C7DDEA475ED7 /* Pods-RunnerTests-dummy.m */,
-				B00A5ECAED4CA0C16FF7C65365BC0334 /* Pods-RunnerTests-Info.plist */,
-				9E9B12BCE5540D02A80250C3EC16D399 /* Pods-RunnerTests-umbrella.h */,
-				03E8AD2E8B75443E12D3D3BD12A9900E /* Pods-RunnerTests.debug.xcconfig */,
-				E736E0C9C5B73D27B8865E363E2108AC /* Pods-RunnerTests.profile.xcconfig */,
-				AC8FE152530FBDCE460186B326C1A8FB /* Pods-RunnerTests.release.xcconfig */,
-			);
-			name = "Pods-RunnerTests";
-			path = "Target Support Files/Pods-RunnerTests";
-			sourceTree = "<group>";
-		};
-		53938245D7C0E6EC4E1BFF8A0C0CC939 /* plugins */ = {
-			isa = PBXGroup;
-			children = (
-				2AA66FE75937983A51AE3C91B0D782E5 /* device_info_plus */,
-			);
-			name = plugins;
-			path = plugins;
-			sourceTree = "<group>";
-		};
-		57A728E7FC1412FACA8C5BB89703CCED /* Documents */ = {
-			isa = PBXGroup;
-			children = (
-				A9DB5D5B3164CAD9980C48F58CDCCE60 /* GitHub */,
-			);
-			name = Documents;
-			path = Documents;
-			sourceTree = "<group>";
-		};
-		5D60E32858A96ADC041FC1924C17DBC2 /* plugins */ = {
-			isa = PBXGroup;
-			children = (
-				89361D71415CFECD4DB62D4E4D5FB980 /* device_info_plus */,
-			);
-			name = plugins;
-			path = plugins;
-			sourceTree = "<group>";
-		};
-		5D7B08150EE9D08B6FDAE80356656CB0 /* .symlinks */ = {
-			isa = PBXGroup;
-			children = (
-				5D60E32858A96ADC041FC1924C17DBC2 /* plugins */,
-			);
-			name = .symlinks;
-			path = .symlinks;
-			sourceTree = "<group>";
-		};
-		5E8C65F28ECF28042D62CF28DE59D9F5 /* ios */ = {
-			isa = PBXGroup;
-			children = (
-				2222F02518CD5CB92CCA341857B4DA35 /* .symlinks */,
-			);
-			name = ios;
-			path = ios;
-			sourceTree = "<group>";
-		};
-		634632215066817446C95643758302DD /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				147EA3F296CFBF4640A7632A52D6F658 /* Documents */,
-			);
-			name = ..;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		660F0A7F3C80094BD9AABEE9073B3599 /* azkary */ = {
-			isa = PBXGroup;
-			children = (
-				5E8C65F28ECF28042D62CF28DE59D9F5 /* ios */,
-			);
-			name = azkary;
-			path = azkary;
-			sourceTree = "<group>";
-		};
-		6632C428F3C4E1BC46CE0E0172A9B5A0 /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				634632215066817446C95643758302DD /* .. */,
-				1E585F7B8C2880D4381D7D9D041F7F3E /* Documents */,
-			);
-			name = ..;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		6846AB559E566EFDB8D23F0BD636A2D4 /* plugins */ = {
-			isa = PBXGroup;
-			children = (
-				73F33E6732A9B05685364C7152787A0C /* awesome_notifications_core */,
-			);
-			name = plugins;
-			path = plugins;
-			sourceTree = "<group>";
-		};
-		6C90A80BB2E6559DFB13F92A6098547B /* ios */ = {
-			isa = PBXGroup;
-			children = (
-				E4DBACBA141FD5E16681A63E88A3C6B9 /* Classes */,
-			);
-			name = ios;
-			path = ios;
-			sourceTree = "<group>";
-		};
-		6F091A83A975EF77D63280C910A0116B /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				3879F235EE2FD76D6D265FE523A4DFDE /* .. */,
-			);
-			name = ..;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		7068F1C886AD77D9F03D3035D264063C /* ios */ = {
-			isa = PBXGroup;
-			children = (
-				BD3854CE4898658D960CF158C2B70E59 /* .symlinks */,
-			);
-			name = ios;
-			path = ios;
 			sourceTree = "<group>";
 		};
 		726111D6ABC52D144DF067E2F5864DF3 /* IosAwnCore */ = {
@@ -905,165 +583,93 @@
 			path = IosAwnCore;
 			sourceTree = "<group>";
 		};
-		73F33E6732A9B05685364C7152787A0C /* awesome_notifications_core */ = {
+		791C9D83FBB2DE41F1B48494A4D38721 /* .. */ = {
 			isa = PBXGroup;
 			children = (
-				6C90A80BB2E6559DFB13F92A6098547B /* ios */,
+				C146C7444E96C7F6C3A56A329850A565 /* Projects */,
 			);
-			name = awesome_notifications_core;
-			path = awesome_notifications_core;
+			name = ..;
+			path = ..;
 			sourceTree = "<group>";
 		};
-		74C22B33DDD78246CD905426F4D70730 /* device_info_plus */ = {
+		7AECBA61365544F357B06DE1C8710425 /* iOS */ = {
 			isa = PBXGroup;
 			children = (
-				BD4073F5C3D0414479646C8030E1B06B /* .. */,
-				9536774F53886AA4D012E9C75EAE0807 /* Pod */,
-				4DCDFD4C3376DFD2F8E360D1CDCCEACD /* Support Files */,
+				2CB74A84DF62E0DBFFA4715EF79E08A1 /* Foundation.framework */,
 			);
-			name = device_info_plus;
-			path = ../.symlinks/plugins/device_info_plus/ios;
+			name = iOS;
 			sourceTree = "<group>";
 		};
-		75F35B96D00CAFEA8D27D52B0BB8A880 /* ios */ = {
+		88B11257427F608C0BCC2A957F8EE130 /* plugins */ = {
 			isa = PBXGroup;
 			children = (
-				8B57D48E7854C4EFACF7D8359F2F2D69 /* PrivacyInfo.xcprivacy */,
+				9FFC0F0F72B7F654F228400FB339FE58 /* awesome_notifications */,
+			);
+			name = plugins;
+			path = plugins;
+			sourceTree = "<group>";
+		};
+		8BF23D30BCEB5817C65D8FA470621C76 /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				F1613BB6D51A803707B71C769A14FE47 /* Flutter.debug.xcconfig */,
+				DD4AD5BE810A5B4A05DD851B032E76F5 /* Flutter.release.xcconfig */,
+			);
+			name = "Support Files";
+			path = "../Pods/Target Support Files/Flutter";
+			sourceTree = "<group>";
+		};
+		8C0DCCDAAC6F2839ECAAD4D4E2546416 /* Targets Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				F042B4FBBC40053213CCDE3BC9AFD6B0 /* Pods-Runner */,
+				BAE61183415414E7484764F8C3AE911E /* Pods-RunnerTests */,
+			);
+			name = "Targets Support Files";
+			sourceTree = "<group>";
+		};
+		8FAC2ABDAC792C979E82B27E21C71970 /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				26DE95758EBBCCDB627172E60B5513CD /* awesome_notifications.modulemap */,
+				AFB516695875C9781D195F35DEAA7964 /* awesome_notifications-dummy.m */,
+				70EE0A6CCA6850DD6C9D30E662C40258 /* awesome_notifications-Info.plist */,
+				F1CFD5164B0305606169C11C041239E9 /* awesome_notifications-prefix.pch */,
+				EBBCE1700E044EBE3B2939D27F46BFC9 /* awesome_notifications-umbrella.h */,
+				07E5D38FA87C3B8BE1EA38CFE5BDDF42 /* awesome_notifications.debug.xcconfig */,
+				F625D2DDD935A2D28062E034EC70D33F /* awesome_notifications.release.xcconfig */,
+			);
+			name = "Support Files";
+			path = "../../../../Pods/Target Support Files/awesome_notifications";
+			sourceTree = "<group>";
+		};
+		93DA7CF476CFD5ED5964FF27D4CA0336 /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				6921291AAF6EA9AA65C23B3DEC81E3BA /* .symlinks */,
 			);
 			name = ios;
 			path = ios;
 			sourceTree = "<group>";
 		};
-		777720D762A4603F61EE20C16150C432 /* awesome_notifications */ = {
+		9FFC0F0F72B7F654F228400FB339FE58 /* awesome_notifications */ = {
 			isa = PBXGroup;
 			children = (
-				F1A227DB063BBEBF7653C4D3A4C26B0E /* ios */,
+				23B55E070AC97350CB4B21CFBC99F1F7 /* ios */,
 			);
 			name = awesome_notifications;
 			path = awesome_notifications;
 			sourceTree = "<group>";
 		};
-		8761F3C679CC85CC44FB6D1492F18B0F /* Classes */ = {
+		A7C4A84CE9F3A5D264E898357A847814 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				77E1BBCB3B886B2B2EF32F2C7D9CEE4C /* AwesomeNotificationsPlugin.h */,
-				1D88053234EE725805009D312D62EEDB /* AwesomeNotificationsPlugin.m */,
-				91B8348E3E184A280522DD8BAC7CB979 /* lib */,
+				2C9D98AB36A1904531227600349C6F1E /* awesome_notifications */,
+				47745FE2547F29EEB429937D47C7C567 /* IosAwnCore */,
+				669E8F25E1897672BDB80B7EB784DA24 /* Pods-Runner */,
+				6C3345B1B3CAEDF5B03B1F731FDC492E /* Pods-RunnerTests */,
 			);
-			name = Classes;
-			path = Classes;
-			sourceTree = "<group>";
-		};
-		89361D71415CFECD4DB62D4E4D5FB980 /* device_info_plus */ = {
-			isa = PBXGroup;
-			children = (
-				75F35B96D00CAFEA8D27D52B0BB8A880 /* ios */,
-			);
-			name = device_info_plus;
-			path = device_info_plus;
-			sourceTree = "<group>";
-		};
-		8B5D6AAFEB7951930648AEF9215885CC /* Documents */ = {
-			isa = PBXGroup;
-			children = (
-				AD43FE2B91FAE5053B6BD046731368BE /* GitHub */,
-			);
-			name = Documents;
-			path = Documents;
-			sourceTree = "<group>";
-		};
-		91B8348E3E184A280522DD8BAC7CB979 /* lib */ = {
-			isa = PBXGroup;
-			children = (
-				DA7EA6D8C21100A4E0ABA3A58CE4FB33 /* DartAwesomeNotificationsExtension.swift */,
-				3244130DD6F321F14FF952EDB6DC026B /* DartBackgroundExecutor.swift */,
-				92D950DB85F5E42B65C6520D7B71F34F /* FlutterAudioUtils.swift */,
-				B0501B7ECE4FD73B517E4BCF5185273A /* FlutterBitmapUtils.swift */,
-				0AC42BBF8ED9DB0305B563990EA72249 /* SwiftAwesomeNotificationsPlugin.swift */,
-			);
-			name = lib;
-			path = lib;
-			sourceTree = "<group>";
-		};
-		9536774F53886AA4D012E9C75EAE0807 /* Pod */ = {
-			isa = PBXGroup;
-			children = (
-				0C3BA2E52AC349333BBC3D96958287B2 /* device_info_plus.podspec */,
-				5ECD673FF6BB8D3F5580931F7AC90881 /* LICENSE */,
-			);
-			name = Pod;
-			sourceTree = "<group>";
-		};
-		97A60E3C1D0D37DB92CD62CB413A6AFA /* Pod */ = {
-			isa = PBXGroup;
-			children = (
-				967A8020326C04680A093F74AD3AE7F2 /* awesome_notifications.podspec */,
-				7CA4FDE3B3C099B0FE3410D5E0F4EA44 /* LICENSE */,
-			);
-			name = Pod;
-			sourceTree = "<group>";
-		};
-		9C000DA7F70A64920ADFF4F16D335E34 /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				AB7028C695DAA9A6CE7C72D41F7FA6DB /* .. */,
-			);
-			name = ..;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		9ECDF80E4941FB20CC58AA647E6D47F0 /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				A81706497DC61926A3B87589324050C2 /* .. */,
-			);
-			name = ..;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		A274CD4974995413E1AD8EFD7D746B43 /* ios */ = {
-			isa = PBXGroup;
-			children = (
-				F28F3402E953953C397BD7BCDC62E85B /* Classes */,
-			);
-			name = ios;
-			path = ios;
-			sourceTree = "<group>";
-		};
-		A81706497DC61926A3B87589324050C2 /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				57A728E7FC1412FACA8C5BB89703CCED /* Documents */,
-			);
-			name = ..;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		A9DB5D5B3164CAD9980C48F58CDCCE60 /* GitHub */ = {
-			isa = PBXGroup;
-			children = (
-				C412F234914AF9B0F58A99067BA2ADF3 /* azkary */,
-			);
-			name = GitHub;
-			path = GitHub;
-			sourceTree = "<group>";
-		};
-		AB7028C695DAA9A6CE7C72D41F7FA6DB /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				06320056F21F848A0CBAD92B39F0B74A /* .. */,
-			);
-			name = ..;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		AD43FE2B91FAE5053B6BD046731368BE /* GitHub */ = {
-			isa = PBXGroup;
-			children = (
-				660F0A7F3C80094BD9AABEE9073B3599 /* azkary */,
-			);
-			name = GitHub;
-			path = GitHub;
+			name = Products;
 			sourceTree = "<group>";
 		};
 		B3A3907EEEA1880AF927B79617DAE057 /* Support Files */ = {
@@ -1081,188 +687,88 @@
 			path = "../Target Support Files/IosAwnCore";
 			sourceTree = "<group>";
 		};
-		B40731749B97E364D70BB852F5872F4F /* awesome_notifications */ = {
+		BAE61183415414E7484764F8C3AE911E /* Pods-RunnerTests */ = {
 			isa = PBXGroup;
 			children = (
-				33BDD5F6EBA1C5F941F30D8B757DD302 /* .. */,
-				97A60E3C1D0D37DB92CD62CB413A6AFA /* Pod */,
-				4A0A96F8211275A8879E071E5B43D5AE /* Support Files */,
+				4EAEAD39F53F5102ADF5507B18D6F538 /* Pods-RunnerTests.modulemap */,
+				E6021DAAABBC58B9047AB2CDEF8ED887 /* Pods-RunnerTests-acknowledgements.markdown */,
+				DC444BADAD90CC97436FD2D67270D573 /* Pods-RunnerTests-acknowledgements.plist */,
+				C69FAB2EA6ACF53E34EEA3D89EE0A1EB /* Pods-RunnerTests-dummy.m */,
+				9FEE4433B19693AADE6B37A2FCDF4436 /* Pods-RunnerTests-Info.plist */,
+				25161AFB13EEF2027B6BEDD59F823AC4 /* Pods-RunnerTests-umbrella.h */,
+				79AFEE92822856D3728059112A977DEF /* Pods-RunnerTests.debug.xcconfig */,
+				7414912FC0EFF2A6E3C1F7389ED1F468 /* Pods-RunnerTests.profile.xcconfig */,
+				279AE9926F964056B799B1F79C21C108 /* Pods-RunnerTests.release.xcconfig */,
 			);
-			name = awesome_notifications;
-			path = ../.symlinks/plugins/awesome_notifications/ios;
+			name = "Pods-RunnerTests";
+			path = "Target Support Files/Pods-RunnerTests";
 			sourceTree = "<group>";
 		};
-		B4B61B535F95BAD887A4F029492EF4EC /* GitHub */ = {
+		C146C7444E96C7F6C3A56A329850A565 /* Projects */ = {
 			isa = PBXGroup;
 			children = (
-				E3367CCD6FDECFD5132D913E1EEC9844 /* azkary */,
+				DAB42550C79A71560720036818873163 /* azkary */,
 			);
-			name = GitHub;
-			path = GitHub;
+			name = Projects;
+			path = Projects;
 			sourceTree = "<group>";
 		};
-		B9C692BF8759952B20DC4A3E747E2D8A /* azkary */ = {
+		C71D1A02DFB390938C1C463AF2A66F16 /* Development Pods */ = {
 			isa = PBXGroup;
 			children = (
-				18FDD0F44575782C0A6BB986E9DD5B5F /* ios */,
+				D5D6E2922D05FB471B739051B72B3BA5 /* awesome_notifications */,
+				3B2A7ED621A5D9CAACD77A353BA6D912 /* Flutter */,
 			);
-			name = azkary;
-			path = azkary;
+			name = "Development Pods";
 			sourceTree = "<group>";
 		};
-		BD3854CE4898658D960CF158C2B70E59 /* .symlinks */ = {
+		C7FC28231E10D53A9B44415B65BCC537 /* .. */ = {
 			isa = PBXGroup;
 			children = (
-				53938245D7C0E6EC4E1BFF8A0C0CC939 /* plugins */,
-			);
-			name = .symlinks;
-			path = .symlinks;
-			sourceTree = "<group>";
-		};
-		BD4073F5C3D0414479646C8030E1B06B /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				4183171EE5810C1B47F113F3A9C2F2CD /* .. */,
+				5B1F3594718189D0BAA2BC0116AE73AC /* .. */,
 			);
 			name = ..;
-			path = "../../../../../../../../.pub-cache/hosted/pub.dev/device_info_plus-10.1.2/ios";
-			sourceTree = "<group>";
-		};
-		C2F93690A5586135F862DAD6F5BDA0F5 /* Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				3D850F5551E47ED2E12B39020192E8B0 /* awesome_notifications_core.modulemap */,
-				625BC1E9553F8C158643D17043E78CD6 /* awesome_notifications_core-dummy.m */,
-				2CF52DAFF89699ADB7B22F7975E22CD3 /* awesome_notifications_core-Info.plist */,
-				C172FF251E2FA4692C5188CFDC82BD97 /* awesome_notifications_core-prefix.pch */,
-				91810D19B5917E4C3FB041B1927FC18B /* awesome_notifications_core-umbrella.h */,
-				A55605334044AD92B61B75F31607F0F4 /* awesome_notifications_core.debug.xcconfig */,
-				F8521C8F022C4B458FFD32584C01C793 /* awesome_notifications_core.release.xcconfig */,
-			);
-			name = "Support Files";
-			path = "../../../../Pods/Target Support Files/awesome_notifications_core";
-			sourceTree = "<group>";
-		};
-		C412F234914AF9B0F58A99067BA2ADF3 /* azkary */ = {
-			isa = PBXGroup;
-			children = (
-				4A2121184BF368D13A073D8DE8A6B2BC /* ios */,
-			);
-			name = azkary;
-			path = azkary;
+			path = ..;
 			sourceTree = "<group>";
 		};
 		CF1408CF629C7361332E53B88F7BD30C = {
 			isa = PBXGroup;
 			children = (
 				9D940727FF8FB9C785EB98E56350EF41 /* Podfile */,
-				F3F94B0D43428EA05D95F8A8CE209102 /* Development Pods */,
+				C71D1A02DFB390938C1C463AF2A66F16 /* Development Pods */,
 				D210D550F4EA176C3123ED886F8F87F5 /* Frameworks */,
 				ECF735A67BF5E1670E0ADBE3ED083646 /* Pods */,
-				D6EE79E76123A1D0B4AEF5E3DF79E881 /* Products */,
-				2DB8426A477BA92773F00012EBA84D53 /* Targets Support Files */,
+				A7C4A84CE9F3A5D264E898357A847814 /* Products */,
+				8C0DCCDAAC6F2839ECAAD4D4E2546416 /* Targets Support Files */,
 			);
 			sourceTree = "<group>";
 		};
 		D210D550F4EA176C3123ED886F8F87F5 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				E4801F62A6B08CD9B5410329F1A18FDE /* iOS */,
+				7AECBA61365544F357B06DE1C8710425 /* iOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		D6EE79E76123A1D0B4AEF5E3DF79E881 /* Products */ = {
+		D5D6E2922D05FB471B739051B72B3BA5 /* awesome_notifications */ = {
 			isa = PBXGroup;
 			children = (
-				2C9D98AB36A1904531227600349C6F1E /* awesome_notifications */,
-				EC2D86C412C18C5BD112520373EDBD46 /* awesome_notifications_core */,
-				02A736E1BDACFC0A6CAE810130768C55 /* device_info_plus */,
-				AF5281419A326DD7CD6E32341946DFEE /* device_info_plus-device_info_plus_privacy */,
-				47745FE2547F29EEB429937D47C7C567 /* IosAwnCore */,
-				669E8F25E1897672BDB80B7EB784DA24 /* Pods-Runner */,
-				6C3345B1B3CAEDF5B03B1F731FDC492E /* Pods-RunnerTests */,
+				416A2F9DFA28154FB818671C6ADFA785 /* .. */,
+				5D9D81D576271BD8E9C49C3346CF24CF /* Pod */,
+				8FAC2ABDAC792C979E82B27E21C71970 /* Support Files */,
 			);
-			name = Products;
+			name = awesome_notifications;
+			path = ../.symlinks/plugins/awesome_notifications/ios;
 			sourceTree = "<group>";
 		};
-		DA592A1D62F3B29E464B2DE8F12AE6E5 /* Pod */ = {
+		DAB42550C79A71560720036818873163 /* azkary */ = {
 			isa = PBXGroup;
 			children = (
-				83A29FA426E7A0B52CA9C68FDC17438E /* Flutter.podspec */,
-			);
-			name = Pod;
-			sourceTree = "<group>";
-		};
-		E17E091A954D2F12D5DBE1C6B2B6821D /* Pod */ = {
-			isa = PBXGroup;
-			children = (
-				1B47161E62C5303B7AE6E5BE43ADACA3 /* awesome_notifications_core.podspec */,
-				7020C1875A2A1876E7955072D8E396C0 /* LICENSE */,
-			);
-			name = Pod;
-			sourceTree = "<group>";
-		};
-		E3367CCD6FDECFD5132D913E1EEC9844 /* azkary */ = {
-			isa = PBXGroup;
-			children = (
-				7068F1C886AD77D9F03D3035D264063C /* ios */,
+				93DA7CF476CFD5ED5964FF27D4CA0336 /* ios */,
 			);
 			name = azkary;
 			path = azkary;
-			sourceTree = "<group>";
-		};
-		E4801F62A6B08CD9B5410329F1A18FDE /* iOS */ = {
-			isa = PBXGroup;
-			children = (
-				384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */,
-			);
-			name = iOS;
-			sourceTree = "<group>";
-		};
-		E4DBACBA141FD5E16681A63E88A3C6B9 /* Classes */ = {
-			isa = PBXGroup;
-			children = (
-				88653FC614DF09CA57FDF0DD8C108C19 /* AwesomeNotificationsCorePlugin.swift */,
-			);
-			name = Classes;
-			path = Classes;
-			sourceTree = "<group>";
-		};
-		E7FF480CCB5E8F0D55F631A566F0EB69 /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				6F091A83A975EF77D63280C910A0116B /* .. */,
-			);
-			name = ..;
-			path = "../../../../../../../../.pub-cache/hosted/pub.dev/awesome_notifications_core-0.10.1/ios";
-			sourceTree = "<group>";
-		};
-		E806A4F97D48F5FD3B4CA1BC617EA1F5 /* Pods-Runner */ = {
-			isa = PBXGroup;
-			children = (
-				C24C1A035F22D24883C6F1876F274C6F /* Pods-Runner.modulemap */,
-				ECDF6AA713870989438BA93B395DC557 /* Pods-Runner-acknowledgements.markdown */,
-				1B136F41D5B5FAE96EA576E768A5771D /* Pods-Runner-acknowledgements.plist */,
-				E794494AB90477BA94C681E994ADF341 /* Pods-Runner-dummy.m */,
-				773BFCE41424EB8EBB72EF3F6A5FB719 /* Pods-Runner-frameworks.sh */,
-				0AFB643DA4919253F749E2836A5AAFDC /* Pods-Runner-Info.plist */,
-				499E3722E8DACDC2AAA6C15AD1796520 /* Pods-Runner-umbrella.h */,
-				728A5ED1DD60BAC8C8F382A87B976F84 /* Pods-Runner.debug.xcconfig */,
-				C50FD10CD19FF6999637BA5ECAF1681B /* Pods-Runner.profile.xcconfig */,
-				B703785507B22BAF0B800737429577EC /* Pods-Runner.release.xcconfig */,
-			);
-			name = "Pods-Runner";
-			path = "Target Support Files/Pods-Runner";
-			sourceTree = "<group>";
-		};
-		E8D82EDF2E247E07DBFC2884220BA3C2 /* .symlinks */ = {
-			isa = PBXGroup;
-			children = (
-				6846AB559E566EFDB8D23F0BD636A2D4 /* plugins */,
-			);
-			name = .symlinks;
-			path = .symlinks;
 			sourceTree = "<group>";
 		};
 		ECF735A67BF5E1670E0ADBE3ED083646 /* Pods */ = {
@@ -1273,64 +779,34 @@
 			name = Pods;
 			sourceTree = "<group>";
 		};
-		F1A227DB063BBEBF7653C4D3A4C26B0E /* ios */ = {
+		F042B4FBBC40053213CCDE3BC9AFD6B0 /* Pods-Runner */ = {
 			isa = PBXGroup;
 			children = (
-				8761F3C679CC85CC44FB6D1492F18B0F /* Classes */,
+				741AF7A479589D468A9AB7C5439FD263 /* Pods-Runner.modulemap */,
+				B83C1361E8F9540E4F7C49F51687CF69 /* Pods-Runner-acknowledgements.markdown */,
+				1E1A72237FA35083A242BD421D6220C4 /* Pods-Runner-acknowledgements.plist */,
+				B5272D6CEF28BDD6741387685299EE3E /* Pods-Runner-dummy.m */,
+				C021E4AABEF8EAA06CAB941E0A3F6EEE /* Pods-Runner-Info.plist */,
+				6C9BB9247CF9D418C3A48BE7C920AB50 /* Pods-Runner-umbrella.h */,
+				D8B4AD31A3A037E9E2FA5B1152347AB5 /* Pods-Runner.debug.xcconfig */,
+				07D4984E9E173C9B448E6D8403F02481 /* Pods-Runner.profile.xcconfig */,
+				D3EE933D3F4BCEBC298AF2CD2BE35204 /* Pods-Runner.release.xcconfig */,
 			);
-			name = ios;
-			path = ios;
+			name = "Pods-Runner";
+			path = "Target Support Files/Pods-Runner";
 			sourceTree = "<group>";
 		};
-		F28F3402E953953C397BD7BCDC62E85B /* Classes */ = {
+		F1B74FEA91F51072D327E40142B4B6CC /* Pod */ = {
 			isa = PBXGroup;
 			children = (
-				5569C690ADA8D03CF4305CC0FB8874A0 /* FPPDeviceInfoPlusPlugin.h */,
-				47366649CFE2D7A42BB0C2380F72F180 /* FPPDeviceInfoPlusPlugin.m */,
+				51621013DFC25C62756BAA7EE1F2C370 /* Flutter.podspec */,
 			);
-			name = Classes;
-			path = Classes;
-			sourceTree = "<group>";
-		};
-		F35A62BE1148C9AF2F29466D13217DF0 /* .. */ = {
-			isa = PBXGroup;
-			children = (
-				4DA61C3916719359C8C9C8F4DADC8496 /* .. */,
-			);
-			name = ..;
-			path = ..;
-			sourceTree = "<group>";
-		};
-		F3F94B0D43428EA05D95F8A8CE209102 /* Development Pods */ = {
-			isa = PBXGroup;
-			children = (
-				B40731749B97E364D70BB852F5872F4F /* awesome_notifications */,
-				0744FD3EFA178D61ADFE00A51D89FEB0 /* awesome_notifications_core */,
-				74C22B33DDD78246CD905426F4D70730 /* device_info_plus */,
-				06A35EB97201F17F05DD4E33B5EF4224 /* Flutter */,
-			);
-			name = "Development Pods";
+			name = Pod;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
-		3948E1A5F66C4A712C40A9282FB3D9F1 /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				2F900AFD98302DE136CEA14185E59A55 /* awesome_notifications_core-umbrella.h in Headers */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		46E61DF29C97A42D24511FE59E809AB2 /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				2E47126B7C3D324D8915F4CA5A3BAECD /* Pods-Runner-umbrella.h in Headers */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		4E86814D003B417DD3CDC71E1CC56E96 /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
@@ -1339,21 +815,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		BADC54F9481B682B1201746BDF4A7FD6 /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				DC12F30FF294396B9BAD6813E8F613F6 /* device_info_plus-umbrella.h in Headers */,
-				DDE74CD5A4F1E3105DDDA911BF2BD97F /* FPPDeviceInfoPlusPlugin.h in Headers */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		F0A602CC48CAA5FAF112EF287A65A8F1 /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				06C0E3CBADB9277FC0AE21CE8A93C809 /* awesome_notifications-umbrella.h in Headers */,
-				4E468FF35D159CB076123F328DF3E447 /* AwesomeNotificationsPlugin.h in Headers */,
+				BAB87BBFF2A7237061AF538E5E40826F /* AwesomeNotificationsPlugin.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0E8964B33820622F73FD53BC3E27E3B /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				15644000B934E958738DFED90E7F076A /* Pods-Runner-umbrella.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1380,50 +855,28 @@
 			buildRules = (
 			);
 			dependencies = (
-				6408A5AB65586070FC4ADF25C6A96CD6 /* PBXTargetDependency */,
+				40445DA41CCE61BA8C3812AB90755665 /* PBXTargetDependency */,
 			);
 			name = "Pods-RunnerTests";
 			productName = Pods_RunnerTests;
 			productReference = 6C3345B1B3CAEDF5B03B1F731FDC492E /* Pods-RunnerTests */;
 			productType = "com.apple.product-type.framework";
 		};
-		77A51E6814DE611A5B73D37FF0402B9A /* device_info_plus */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 24969585CCFDB09D47893E29454F2B1C /* Build configuration list for PBXNativeTarget "device_info_plus" */;
-			buildPhases = (
-				BADC54F9481B682B1201746BDF4A7FD6 /* Headers */,
-				11413ACD572C7DCC9D7B2AFC3BC072E6 /* Sources */,
-				4088E36E60AE3EB12D934A07B2FEB9E5 /* Frameworks */,
-				30119728004EDAC4231E93FBDD8CA1E9 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				98A420AA140DD99DB584C68ECBA5260D /* PBXTargetDependency */,
-				A1F36C6AC2A8037F6E71AA0FE51D1C65 /* PBXTargetDependency */,
-			);
-			name = device_info_plus;
-			productName = device_info_plus;
-			productReference = 02A736E1BDACFC0A6CAE810130768C55 /* device_info_plus */;
-			productType = "com.apple.product-type.framework";
-		};
 		8B74B458B450D74B75744B87BD747314 /* Pods-Runner */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A8866A797F97568EF4DAD06AE5F8EDED /* Build configuration list for PBXNativeTarget "Pods-Runner" */;
+			buildConfigurationList = 64751E68BE4F2A67E1DE1D8D85A1FC0F /* Build configuration list for PBXNativeTarget "Pods-Runner" */;
 			buildPhases = (
-				46E61DF29C97A42D24511FE59E809AB2 /* Headers */,
-				1AAE7243B96090BE214109845FCE0B57 /* Sources */,
-				8480915820020C98560C443434441D92 /* Frameworks */,
-				2198EB470C28B3AF1C522C3DE9ED62D0 /* Resources */,
+				F0E8964B33820622F73FD53BC3E27E3B /* Headers */,
+				6F7E30AABFACC950B0E781ED7D3FBB73 /* Sources */,
+				391927E7AA40DFE767008F636B8F84A3 /* Frameworks */,
+				3F49100A5C520EB325C14D93B8849840 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				B6D7A89E0C96227BF9DF73F319CA0BEA /* PBXTargetDependency */,
-				344ED23F6C20FE5B24B9CCAD49F46F5A /* PBXTargetDependency */,
-				DE1B577B9B0FE7FB0B3CA77E38EFDE3B /* PBXTargetDependency */,
-				8767F816C381024A74B7B93C4A1C7EF6 /* PBXTargetDependency */,
-				42C8396750CFDEBE0281B1B60ACE0AD7 /* PBXTargetDependency */,
+				2485FAE2D74FDAC63EA64334EC9FA51D /* PBXTargetDependency */,
+				690A2A3257C5AD1A72FFF887C0DF0768 /* PBXTargetDependency */,
+				63ECAB339F497EAC0713ED177848597A /* PBXTargetDependency */,
 			);
 			name = "Pods-Runner";
 			productName = Pods_Runner;
@@ -1460,49 +913,13 @@
 			buildRules = (
 			);
 			dependencies = (
-				7492E3C55FF5F52D0B36923C69E93F8D /* PBXTargetDependency */,
-				5F9A3CDF5E5D0E9E7B1459DA7A7BE7F5 /* PBXTargetDependency */,
+				32294923493225012224FD4E2CD6F83C /* PBXTargetDependency */,
+				B0CBA3498D83F5033E4BDA171F224BC7 /* PBXTargetDependency */,
 			);
 			name = awesome_notifications;
 			productName = awesome_notifications;
 			productReference = 2C9D98AB36A1904531227600349C6F1E /* awesome_notifications */;
 			productType = "com.apple.product-type.framework";
-		};
-		9DCE21D218B1DF6CC578ECDF07EA13F3 /* awesome_notifications_core */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 3F3178552575B2D972DAE8D22AEA1E7D /* Build configuration list for PBXNativeTarget "awesome_notifications_core" */;
-			buildPhases = (
-				3948E1A5F66C4A712C40A9282FB3D9F1 /* Headers */,
-				D32E5EB9F27B95CB4BD1A7D310E3F496 /* Sources */,
-				70EA83173C59468EB3A070F08DAFE2EA /* Frameworks */,
-				315F6D41B628738DFBBD88BECF1E464C /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				A08010470815F7097E3DB934355C75C4 /* PBXTargetDependency */,
-			);
-			name = awesome_notifications_core;
-			productName = awesome_notifications_core;
-			productReference = EC2D86C412C18C5BD112520373EDBD46 /* awesome_notifications_core */;
-			productType = "com.apple.product-type.framework";
-		};
-		E367E56E14775331055061615FED1E9B /* device_info_plus-device_info_plus_privacy */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 0433BAAAA6D28B86D7E37D6D4BEA42B1 /* Build configuration list for PBXNativeTarget "device_info_plus-device_info_plus_privacy" */;
-			buildPhases = (
-				B2682BF91B98333E888762ED02999BD7 /* Sources */,
-				D149129226EF4467F5969B5D598F0126 /* Frameworks */,
-				35C053829D62BF725CBF5D726F04BEE7 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = "device_info_plus-device_info_plus_privacy";
-			productName = device_info_plus_privacy;
-			productReference = AF5281419A326DD7CD6E32341946DFEE /* device_info_plus-device_info_plus_privacy */;
-			productType = "com.apple.product-type.bundle";
 		};
 /* End PBXNativeTarget section */
 
@@ -1523,15 +940,12 @@
 			);
 			mainGroup = CF1408CF629C7361332E53B88F7BD30C;
 			minimizedProjectReferenceProxies = 0;
-			preferredProjectObjectVersion = 77;
-			productRefGroup = D6EE79E76123A1D0B4AEF5E3DF79E881 /* Products */;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = A7C4A84CE9F3A5D264E898357A847814 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				95AE53E0C32BA58ECAF2214A68A3BED0 /* awesome_notifications */,
-				9DCE21D218B1DF6CC578ECDF07EA13F3 /* awesome_notifications_core */,
-				77A51E6814DE611A5B73D37FF0402B9A /* device_info_plus */,
-				E367E56E14775331055061615FED1E9B /* device_info_plus-device_info_plus_privacy */,
 				1EFDDC32A34D56D411E640A81DCD9E73 /* Flutter */,
 				953894DFC6134A20D38BD66B1B64B44E /* IosAwnCore */,
 				8B74B458B450D74B75744B87BD747314 /* Pods-Runner */,
@@ -1548,13 +962,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		2198EB470C28B3AF1C522C3DE9ED62D0 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		2FF24DADCFF3C796837559DBB1C21E0A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1562,26 +969,10 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		30119728004EDAC4231E93FBDD8CA1E9 /* Resources */ = {
+		3F49100A5C520EB325C14D93B8849840 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D2AED31E73C9FFFD72644304204BBC91 /* device_info_plus-device_info_plus_privacy in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		315F6D41B628738DFBBD88BECF1E464C /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		35C053829D62BF725CBF5D726F04BEE7 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				DCFFD4725C4F6FABFD797B607A1DB6CA /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1603,27 +994,11 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		11413ACD572C7DCC9D7B2AFC3BC072E6 /* Sources */ = {
+		6F7E30AABFACC950B0E781ED7D3FBB73 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BDEBED02C297741CABF8E1F47C28C9B8 /* device_info_plus-dummy.m in Sources */,
-				AF326C65B75FDF8A312FE35F65F40A36 /* FPPDeviceInfoPlusPlugin.m in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		1AAE7243B96090BE214109845FCE0B57 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				000524BE827C3F07BF28147F4B2676DB /* Pods-Runner-dummy.m in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		B2682BF91B98333E888762ED02999BD7 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				7E969BD444FDBC2B8625664C6A0E3CB3 /* Pods-Runner-dummy.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1632,21 +1007,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				95A19FFFAD8B8B199BB087CD12F58530 /* awesome_notifications-dummy.m in Sources */,
-				FAC9D01DF4C2B36A751ACF1B45EA2506 /* AwesomeNotificationsPlugin.m in Sources */,
-				ED070B0076F01730ED10D4323227EA18 /* DartAwesomeNotificationsExtension.swift in Sources */,
-				BAA942CD21C0FEA69EB8F7DAE22C82D2 /* DartBackgroundExecutor.swift in Sources */,
-				0633999D1EE0EA8FAE6C9DFAFBEFFC51 /* FlutterAudioUtils.swift in Sources */,
-				E17929220CBAE114258AB87BBB2E396F /* FlutterBitmapUtils.swift in Sources */,
-				211553BF3CFCAF6DB9AB8F148B166BE7 /* SwiftAwesomeNotificationsPlugin.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		D32E5EB9F27B95CB4BD1A7D310E3F496 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				7A372F67AB1B97EA69B18615934D5684 /* awesome_notifications_core-dummy.m in Sources */,
-				8509F679E380C4C1050BABC9834A0F9C /* AwesomeNotificationsCorePlugin.swift in Sources */,
+				EB07ED989AD36D8CBDCD9483DF2090CB /* AwesomeNotificationsPlugin.m in Sources */,
+				0970C9440817AFA864C87F2DFA6AE92D /* DartAwesomeNotificationsExtension.swift in Sources */,
+				4F74B19F7269FF2954F7A28B390F80B5 /* DartBackgroundExecutor.swift in Sources */,
+				C009B641347C323A65F4A9884128A438 /* FlutterAudioUtils.swift in Sources */,
+				C0AFD0716C45280AEBBB028881AB2CB0 /* FlutterBitmapUtils.swift in Sources */,
+				D4107F3DD8A8F2C8D6CD19A412A67D73 /* SwiftAwesomeNotificationsPlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1756,78 +1122,48 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		344ED23F6C20FE5B24B9CCAD49F46F5A /* PBXTargetDependency */ = {
+		2485FAE2D74FDAC63EA64334EC9FA51D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = IosAwnCore;
-			target = 953894DFC6134A20D38BD66B1B64B44E /* IosAwnCore */;
-			targetProxy = 4654004F0C836B5DA51D77EEA2BBE943 /* PBXContainerItemProxy */;
+			name = Flutter;
+			target = 1EFDDC32A34D56D411E640A81DCD9E73 /* Flutter */;
+			targetProxy = 1D5861A71998C08F8AD665FFD79740BC /* PBXContainerItemProxy */;
 		};
-		42C8396750CFDEBE0281B1B60ACE0AD7 /* PBXTargetDependency */ = {
+		32294923493225012224FD4E2CD6F83C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = device_info_plus;
-			target = 77A51E6814DE611A5B73D37FF0402B9A /* device_info_plus */;
-			targetProxy = FFC25322D266CC79CEE021EFDFC70190 /* PBXContainerItemProxy */;
+			name = Flutter;
+			target = 1EFDDC32A34D56D411E640A81DCD9E73 /* Flutter */;
+			targetProxy = DC14285DA8505CB0094E6C040E54644A /* PBXContainerItemProxy */;
 		};
-		5F9A3CDF5E5D0E9E7B1459DA7A7BE7F5 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = IosAwnCore;
-			target = 953894DFC6134A20D38BD66B1B64B44E /* IosAwnCore */;
-			targetProxy = 97AD5F8615AC2FA5C9837B579F8D9315 /* PBXContainerItemProxy */;
-		};
-		6408A5AB65586070FC4ADF25C6A96CD6 /* PBXTargetDependency */ = {
+		40445DA41CCE61BA8C3812AB90755665 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = "Pods-Runner";
 			target = 8B74B458B450D74B75744B87BD747314 /* Pods-Runner */;
-			targetProxy = 699C9DD636A00C33FCB16D632BF597D8 /* PBXContainerItemProxy */;
+			targetProxy = 5499B3A885FC000E804C6013AD65131F /* PBXContainerItemProxy */;
 		};
-		7492E3C55FF5F52D0B36923C69E93F8D /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = Flutter;
-			target = 1EFDDC32A34D56D411E640A81DCD9E73 /* Flutter */;
-			targetProxy = 9863D12931C96747D98036FD7E377799 /* PBXContainerItemProxy */;
-		};
-		8767F816C381024A74B7B93C4A1C7EF6 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = awesome_notifications_core;
-			target = 9DCE21D218B1DF6CC578ECDF07EA13F3 /* awesome_notifications_core */;
-			targetProxy = 6C3E8A556586B2D207A7875394E9324B /* PBXContainerItemProxy */;
-		};
-		98A420AA140DD99DB584C68ECBA5260D /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = Flutter;
-			target = 1EFDDC32A34D56D411E640A81DCD9E73 /* Flutter */;
-			targetProxy = DC8888E4F3ABC622A747B1657D6F731E /* PBXContainerItemProxy */;
-		};
-		A08010470815F7097E3DB934355C75C4 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = Flutter;
-			target = 1EFDDC32A34D56D411E640A81DCD9E73 /* Flutter */;
-			targetProxy = A5F008298B4457767D46A40AA40DE69C /* PBXContainerItemProxy */;
-		};
-		A1F36C6AC2A8037F6E71AA0FE51D1C65 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = "device_info_plus-device_info_plus_privacy";
-			target = E367E56E14775331055061615FED1E9B /* device_info_plus-device_info_plus_privacy */;
-			targetProxy = 4862C8C01E94723F5B93E1851D711234 /* PBXContainerItemProxy */;
-		};
-		B6D7A89E0C96227BF9DF73F319CA0BEA /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = Flutter;
-			target = 1EFDDC32A34D56D411E640A81DCD9E73 /* Flutter */;
-			targetProxy = FCCE5EA79EBDBEAF596CDB0BC7878B7C /* PBXContainerItemProxy */;
-		};
-		DE1B577B9B0FE7FB0B3CA77E38EFDE3B /* PBXTargetDependency */ = {
+		63ECAB339F497EAC0713ED177848597A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = awesome_notifications;
 			target = 95AE53E0C32BA58ECAF2214A68A3BED0 /* awesome_notifications */;
-			targetProxy = 89243F880EB41A033929D08A033CC5AC /* PBXContainerItemProxy */;
+			targetProxy = A136D55886721B79CC5F207DD7599DB5 /* PBXContainerItemProxy */;
+		};
+		690A2A3257C5AD1A72FFF887C0DF0768 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = IosAwnCore;
+			target = 953894DFC6134A20D38BD66B1B64B44E /* IosAwnCore */;
+			targetProxy = 7003431215545D0D632F46DEAA003DFC /* PBXContainerItemProxy */;
+		};
+		B0CBA3498D83F5033E4BDA171F224BC7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = IosAwnCore;
+			target = 953894DFC6134A20D38BD66B1B64B44E /* IosAwnCore */;
+			targetProxy = 0D650AAA307243CFB692EF080548D993 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		074B7B228B11C2BFA19D5F045465E7E6 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9F8866D9407959B9D9E5075F39FCFE8A /* awesome_notifications.release.xcconfig */;
+			baseConfigurationReference = F625D2DDD935A2D28062E034EC70D33F /* awesome_notifications.release.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = NO;
 				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
@@ -1846,11 +1182,11 @@
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
 				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
 					"$(inherited)",
 				);
 				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
 					"$(inherited)",
 				);
 				GCC_PREFIX_HEADER = "Target Support Files/awesome_notifications/awesome_notifications-prefix.pch";
@@ -1884,50 +1220,28 @@
 			};
 			name = Release;
 		};
-		15CAD0E630023BEE198221EF9C926C39 /* Debug */ = {
+		096ECCDECA9610F049EFD63F1E70C660 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D6F368FDBB00DBB2F129A5DC7846569A /* device_info_plus.debug.xcconfig */;
+			baseConfigurationReference = F1613BB6D51A803707B71C769A14FE47 /* Flutter.debug.xcconfig */;
 			buildSettings = {
-				CODE_SIGNING_ALLOWED = NO;
-				CODE_SIGNING_IDENTITY = "-";
-				CODE_SIGNING_REQUIRED = NO;
-				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/device_info_plus";
-				EXPANDED_CODE_SIGN_IDENTITY = "-";
-				IBSC_MODULE = device_info_plus;
-				INFOPLIST_FILE = "Target Support Files/device_info_plus/ResourceBundle-device_info_plus_privacy-device_info_plus-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				ONLY_ACTIVE_ARCH = NO;
-				PRODUCT_NAME = device_info_plus_privacy;
 				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				WRAPPER_EXTENSION = bundle;
 			};
 			name = Debug;
 		};
-		1CFB11F50CB9A8B3795FF94C3C978AAF /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = D119F237B149D475FBA595C3B37EEEA6 /* device_info_plus.release.xcconfig */;
-			buildSettings = {
-				CODE_SIGNING_ALLOWED = NO;
-				CODE_SIGNING_IDENTITY = "-";
-				CODE_SIGNING_REQUIRED = NO;
-				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/device_info_plus";
-				EXPANDED_CODE_SIGN_IDENTITY = "-";
-				IBSC_MODULE = device_info_plus;
-				INFOPLIST_FILE = "Target Support Files/device_info_plus/ResourceBundle-device_info_plus_privacy-device_info_plus-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				PRODUCT_NAME = device_info_plus_privacy;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				WRAPPER_EXTENSION = bundle;
-			};
-			name = Release;
-		};
 		1DD818549E3AB105047AA2462707A04C /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = AC8FE152530FBDCE460186B326C1A8FB /* Pods-RunnerTests.release.xcconfig */;
+			baseConfigurationReference = 279AE9926F964056B799B1F79C21C108 /* Pods-RunnerTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -1946,11 +1260,11 @@
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
 				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
 					"$(inherited)",
 				);
 				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests-Info.plist";
@@ -1982,210 +1296,37 @@
 			};
 			name = Release;
 		};
-		2EE37FF6450F385833591BAFAACB9D61 /* Profile */ = {
+		34F62E02B79447F4E78C44F7D3A4E8BA /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C50FD10CD19FF6999637BA5ECAF1681B /* Pods-Runner.profile.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
-					"$(inherited)",
-				);
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
-					"$(inherited)",
-				);
-				INFOPLIST_FILE = "Target Support Files/Pods-Runner/Pods-Runner-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Runner/Pods-Runner.modulemap";
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					Flutter,
-				);
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Profile;
-		};
-		2F17298ED360319360DB000518AE9181 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 728A5ED1DD60BAC8C8F382A87B976F84 /* Pods-Runner.debug.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64\"",
-					"$(inherited)",
-				);
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
-					"$(inherited)",
-				);
-				INFOPLIST_FILE = "Target Support Files/Pods-Runner/Pods-Runner-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Runner/Pods-Runner.modulemap";
-				ONLY_ACTIVE_ARCH = NO;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					Flutter,
-				);
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
-		5FE4D16995D2755F7AD8ADD382AA8465 /* Profile */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9F8866D9407959B9D9E5075F39FCFE8A /* awesome_notifications.release.xcconfig */;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = NO;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
-					"$(inherited)",
-				);
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
-					"$(inherited)",
-				);
-				GCC_PREFIX_HEADER = "Target Support Files/awesome_notifications/awesome_notifications-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/awesome_notifications/awesome_notifications-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/awesome_notifications/awesome_notifications.modulemap";
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					Flutter,
-				);
-				PRODUCT_MODULE_NAME = awesome_notifications;
-				PRODUCT_NAME = awesome_notifications;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 5.3;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Profile;
-		};
-		66AB2934750D40AD8076557987F1C242 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = C9E4A7B73486D4E808FF519219C377CA /* Flutter.debug.xcconfig */;
+			baseConfigurationReference = DD4AD5BE810A5B4A05DD851B032E76F5 /* Flutter.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				ONLY_ACTIVE_ARCH = NO;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
 			};
-			name = Debug;
+			name = Release;
 		};
-		750BCAC004D02ED11B148B74E8B75AD4 /* Debug */ = {
+		54AE84C0BB964EDE7635DA444ED3F5DC /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0A8201CF3D3DCF5AEDEB5A8099EA9BE0 /* awesome_notifications.debug.xcconfig */;
+			baseConfigurationReference = D3EE933D3F4BCEBC298AF2CD2BE35204 /* Pods-Runner.release.xcconfig */;
 			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = NO;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
 				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
@@ -2195,92 +1336,34 @@
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
 				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64\"",
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
 					"$(inherited)",
 				);
 				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
 					"$(inherited)",
 				);
-				GCC_PREFIX_HEADER = "Target Support Files/awesome_notifications/awesome_notifications-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/awesome_notifications/awesome_notifications-Info.plist";
+				INFOPLIST_FILE = "Target Support Files/Pods-Runner/Pods-Runner-Info.plist";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
 				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/awesome_notifications/awesome_notifications.modulemap";
-				ONLY_ACTIVE_ARCH = NO;
+				MODULEMAP_FILE = "Target Support Files/Pods-Runner/Pods-Runner.modulemap";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-framework",
 					Flutter,
 				);
-				PRODUCT_MODULE_NAME = awesome_notifications;
-				PRODUCT_NAME = awesome_notifications;
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 5.3;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
-		7FEE375BD65EE893BA4961F09F8C56BA /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = D119F237B149D475FBA595C3B37EEEA6 /* device_info_plus.release.xcconfig */;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
-					"$(inherited)",
-				);
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
-					"$(inherited)",
-				);
-				GCC_PREFIX_HEADER = "Target Support Files/device_info_plus/device_info_plus-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/device_info_plus/device_info_plus-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MODULEMAP_FILE = "Target Support Files/device_info_plus/device_info_plus.modulemap";
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					Flutter,
-				);
-				PRODUCT_MODULE_NAME = device_info_plus;
-				PRODUCT_NAME = device_info_plus;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
@@ -2289,27 +1372,142 @@
 			};
 			name = Release;
 		};
-		90A7FED8298452D5A647874351D1A6AF /* Profile */ = {
+		5FE4D16995D2755F7AD8ADD382AA8465 /* Profile */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D119F237B149D475FBA595C3B37EEEA6 /* device_info_plus.release.xcconfig */;
+			baseConfigurationReference = F625D2DDD935A2D28062E034EC70D33F /* awesome_notifications.release.xcconfig */;
 			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = NO;
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGNING_ALLOWED = NO;
-				CODE_SIGNING_IDENTITY = "-";
-				CODE_SIGNING_REQUIRED = NO;
-				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/device_info_plus";
-				EXPANDED_CODE_SIGN_IDENTITY = "-";
-				IBSC_MODULE = device_info_plus;
-				INFOPLIST_FILE = "Target Support Files/device_info_plus/ResourceBundle-device_info_plus_privacy-device_info_plus-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
-				PRODUCT_NAME = device_info_plus_privacy;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_BITCODE = NO;
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
+				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
+					"$(inherited)",
+				);
+				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
+					"$(inherited)",
+				);
+				GCC_PREFIX_HEADER = "Target Support Files/awesome_notifications/awesome_notifications-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/awesome_notifications/awesome_notifications-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/awesome_notifications/awesome_notifications.modulemap";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					Flutter,
+				);
+				PRODUCT_MODULE_NAME = awesome_notifications;
+				PRODUCT_NAME = awesome_notifications;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 5.3;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
-				WRAPPER_EXTENSION = bundle;
+				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
 			};
 			name = Profile;
+		};
+		6972A51D6173141D2F50CBA57B598282 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = DD4AD5BE810A5B4A05DD851B032E76F5 /* Flutter.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Profile;
+		};
+		750BCAC004D02ED11B148B74E8B75AD4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 07E5D38FA87C3B8BE1EA38CFE5BDDF42 /* awesome_notifications.debug.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = NO;
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_BITCODE = NO;
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
+				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64\"",
+					"$(inherited)",
+				);
+				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
+					"$(inherited)",
+				);
+				GCC_PREFIX_HEADER = "Target Support Files/awesome_notifications/awesome_notifications-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/awesome_notifications/awesome_notifications-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/awesome_notifications/awesome_notifications.modulemap";
+				ONLY_ACTIVE_ARCH = NO;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					Flutter,
+				);
+				PRODUCT_MODULE_NAME = awesome_notifications;
+				PRODUCT_NAME = awesome_notifications;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 5.3;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
 		};
 		90D4D09BCB6A4660E43ACBE9ECB6FE9A /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -2439,177 +1637,6 @@
 			};
 			name = Release;
 		};
-		9BB13C22B73F8950345309C0B5A7777F /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = F8521C8F022C4B458FFD32584C01C793 /* awesome_notifications_core.release.xcconfig */;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = NO;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
-					"$(inherited)",
-				);
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
-					"$(inherited)",
-				);
-				GCC_PREFIX_HEADER = "Target Support Files/awesome_notifications_core/awesome_notifications_core-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/awesome_notifications_core/awesome_notifications_core-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MODULEMAP_FILE = "Target Support Files/awesome_notifications_core/awesome_notifications_core.modulemap";
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					Flutter,
-				);
-				PRODUCT_MODULE_NAME = awesome_notifications_core;
-				PRODUCT_NAME = awesome_notifications_core;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Release;
-		};
-		9BDFE27B481628600ABB62ABFFD0A06D /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = D6F368FDBB00DBB2F129A5DC7846569A /* device_info_plus.debug.xcconfig */;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64\"",
-					"$(inherited)",
-				);
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
-					"$(inherited)",
-				);
-				GCC_PREFIX_HEADER = "Target Support Files/device_info_plus/device_info_plus-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/device_info_plus/device_info_plus-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MODULEMAP_FILE = "Target Support Files/device_info_plus/device_info_plus.modulemap";
-				ONLY_ACTIVE_ARCH = NO;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					Flutter,
-				);
-				PRODUCT_MODULE_NAME = device_info_plus;
-				PRODUCT_NAME = device_info_plus;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
-		AC6B3331A820188B5BA7B243FF1A50C2 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = B703785507B22BAF0B800737429577EC /* Pods-Runner.release.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
-					"$(inherited)",
-				);
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
-					"$(inherited)",
-				);
-				INFOPLIST_FILE = "Target Support Files/Pods-Runner/Pods-Runner-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Runner/Pods-Runner.modulemap";
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					Flutter,
-				);
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Release;
-		};
 		B22094B6C9A6871E84E577F313F8899B /* Profile */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = F23475AF3FEC293C8167FEC5B85AB850 /* IosAwnCore.release.xcconfig */;
@@ -2629,7 +1656,6 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Target Support Files/IosAwnCore/IosAwnCore-Info.plist";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2670,7 +1696,6 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Target Support Files/IosAwnCore/IosAwnCore-Info.plist";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2694,7 +1719,7 @@
 		};
 		B645A9BAD3EFBD361930DD5032557D40 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 03E8AD2E8B75443E12D3D3BD12A9900E /* Pods-RunnerTests.debug.xcconfig */;
+			baseConfigurationReference = 79AFEE92822856D3728059112A977DEF /* Pods-RunnerTests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -2713,11 +1738,11 @@
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
 				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64\"",
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64\"",
 					"$(inherited)",
 				);
 				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests-Info.plist";
@@ -2749,28 +1774,9 @@
 			};
 			name = Debug;
 		};
-		B90F9ECA1CF6F4B009B3F630F29E5FEC /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 57EB7024A7E156DD4C7EFD8C24A93D15 /* Flutter.release.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
 		BC24D3E28F25605A6246A88B5DE5934E /* Profile */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E736E0C9C5B73D27B8865E363E2108AC /* Pods-RunnerTests.profile.xcconfig */;
+			baseConfigurationReference = 7414912FC0EFF2A6E3C1F7389ED1F468 /* Pods-RunnerTests.profile.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -2789,11 +1795,11 @@
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
 				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
 					"$(inherited)",
 				);
 				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests-Info.plist";
@@ -2825,64 +1831,6 @@
 			};
 			name = Profile;
 		};
-		C349C37277CAD498BFEC0C34CA446F2E /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = A55605334044AD92B61B75F31607F0F4 /* awesome_notifications_core.debug.xcconfig */;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = NO;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64\"",
-					"$(inherited)",
-				);
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
-					"$(inherited)",
-				);
-				GCC_PREFIX_HEADER = "Target Support Files/awesome_notifications_core/awesome_notifications_core-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/awesome_notifications_core/awesome_notifications_core-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MODULEMAP_FILE = "Target Support Files/awesome_notifications_core/awesome_notifications_core.modulemap";
-				ONLY_ACTIVE_ARCH = NO;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					Flutter,
-				);
-				PRODUCT_MODULE_NAME = awesome_notifications_core;
-				PRODUCT_NAME = awesome_notifications_core;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
 		CAC8ECA2B21D2327BB85F5CD1A2071FE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 34B41E81C868C3AFBE0C2B4ED362E0E3 /* IosAwnCore.debug.xcconfig */;
@@ -2902,7 +1850,6 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Target Support Files/IosAwnCore/IosAwnCore-Info.plist";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2919,6 +1866,120 @@
 				SWIFT_INSTALL_OBJC_HEADER = YES;
 				SWIFT_VERSION = 5.3;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		E30852D1C21CD50C071D39FE7C859D30 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 07D4984E9E173C9B448E6D8403F02481 /* Pods-Runner.profile.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_BITCODE = NO;
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
+				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
+					"$(inherited)",
+				);
+				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
+					"$(inherited)",
+				);
+				INFOPLIST_FILE = "Target Support Files/Pods-Runner/Pods-Runner-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-Runner/Pods-Runner.modulemap";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					Flutter,
+				);
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Profile;
+		};
+		E99FC742C1A033CC0ABAC8DCD36DC9AA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D8B4AD31A3A037E9E2FA5B1152347AB5 /* Pods-Runner.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_BITCODE = NO;
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
+				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64\"",
+					"$(inherited)",
+				);
+				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
+					"\"/Volumes/HawazenSSD/Applications/Flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
+					"$(inherited)",
+				);
+				INFOPLIST_FILE = "Target Support Files/Pods-Runner/Pods-Runner-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-Runner/Pods-Runner.modulemap";
+				ONLY_ACTIVE_ARCH = NO;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					Flutter,
+				);
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
 			};
@@ -2986,172 +2047,9 @@
 			};
 			name = Profile;
 		};
-		ECADC3DA3CA35C50136F729EA9ECE827 /* Profile */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 57EB7024A7E156DD4C7EFD8C24A93D15 /* Flutter.release.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Profile;
-		};
-		F0B2BED0EBA523D9AC9C0826167185AF /* Profile */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = D119F237B149D475FBA595C3B37EEEA6 /* device_info_plus.release.xcconfig */;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
-					"$(inherited)",
-				);
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
-					"$(inherited)",
-				);
-				GCC_PREFIX_HEADER = "Target Support Files/device_info_plus/device_info_plus-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/device_info_plus/device_info_plus-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MODULEMAP_FILE = "Target Support Files/device_info_plus/device_info_plus.modulemap";
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					Flutter,
-				);
-				PRODUCT_MODULE_NAME = device_info_plus;
-				PRODUCT_NAME = device_info_plus;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Profile;
-		};
-		F34B866A727AF5F5AF460D959E43C284 /* Profile */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = F8521C8F022C4B458FFD32584C01C793 /* awesome_notifications_core.release.xcconfig */;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = NO;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				"EXCLUDED_ARCHS[sdk=iphoneos*]" = "$(inherited) armv7";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited) i386";
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64\"",
-					"$(inherited)",
-				);
-				"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = (
-					"\"/Users/hawazenmahmood/flutter/bin/cache/artifacts/engine/ios-release/Flutter.xcframework/ios-arm64_x86_64-simulator\"",
-					"$(inherited)",
-				);
-				GCC_PREFIX_HEADER = "Target Support Files/awesome_notifications_core/awesome_notifications_core-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/awesome_notifications_core/awesome_notifications_core-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MODULEMAP_FILE = "Target Support Files/awesome_notifications_core/awesome_notifications_core.modulemap";
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					Flutter,
-				);
-				PRODUCT_MODULE_NAME = awesome_notifications_core;
-				PRODUCT_NAME = awesome_notifications_core;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				"VALID_ARCHS[sdk=iphonesimulator*]" = "$(ARCHS_STANDARD)";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Profile;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		0433BAAAA6D28B86D7E37D6D4BEA42B1 /* Build configuration list for PBXNativeTarget "device_info_plus-device_info_plus_privacy" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				15CAD0E630023BEE198221EF9C926C39 /* Debug */,
-				90A7FED8298452D5A647874351D1A6AF /* Profile */,
-				1CFB11F50CB9A8B3795FF94C3C978AAF /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		24969585CCFDB09D47893E29454F2B1C /* Build configuration list for PBXNativeTarget "device_info_plus" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				9BDFE27B481628600ABB62ABFFD0A06D /* Debug */,
-				F0B2BED0EBA523D9AC9C0826167185AF /* Profile */,
-				7FEE375BD65EE893BA4961F09F8C56BA /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		3F3178552575B2D972DAE8D22AEA1E7D /* Build configuration list for PBXNativeTarget "awesome_notifications_core" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				C349C37277CAD498BFEC0C34CA446F2E /* Debug */,
-				F34B866A727AF5F5AF460D959E43C284 /* Profile */,
-				9BB13C22B73F8950345309C0B5A7777F /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		413A7398B6D14AAA4A4E7706B087EF5A /* Build configuration list for PBXNativeTarget "IosAwnCore" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -3182,22 +2080,22 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		94078A06C17E946ADC1F2C06726219E5 /* Build configuration list for PBXAggregateTarget "Flutter" */ = {
+		64751E68BE4F2A67E1DE1D8D85A1FC0F /* Build configuration list for PBXNativeTarget "Pods-Runner" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				66AB2934750D40AD8076557987F1C242 /* Debug */,
-				ECADC3DA3CA35C50136F729EA9ECE827 /* Profile */,
-				B90F9ECA1CF6F4B009B3F630F29E5FEC /* Release */,
+				E99FC742C1A033CC0ABAC8DCD36DC9AA /* Debug */,
+				E30852D1C21CD50C071D39FE7C859D30 /* Profile */,
+				54AE84C0BB964EDE7635DA444ED3F5DC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A8866A797F97568EF4DAD06AE5F8EDED /* Build configuration list for PBXNativeTarget "Pods-Runner" */ = {
+		94078A06C17E946ADC1F2C06726219E5 /* Build configuration list for PBXAggregateTarget "Flutter" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				2F17298ED360319360DB000518AE9181 /* Debug */,
-				2EE37FF6450F385833591BAFAACB9D61 /* Profile */,
-				AC6B3331A820188B5BA7B243FF1A50C2 /* Release */,
+				096ECCDECA9610F049EFD63F1E70C660 /* Debug */,
+				6972A51D6173141D2F50CBA57B598282 /* Profile */,
+				34F62E02B79447F4E78C44F7D3A4E8BA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

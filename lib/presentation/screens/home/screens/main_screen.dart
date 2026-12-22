@@ -193,8 +193,11 @@ class MainScreen extends GetView<AzkaryController> {
                                             ),
                                             GestureDetector(
                                               onTap: () async {
-                                                await ctrl.deleteReminder(
-                                                    context, index);
+                                                await ctrl
+                                                    .deleteReminder(index);
+                                                if (!context.mounted) return;
+                                                customSnackBar(context,
+                                                    'deletedReminder'.tr);
                                               },
                                               child: Icon(
                                                 Icons.delete,
@@ -277,31 +280,9 @@ class MainScreen extends GetView<AzkaryController> {
                                       child: AnimatedToggleSwitch<int>.rolling(
                                         current: reminder.isEnabled ? 1 : 0,
                                         values: const [0, 1],
-                                        onChanged: (i) async {
-                                          bool value = i == 1;
-                                          await ctrl.toggleReminder(
-                                              index, value);
-                                          if (value) {
-                                            // عرض منتقي الوقت لضبط وقت التذكير
-                                            // Show the TimePicker to set the reminder time
-                                            bool isConfirmed =
-                                                await ctrl.showTimePicker(
-                                                    context, reminder);
-                                            if (isConfirmed) {
-                                              try {
-                                                await ReminderStorage
-                                                    .saveReminders(
-                                                        ctrl.reminders);
-                                              } catch (e) {
-                                                log('Error saving reminders: $e',
-                                                    name: 'MainScreen');
-                                              }
-                                            } else {
-                                              await ctrl.toggleReminder(
-                                                  index, false);
-                                            }
-                                          }
-                                        },
+                                        onChanged: (i) =>
+                                            _onReminderToggled(
+                                                context, reminder, i == 1),
                                         style: ToggleStyle(
                                           indicatorColor: Theme.of(context)
                                               .colorScheme
@@ -334,6 +315,25 @@ class MainScreen extends GetView<AzkaryController> {
         ),
       ),
     );
+  }
+
+  Future<void> _onReminderToggled(
+      BuildContext context, Reminder reminder, bool enable) async {
+    final reminderCtrl = ReminderController.instance;
+    if (!enable) return reminderCtrl.disableReminder(reminder);
+
+    final allowed = await reminderCtrl.requestPermission();
+    if (!context.mounted) return;
+    if (!allowed) {
+      customSnackBar(context, 'notificationsDenied'.tr);
+      return reminderCtrl.disableReminder(reminder);
+    }
+    final picked = await reminderCtrl.pickTime(context, reminder);
+    // إعادة المفتاح إلى الإيقاف عند إلغاء المنتقي
+    // Put the switch back to off when the picker is cancelled
+    return picked == null
+        ? reminderCtrl.disableReminder(reminder)
+        : reminderCtrl.enableReminder(reminder, picked);
   }
 
   Widget zkrWidget(BuildContext context) {

@@ -497,7 +497,7 @@ class FeedbackController extends GetxController {
           final idInt = _replyIdAsInt(reply.id);
           if (idInt > lastSeen) {
             await NotifyHelper().showNotification(
-              id: reply.id.hashCode,
+              id: NotificationIds.feedbackReply(reply.id),
               title: _tr('feedback_reply_title', fallback: 'ردّ المشرف'),
               summary: _tr('feedback', fallback: 'الملاحظات'),
               body: reply.body,

@@ -10,6 +10,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:lottie/lottie.dart';
 
 import '../../../core/services/api_client.dart';
+import '../../../core/services/notification_ids.dart';
 import '../../../core/services/notifications_helper.dart';
 import '../../../core/utils/constants/api_constants.dart';
 import '../../../core/widgets/style.dart';

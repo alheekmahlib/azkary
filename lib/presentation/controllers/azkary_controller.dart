@@ -203,21 +203,14 @@ class AzkaryController extends GetxController {
 
   /// تفويض عمليات التذكيرات إلى ReminderController (توافق خلفي)
   /// Delegate reminder operations to ReminderController (backwards compat)
-  void loadReminders() => _reminderCtrl.loadReminders();
-
-  Future<bool> showTimePicker(BuildContext context, Reminder reminder) =>
-      _reminderCtrl.showTimePicker(context, reminder);
+  Future<void> loadReminders() => _reminderCtrl.loadReminders();
 
   Future<void> addReminder() => _reminderCtrl.addReminder();
 
-  Future<void> deleteReminder(BuildContext context, int index) =>
-      _reminderCtrl.deleteReminder(context, index);
+  Future<void> deleteReminder(int index) => _reminderCtrl.deleteReminder(index);
 
   Future<void> updateReminderName(int index, String name) =>
       _reminderCtrl.updateReminderName(index, name);
-
-  Future<void> toggleReminder(int index, bool value) =>
-      _reminderCtrl.toggleReminder(index, value);
 
   void onTimeChanged(dynamic newTime) => _reminderCtrl.onTimeChanged(newTime);
 

@@ -5,71 +5,66 @@ import 'package:flutter/material.dart' show Colors;
 
 import '../../presentation/screens/local_notification/local_notification.dart';
 
-class NotifyHelper {
-  // دالة مُحسنة لجدولة تذكيرات الأذكار
-  // Enhanced function for scheduling dhikr reminders
-  Future<void> scheduleReminderNotification({
-    required int reminderId,
-    required String reminderName,
-    required DateTime scheduledTime,
-    bool isRepeating = true,
-  }) async {
-    await scheduledNotification(
-      reminderId: reminderId,
-      title: 'أذكاري - مكتبة الحكمة',
-      summary: 'تذكير بالأذكار',
-      body: reminderName.isEmpty ? 'حان وقت الذكر والدعاء' : reminderName,
-      isRepeats: isRepeating,
-      time: scheduledTime,
-      payload: {
-        'type': 'reminder',
-        'reminder_id': reminderId.toString(),
-        'reminder_name': reminderName,
-      },
-    );
-  }
+/// ما يحتاجه منطق التذكيرات من نظام الإشعارات (يُستبدل في الاختبارات)
+/// What the reminder logic needs from notifications (faked in tests)
+abstract interface class ReminderNotifications {
+  Future<bool> isAllowed();
 
-  Future<void> scheduledNotification({
-    required int reminderId,
-    required String title,
-    required String summary,
-    required String body,
-    required bool isRepeats,
-    DateTime? time,
-    Map<String, String?>? payload,
-  }) async {
-    String localTimeZone =
-        await AwesomeNotifications().getLocalTimeZoneIdentifier();
+  /// يعيد true إن كان الإذن ممنوحاً بعد الطلب / True when granted after asking
+  Future<bool> requestPermission();
 
-    log('reminderId: $reminderId');
-    AwesomeNotifications().createNotification(
-      content: NotificationContent(
-        id: reminderId,
-        groupKey: 'notifications_channel_ak_notification_group',
-        channelKey: 'notifications_channel_ak_notification',
-        actionType: ActionType.Default,
-        title: title,
-        summary: summary,
-        body: body,
-        payload: payload,
-        customSound: 'resource://raw/notification',
-        wakeUpScreen: true,
-        badge: LocalNotificationsController.instance.unreadCount,
+  Future<void> scheduleDaily({
+    required int notificationId,
+    required String name,
+    required int hour,
+    required int minute,
+  });
+
+  Future<void> cancelNotification(int notificationId);
+
+  Future<void> cancelAllSchedules();
+}
+
+class NotifyHelper implements ReminderNotifications {
+  /// جدول يومي: الساعة والدقيقة فقط. تحديد السنة أو الشهر أو اليوم يجعله يعمل مرة واحدة
+  /// Daily schedule: hour and minute only. Setting year/month/day makes it fire once
+  static NotificationCalendar dailySchedule(int hour, int minute) =>
+      NotificationCalendar(
+        hour: hour,
+        minute: minute,
+        second: 0,
+        millisecond: 0,
+        repeats: true,
+        allowWhileIdle: true,
+      );
+
+  @override
+  Future<void> scheduleDaily({
+    required int notificationId,
+    required String name,
+    required int hour,
+    required int minute,
+  }) async {
+    await AwesomeNotifications().createNotification(
+      content: _content(
+        id: notificationId,
+        title: 'أذكاري - مكتبة الحكمة',
+        summary: 'تذكير بالأذكار',
+        body: name.isEmpty ? 'حان وقت الذكر والدعاء' : name,
+        payload: {
+          'type': 'reminder',
+          'reminder_id': notificationId.toString(),
+          'reminder_name': name,
+        },
       ),
-      schedule: time != null
-          ? NotificationCalendar.fromDate(date: time, repeats: isRepeats)
-          : NotificationInterval(
-              interval: const Duration(minutes: 2),
-              timeZone: localTimeZone,
-              repeats: false,
-            ),
+      schedule: dailySchedule(hour, minute),
     );
-    log('Scheduled Notification: $title', name: 'NotifyHelper');
+    log('Daily reminder $notificationId at $hour:$minute',
+        name: 'NotifyHelper');
   }
 
-  /// عرض إشعار فوري دون جدولة — لأنظف من [scheduledNotification]
-  /// لحالات "وصل رد جديد الآن" حيث لا نحتاج لأي تأخير زمني.
-  /// يعيد استخدام نفس القناة الموجودة.
+  /// عرض إشعار فوري دون جدولة، ويُتجاهل إن لم يُمنح إذن الإشعارات
+  /// Show a notification now; skipped when notifications are not allowed
   Future<void> showNotification({
     required int id,
     required String title,
@@ -77,8 +72,27 @@ class NotifyHelper {
     String? summary,
     Map<String, String?>? payload,
   }) async {
+    if (!await isAllowed()) return;
     await AwesomeNotifications().createNotification(
-      content: NotificationContent(
+      content: _content(
+        id: id,
+        title: title,
+        summary: summary,
+        body: body,
+        payload: payload,
+      ),
+    );
+    log('Notification shown: $title', name: 'NotifyHelper');
+  }
+
+  NotificationContent _content({
+    required int id,
+    required String title,
+    required String body,
+    String? summary,
+    Map<String, String?>? payload,
+  }) =>
+      NotificationContent(
         id: id,
         groupKey: 'notifications_channel_ak_notification_group',
         channelKey: 'notifications_channel_ak_notification',
@@ -90,14 +104,10 @@ class NotifyHelper {
         customSound: 'resource://raw/notification',
         wakeUpScreen: true,
         badge: LocalNotificationsController.instance.unreadCount,
-      ),
-      // بدون schedule = عرض فوري مباشرة
-    );
-    log('Notification shown: $title', name: 'NotifyHelper');
-  }
+      );
 
-  static void initAwesomeNotifications() {
-    AwesomeNotifications().initialize(
+  static Future<void> initAwesomeNotifications() async {
+    await AwesomeNotifications().initialize(
       'resource://drawable/icon',
       [
         NotificationChannel(
@@ -131,29 +141,29 @@ class NotifyHelper {
     });
   }
 
+  @override
   Future<void> cancelNotification(int notificationId) {
     log('Notification ID $notificationId was cancelled', name: 'NotifyHelper');
     return AwesomeNotifications().cancelSchedule(notificationId);
   }
 
-  Future<void> requistPermissions() async {
-    await AwesomeNotifications().isNotificationAllowed().then((
-      isAllowed,
-    ) async {
-      if (!isAllowed) {
-        // Get.dialog(
-        //     const Text('please allow us to send you helpfull notifications'));
-        // This is just a basic example. For real apps, you must show some
-        // friendly dialog box before call the request method.
-        // This is very important to not harm the user experience
-        await AwesomeNotifications().requestPermissionToSendNotifications();
-      }
-    });
+  @override
+  Future<void> cancelAllSchedules() =>
+      AwesomeNotifications().cancelAllSchedules();
+
+  @override
+  Future<bool> isAllowed() => AwesomeNotifications().isNotificationAllowed();
+
+  @override
+  Future<bool> requestPermission() async {
+    if (await isAllowed()) return true;
+    await AwesomeNotifications().requestPermissionToSendNotifications();
+    return isAllowed();
   }
 
-  void setNotificationsListeners() {
+  Future<void> setNotificationsListeners() async {
     // Only after at least the action method is set, the notification events are delivered
-    AwesomeNotifications().setListeners(
+    await AwesomeNotifications().setListeners(
       onActionReceivedMethod: onActionReceivedMethod,
       onNotificationCreatedMethod: onNotificationCreatedMethod,
       onNotificationDisplayedMethod: onNotificationDisplayedMethod,

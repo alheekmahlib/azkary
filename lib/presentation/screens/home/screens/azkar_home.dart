@@ -17,9 +17,10 @@ class AzkarHome extends GetView<NavigationController> {
         body: Padding(
           padding: orientation(
               context,
-              isNeedSafeArea
-                  ? const EdgeInsets.only(top: 64.0)
-                  : const EdgeInsets.only(top: 16.0),
+              // لا يقل عن ارتفاع شريط الحالة / Never less than the status bar
+              EdgeInsets.only(
+                  top: max(isNeedSafeArea ? 64.0 : 16.0,
+                      MediaQuery.viewPaddingOf(context).top + 8.0)),
               const EdgeInsets.symmetric(horizontal: 32.0)),
           child: SliderDrawer(
             key: controller.drawerKey,
