@@ -1,52 +1,71 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/alheekmahlib/data/main/apps_photos/azkary_app/azkary_logo.png" width="75" height="75" align=”middle”/>
+  <img src="docs/images/cover.png" alt="أذكاري: أذكار اليوم والليلة، كلٌّ في وقته" width="100%">
 </p>
 
-<h1><p align="center"> أذكاري - مكتبة الحكمة </p></h1>
+# أذكاري - مكتبة الحكمة
 
+أذكار اليوم والليلة من الكتاب والسنة، كلٌّ في وقته. لآيفون وآيباد وأندرويد، بواجهة عربية وإنجليزية وإسبانية.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/alheekmahlib/data/main/apps_photos/azkary_app/feature%20graphic(1).png" width="100%" height="100%" align=”middle”>
+  <img src="docs/images/today.png" alt="شاشة اليوم" width="19%">
+  <img src="docs/images/reader.png" alt="القارئ والعداد" width="19%">
+  <img src="docs/images/reminders.png" alt="التذكيرات" width="19%">
+  <img src="docs/images/month.png" alt="الشهر الهجري" width="19%">
+  <img src="docs/images/library.png" alt="مكتبة الأذكار" width="19%">
 </p>
 
-## "أذكاري من الكتاب والسنة" هو تطبيق متميز يقدم للمستخدمين مجموعة واسعة من الأذكار المستمدة من القرآن الكريم والسنة النبوية.
+## التحميل
 
-### - يتيح لك هذا التطبيق القابلية لحفظ الأذكار المفضلة لديك في قائمة خاصة، مما يجعلها سهلة الوصول والاستعراض في أي وقت.
-### - بإمكانك التحكم بحجم الخط وتكبيره أو تصغيره حسب رغبتك للقراءة الأكثر راحة.
-### - كما يقدم التطبيق ثلاثة أنماط لواجهة المستخدم - الأخضر، الأزرق، والداكن - مما يعطيك القدرة لتخصيص شكل التطبيق وفقا لتفضيلاتك.
-### - ما يميز "أذكاري من الكتاب والسنة" أيضا، هو إمكانية مشاركة الأذكار بسهولة مع الأصدقاء والعائلة.
-### - يمكنك المشاركة بالنص مباشرة أو بإرسال صورة تحتوي على الذكر، مما يجعل تجربة التواصل والتفاعل مع الآخرين أكثر غنى وعمقا.
-### - يمكنك تحديد الأوقات التي تفضل فيها قراءة الأذكار، وسوف يقوم التطبيق بتذكيرك في تلك الأوقات بدقة.
+[آيفون وآيباد وماك](https://apps.apple.com/app/id6451125110) · [أندرويد](https://play.google.com/store/apps/details?id=com.alheekmah.azkaryapp) · [هواوي](https://appgallery.huawei.com/#/app/C108793805)
 
-#### التطبيق قيد التطوير وسيتم إضافة المزيد من المزايا قريبًا، يمكن للجميع المساعدة في تطوير التطبيق.
+## المزايا
 
-## المكتبات المستخدمة في التطبيق :
-- State management (Cubit).
-- shared_preferences.
-- sqflite.
-- sqflite_common_ffi.
-- path_provider.
-- path.
-- theme_provider.
-- flutter_svg.
-- responsive_builder.
-- flutter_screenutil
-- desktop_window.
-- another_xlider.
-- lottie.
-- hijri.
-- dropdown_button2.
-- arabic_numbers.
-- flutter_staggered_animations.
-- share_plus.
-- clipboard.
-- flutter_staggered_grid_view.
-- url_launcher.
-- rate_my_app.
-- and more...
+- شاشة «اليوم» تعرض ورد الوقت، وألوانها تتبدل مع الفجر والنهار والمساء والليل.
+- قارئ يعدّ بلمسة واحدة، ويتراجع عن الخطأ، ويكمل من حيث وقفت.
+- تذكيرات مرتبطة بالصلاة أو بوقت ثابت، ومواقيت تُحسب على الجهاز.
+- أوراد تنشئها بنفسك، ومتابعة عبر الشهر الهجري.
+- ودجت لورد الوقت، وآخر لدعاء اليوم.
+- بحث لا يلزمه التشكيل، ومفضلة، ومشاركة نصاً أو صورة.
 
-## روابط لتحميل التطبيق :
-[للايفون](https://apps.apple.com/us/app/%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%D9%8A-%D9%85%D9%83%D8%AA%D8%A8%D8%A9-%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9/id6451125110) - [للاندرويد](https://play.google.com/store/apps/details?id=com.alheekmah.azkaryapp) - [للهواوي](https://appgallery.huawei.com/#/app/C108793805) - [للماك](https://apps.apple.com/us/app/%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%D9%8A-%D9%85%D9%83%D8%AA%D8%A8%D8%A9-%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9/id6451125110)
+لا حساب ولا إعلانات، والأذكار تُقرأ بلا اتصال. التفصيل في [الخصوصية](docs/store/privacy.md).
 
+## التشغيل
 
-# alheekmahlib
+يلزم Flutter 3.50 أو أحدث.
+
+```bash
+flutter pub get
+flutter run
+```
+
+الاختبارات:
+
+```bash
+flutter test
+```
+
+| المسار | ما فيه |
+|---|---|
+| `lib/features` | الشاشات ومتحكماتها، مجلد لكل ميزة |
+| `lib/data` | النماذج والتخزين وقراءة المحتوى |
+| `assets/content` | نصوص الأذكار بصيغة JSON |
+| `ios/AzkaryWidgets`، `android/app/src/main/kotlin` | الودجت |
+| `tool` | تحويل المحتوى وصور المتجرين |
+
+إدارة الحالة والتنقل بـ GetX، والتخزين بـ GetStorage.
+
+## المحتوى
+
+نصوص الأذكار لا تُعدّل يدوياً في `assets/content`. الإضافات تُعتمد في [`docs/content-review.md`](docs/content-review.md)، ثم يُحدّث المحتوى:
+
+```bash
+dart run tool/convert_content.dart
+```
+
+إن وجدت خطأ في ذكر أو تخريجه فأرسله من «الملاحظات» في التطبيق، أو افتح issue مع ذكر المصدر.
+
+## المساهمة
+
+المساهمة مرحّب بها. افتح issue قبل أي تغيير كبير.
+
+أسماء المدن وإحداثياتها من [GeoNames](https://www.geonames.org) برخصة [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

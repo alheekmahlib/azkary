@@ -1,9 +1,9 @@
 name: azkary
-description: A new Flutter project.
+description: Daily adhkar from the Quran and Sunnah.
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.13+13
+version: 2.0.0+14
 
 environment:
   sdk: '>=3.0.6 <4.0.0'
@@ -44,15 +44,17 @@ dev_dependencies:
   package_rename: ^1.10.1
 
 flutter_native_splash:
+  web: false
   color: "#F5EFE7"
-  color_dark: "#263A29"
-  image_dark: assets/app_icon.png
+  color_dark: "#16211B"
+  image: tool/store/splash/launch.png
+  image_dark: tool/store/splash/launch_dark.png
 
   android_12:
-    image: assets/app_icon.png
-    icon_background_color: "#F5EFE7"
-    image_dark: assets/app_icon.png
-    icon_background_color_dark: "#263A29"
+    color: "#F5EFE7"
+    color_dark: "#16211B"
+    image: tool/store/splash/launch_android12.png
+    image_dark: tool/store/splash/launch_android12_dark.png
 
 package_rename_config:
   android:

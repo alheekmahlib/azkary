@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Athkary</string>
     <string name="wird_now_widget_name">Current wird</string>
     <string name="wird_now_widget_description">The wird of this time and what remains of it</string>
     <string name="daily_dhikr_widget_name">Dhikr of the day</string>

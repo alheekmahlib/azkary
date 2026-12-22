@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "أذكاري";
+"NSLocationWhenInUseUsageDescription" = "لحساب مواقيت الصلاة على جهازك وتذكيرك بالأذكار بعدها. لا يُرسل موقعك إلى أي جهة.";
+"NSPhotoLibraryUsageDescription" = "لإرفاق صورة أو مقطع فيديو بالملاحظة التي ترسلها إلينا.";
