@@ -8,8 +8,16 @@ abstract final class NotificationIds {
   static const int _reminderBase = 1 * _span;
   static const int _postBase = 2 * _span;
   static const int _replyBase = 3 * _span;
+  static const int _prayerBase = 4 * _span;
 
   static int reminder(int reminderId) => _reminderBase + reminderId % _span;
+
+  /// تذكير مع الصلاة بترتيبه بين المواعيد القادمة
+  /// A prayer reminder by its place among the coming ones
+  static int prayer(int slot) => _prayerBase + slot;
+
+  /// يدعو إلى فتح التطبيق لتجديد الجدول / Invites the user to renew
+  static const int renewal = _prayerBase + _span - 1;
 
   static int post(int postId) => _postBase + postId % _span;
 

@@ -11,6 +11,8 @@ class AppRoutes {
   static const tibChapter = '/tib-chapter';
   static const announcements = '/announcements';
   static const reminders = '/reminders';
+  static const prayerTimes = '/prayer-times';
+  static const place = '/place';
   static const wirdBuilder = '/wird-builder';
   static const welcome = '/welcome';
   static const about = '/about';

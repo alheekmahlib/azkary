@@ -68,15 +68,18 @@ class WirdController extends GetxController with WidgetsBindingObserver {
 
   /// يتبدل مع الوقت، ومنه «ورد هذه الساعة» / Moves with the clock
   late final Rx<DateTime> _now = _progress.now().obs;
+  late final Worker _clock;
 
   @override
   void onInit() {
     super.onInit();
+    _clock = ever(DayClock.changes, (_) => _now.refresh());
     WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void onClose() {
+    _clock.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.onClose();
   }
@@ -136,6 +139,19 @@ class WirdController extends GetxController with WidgetsBindingObserver {
     _progress.changes.value;
     final done = _progress.completedOn(day);
     return Wird.daily.where((w) => done.contains(w.id)).length;
+  }
+
+  /// من الأوراد الأربعة في سبعة أيام آخرها اليوم
+  /// Of the four awrad over the seven days ending today
+  (int done, int total) get lastWeek {
+    final days = [
+      for (var i = 0; i < DateTime.daysPerWeek; i++)
+        DateTime(day.year, day.month, day.day - i),
+    ];
+    return (
+      days.fold(0, (sum, day) => sum + dailyCompletedOn(day)),
+      days.length * Wird.daily.length,
+    );
   }
 
   bool _hasDhikr(DateTime day) => _progress.completedOn(day).isNotEmpty;

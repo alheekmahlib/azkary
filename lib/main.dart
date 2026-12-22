@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:desktop_window/desktop_window.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -12,11 +13,13 @@ import 'core/services/notifications_helper.dart' as notify;
 import 'data/content/content_repository.dart';
 import 'data/migration/favorites_migration.dart';
 import 'data/storage/favorites_repository.dart';
+import 'data/storage/prayer_repository.dart';
 import 'data/storage/progress_repository.dart';
 import 'data/storage/settings_repository.dart';
 import 'data/storage/wird_repository.dart';
 import 'features/about/rating_prompt.dart';
 import 'features/favorites/favorites_controller.dart';
+import 'features/prayers/prayer_controller.dart';
 import 'features/settings/settings_controller.dart';
 import 'features/today/hijri_controller.dart';
 import 'features/wird/wird_controller.dart';
@@ -62,10 +65,14 @@ void main() async {
   // تسجيل المتحكمات العامة (تُستخدم قبل أي مسار وأثناء دورة حياة التطبيق)
   // Register global controllers (used before any route and across app lifecycle)
   Get.put(AzkaryController());
-  Get.put(ReminderController());
   Get.put(FavoritesController(favorites));
   final progress = Get.put(ProgressRepository());
   final settings = Get.put(SettingsRepository());
+  // المواقيت أولاً، فمنها حدود اليوم وألوانه والتذكيرات
+  // Prayer times first: the day's bounds, colours and reminders follow them
+  final prayers = Get.put(
+      PrayerController(repository: PrayerRepository(), settings: settings));
+  Get.put(ReminderController(prayers: prayers));
   Get.put(AppearanceController(settings));
   Get.put(HijriController(settings));
   Get.put(SettingsController(settings));
@@ -75,6 +82,16 @@ void main() async {
     progress: progress,
     repository: Get.put(WirdRepository()),
   ));
+
+  // رخصة بيانات المدن تلزم ذكر مصدرها / The city data's licence asks for credit
+  LicenseRegistry.addLicense(
+      () => Stream.value(const LicenseEntryWithLineBreaks(
+            ['GeoNames'],
+            'City names and coordinates: GeoNames (https://www.geonames.org), '
+            'licensed under CC BY 4.0 '
+            '(https://creativecommons.org/licenses/by/4.0/). '
+            'The list was shortened and reformatted.',
+          )));
 
   runApp(const MyApp());
 

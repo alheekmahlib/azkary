@@ -2,15 +2,20 @@ import 'dart:io';
 
 import 'package:azkary/core/routes/app_pages.dart';
 import 'package:azkary/core/theme/app_theme.dart';
+import 'package:azkary/core/time/day_clock.dart';
 import 'package:azkary/core/translations/app_translations.dart';
 import 'package:azkary/data/content/content_repository.dart';
 import 'package:azkary/data/storage/favorites_repository.dart';
+import 'package:azkary/data/geo/city_repository.dart';
+import 'package:azkary/data/models/place.dart';
+import 'package:azkary/data/storage/prayer_repository.dart';
 import 'package:azkary/data/storage/progress_repository.dart';
 import 'package:azkary/data/storage/settings_repository.dart';
 import 'package:azkary/data/storage/wird_repository.dart';
 import 'package:azkary/features/favorites/favorites_controller.dart';
 import 'package:azkary/features/library/library_controller.dart';
 import 'package:azkary/features/library/library_screen.dart';
+import 'package:azkary/features/prayers/prayer_controller.dart';
 import 'package:azkary/features/settings/settings_controller.dart';
 import 'package:azkary/features/today/hijri_controller.dart';
 import 'package:azkary/features/wird/wird_controller.dart';
@@ -37,6 +42,8 @@ class _OfflineAnnouncements extends LocalNotificationsController {
 late ContentRepository shipped;
 late ContentRepository trial;
 late FakeNotifications notifications;
+late FakeLocation location;
+late CityRepository cities;
 
 /// تهيئة مشتركة لاختبارات الشاشات / Shared set-up of the screen tests
 Future<void> setUpScreens() async {
@@ -50,6 +57,7 @@ Future<void> setUpScreens() async {
   await GetStorage.init(ProgressRepository.container);
   shipped = await ContentRepository.load();
   trial = await loadTrialContent();
+  cities = await CityRepository.load();
   // الخطوط الحقيقية حتى تكون القياسات صادقة / Real fonts, honest layout
   for (final (family, file) in [
     ('Kufam', 'Kufam-VariableFont_wght.ttf'),
@@ -72,35 +80,56 @@ Future<void> openApp(
   ContentRepository? content,
   DateTime? now,
   bool firstRun = false,
+  Place? place,
   void Function()? before,
 }) async {
   // تُزال الشجرة السابقة قبل مسح مساراتها / Drop the old tree and its routes
   await tester.pumpWidget(const SizedBox());
   Get.reset();
+  // حدود اليوم من الاختبار السابق / Day bounds of the previous test
+  DayClock.useBounds(null);
   await tester.runAsync(() async {
     await GetStorage().erase();
     await GetStorage(ProgressRepository.container).erase();
     await GetStorage().write('lang', lang);
     // الترحيب له اختباره / The welcome has its own test
     if (!firstRun) await GetStorage().write('is_first_time', false);
+    if (place != null) {
+      await PrayerRepository().setPlace(place,
+          utcOffset: (now ?? DateTime.now()).timeZoneOffset.inMinutes);
+    }
   });
   final clock = now == null ? null : () => now;
   final library = content ?? shipped;
   final progress = ProgressRepository(now: clock);
   final favorites = FavoritesRepository();
   notifications = FakeNotifications();
+  location = FakeLocation();
+  final settings = SettingsRepository();
   Get
     ..put(library)
     ..put(progress)
     ..put(favorites)
     ..put(FavoritesController(favorites))
-    ..put(AppearanceController(Get.put(SettingsRepository())))
-    ..put(HijriController(Get.find<SettingsRepository>(), now: clock))
+    ..put(settings)
+    ..put(PrayerController(
+      repository: PrayerRepository(),
+      settings: settings,
+      location: location,
+      now: clock,
+      cities: cities,
+    ))
+    ..put(AppearanceController(settings, now: clock))
+    ..put(HijriController(settings, now: clock))
     ..put(AzkaryController())
     ..put(LibraryController(library))
-    ..put(ReminderController(notifications: notifications))
+    ..put(ReminderController(
+      prayers: PrayerController.instance,
+      notifications: notifications,
+      now: clock,
+    ))
     ..put<LocalNotificationsController>(_OfflineAnnouncements())
-    ..put(SettingsController(Get.find<SettingsRepository>()))
+    ..put(SettingsController(settings))
     ..put(WirdController(
       content: library,
       favorites: favorites,

@@ -51,6 +51,11 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
 
   late bool listMode = _settings.readerListMode;
 
+  final Completer<void> _closed = Completer();
+
+  /// يكتمل حين تُغلق الشاشة تماماً / Completes once the screen is fully closed
+  Future<void> get closed => _closed.future;
+
   bool get _isRepeated => ProgressRepository.roundsOf(collection.id) > 1;
 
   void _open({String? startId}) {
@@ -82,6 +87,7 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
     AppearanceController.instance.setReading(false);
     _advance?.cancel();
     pages.dispose();
+    _closed.complete();
     super.onClose();
   }
 

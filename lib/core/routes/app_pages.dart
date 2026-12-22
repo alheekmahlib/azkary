@@ -4,6 +4,8 @@ import '../../features/about/about_screen.dart';
 import '../../features/favorites/favorites_screen.dart';
 import '../../features/library/quran_duas_screen.dart';
 import '../../features/library/shelf_screen.dart';
+import '../../features/prayers/place_screen.dart';
+import '../../features/prayers/prayer_times_screen.dart';
 import '../../features/reader/reader_screen.dart';
 import '../../features/reminders/reminders_screen.dart';
 import '../../features/shell/shell_controller.dart';
@@ -43,6 +45,11 @@ class AppPages {
     GetPage(name: AppRoutes.tib, page: () => const TibScreen()),
     GetPage(name: AppRoutes.tibChapter, page: () => const TibChapterScreen()),
     GetPage(name: AppRoutes.reminders, page: () => const RemindersScreen()),
+    GetPage(
+      name: AppRoutes.prayerTimes,
+      page: () => const PrayerTimesScreen(),
+    ),
+    GetPage(name: AppRoutes.place, page: () => const PlaceScreen()),
     GetPage(
       name: AppRoutes.wirdBuilder,
       page: () => const WirdBuilderScreen(),

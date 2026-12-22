@@ -18,17 +18,20 @@ class AppearanceController extends GetxController with WidgetsBindingObserver {
   late final Rx<AppearanceMode> mode = _settings.appearance.obs;
   late final Rx<DayPart> period = _current().obs;
   bool _reading = false;
+  late final Worker _clock;
 
   bool get isDark => period.value == DayPart.night;
 
   @override
   void onInit() {
     super.onInit();
+    _clock = ever(DayClock.changes, (_) => refreshPeriod());
     WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void onClose() {
+    _clock.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.onClose();
   }

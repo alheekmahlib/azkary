@@ -250,6 +250,7 @@ class _Stats extends StatelessWidget {
   Widget build(BuildContext context) => Obx(() {
         final wird = WirdController.instance;
         final best = wird.mostCompleted(month.past);
+        final (weekDone, weekTotal) = wird.lastWeek;
         Widget stat(String value, String label) => Expanded(
               child: MergeSemantics(
                 child: Column(
@@ -276,14 +277,31 @@ class _Stats extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: context.colors.line)),
           ),
-          child: Row(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              stat(localDigits(wird.activeDays(month.past)), 'statDays'.tr),
-              const SizedBox(width: Gaps.l),
-              stat(localDigits(wird.streak), 'statStreak'.tr),
-              const SizedBox(width: Gaps.l),
-              stat(best?.shortTitle ?? '–', 'statMost'.tr),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  stat(localDigits(wird.activeDays(month.past)), 'statDays'.tr),
+                  const SizedBox(width: Gaps.l),
+                  stat(localDigits(wird.streak), 'statStreak'.tr),
+                  const SizedBox(width: Gaps.l),
+                  stat(best?.shortTitle ?? '–', 'statMost'.tr),
+                ],
+              ),
+              // لا يُعرض الصفر، فالإحصاء تشجيع لا محاسبة
+              // Zero is never shown: statistics encourage, not blame
+              if (weekDone > 0) ...[
+                const SizedBox(height: Gaps.m),
+                Text(
+                  'statWeek'.trParams({
+                    'done': localDigits(weekDone),
+                    'total': localDigits(weekTotal),
+                  }),
+                  style: context.texts.bodySmall,
+                ),
+              ],
             ],
           ),
         );

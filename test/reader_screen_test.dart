@@ -156,6 +156,8 @@ void main() {
         home: const SettingsScreen(), now: DateTime(2026, 5, 26));
     await tester.scrollUntilVisible(find.text('تعديل التاريخ الهجري'), 200,
         scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.text('تعديل التاريخ الهجري'));
+    await tester.pump();
     await tester.tap(find.text('تعديل التاريخ الهجري'));
     await tester.pumpAndSettle();
     final later = find.byTooltip('زيادة يوم');

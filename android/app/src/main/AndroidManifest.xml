@@ -7,6 +7,11 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- الموقع التقريبي لحساب مواقيت الصلاة على الجهاز، ويُطلب عند الحاجة فقط
+         Approximate location for on-device prayer times, asked only when needed -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
     
     <queries>
         <intent>

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../core/routes/app_routes.dart';
 import '../../core/text/local_text.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
@@ -10,6 +11,7 @@ import '../../core/widgets/text_size_picker.dart';
 import '../../data/models/wird.dart';
 import '../../presentation/controllers/azkary_controller.dart';
 import '../../presentation/controllers/reminder_controller.dart';
+import '../prayers/prayer_controller.dart';
 
 /// ثلاث خطوات عند أول تشغيل: الفكرة، ثم حجم النص، ثم التذكيرات
 /// Three steps on first launch: the idea, text size, then reminders
@@ -41,6 +43,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     if (await reminders.requestPermission()) {
       for (final wird in _reminded) {
         await reminders.enable(await reminders.ensureForWird(wird));
+      }
+      // بلا مدينة تبقى المواعيد الثابتة / Without a city, set times remain
+      if (PrayerController.instance.place.value == null) {
+        await Get.toNamed(AppRoutes.place);
       }
     }
     if (mounted) _finish();
@@ -219,8 +225,7 @@ class _Reminders extends StatelessWidget {
               ListRow(
                 minHeight: 72,
                 title: Text(wird.title),
-                value:
-                    timeLabel(context, ReminderController.suggested[wird.id]!),
+                value: 'afterPrayer'.trParams({'prayer': wird.time.label}),
               ),
           ],
         ),

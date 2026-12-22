@@ -12,6 +12,7 @@ import '../../data/models/wird.dart';
 import '../../presentation/controllers/reminder_controller.dart';
 import '../wird/wird_controller.dart';
 import 'daily_dhikr.dart';
+import '../prayers/prayer_controller.dart';
 import 'hijri_controller.dart';
 import 'occasion_strip.dart';
 
@@ -72,8 +73,9 @@ class _Header extends StatelessWidget {
                     Semantics(
                       header: true,
                       child: Text(
-                        'todayDate'.trParams({
-                          'weekday': 'weekday_${hijri.day.value.weekday}'.tr,
+                        (hijri.isEve.value ? 'todayEve' : 'todayDate')
+                            .trParams({
+                          'weekday': 'weekday_${hijri.hijriDay.weekday}'.tr,
                           'day': localDigits(date.hDay),
                           'month': 'hijriMonth_${date.hMonth}'.tr,
                         }),
@@ -100,15 +102,28 @@ class _Header extends StatelessWidget {
         ),
       );
 
-  /// قسم اليوم بالساعة، حتى تُحسب المواقيت / By the hour until prayer times
-  static String _moment(DateTime now) => switch (now.hour) {
-        < 4 => 'momentLateNight',
-        < 7 => 'momentDawn',
-        < 12 => 'momentMorning',
-        < 15 => 'momentNoon',
-        < 19 => 'momentAfternoon',
+  /// قسم اليوم من المواقيت، وإلا فمن الساعة / From prayer times, or the hour
+  static String _moment(DateTime now) {
+    final times = PrayerController.instance.on(now);
+    if (times != null && times.boundsFor(now) != null) {
+      return switch (now) {
+        _ when now.isBefore(times.fajr) => 'momentLateNight',
+        _ when now.isBefore(times.sunrise) => 'momentDawn',
+        _ when now.isBefore(times.dhuhr) => 'momentMorning',
+        _ when now.isBefore(times.asr) => 'momentNoon',
+        _ when now.isBefore(times.maghrib) => 'momentAfternoon',
         _ => 'momentNight',
       };
+    }
+    return switch (now.hour) {
+      < 4 => 'momentLateNight',
+      < 7 => 'momentDawn',
+      < 12 => 'momentMorning',
+      < 15 => 'momentNoon',
+      < 19 => 'momentAfternoon',
+      _ => 'momentNight',
+    };
+  }
 }
 
 class _CurrentWird extends StatelessWidget {
@@ -204,7 +219,7 @@ class _Others extends StatelessWidget {
     final reminders = ReminderController.instance;
     final reminder = reminders.forWird(wird.id);
     return reminder != null && reminder.isEnabled && reminders.isAllowed.value
-        ? timeLabel(context, reminder.time)
+        ? timeLabel(context, reminders.timeOf(reminder))
         : counted('dhikr', status.total);
   }
 }

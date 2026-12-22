@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../core/routes/app_routes.dart';
+import '../../core/text/local_text.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/time_sheet.dart';
+import '../../data/models/place.dart';
 import '../../data/models/wird.dart';
 import '../../presentation/controllers/reminder_controller.dart';
 import '../../presentation/controllers/reminder_model.dart';
+import '../prayers/prayer_controller.dart';
 import '../wird/wird_controller.dart';
 import 'reminder_sheet.dart';
+import 'wird_reminder_sheet.dart';
 
 class RemindersScreen extends StatefulWidget {
   const RemindersScreen({super.key});
@@ -39,15 +44,13 @@ class _RemindersScreenState extends State<RemindersScreen> {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  Future<TimeOfDay?> _pickTime(TimeOfDay initial) => pickTime(context, initial);
-
-  /// أوراد الحصن ثم الأوراد ذات الوقت الثابت
-  /// The built-in awrad, then custom ones with a fixed time
-  List<Wird> get _awrad => [
+  /// أوراد لها صلاة أو تذكير / Awrad with a prayer or a reminder
+  Iterable<(Wird, Reminder)> get _awrad => [
         for (final wird in WirdController.instance.all)
-          if (ReminderController.suggested.containsKey(wird.id) ||
-              _reminders.forWird(wird.id) != null)
-            wird,
+          if (_reminders.forWird(wird.id) case final reminder?)
+            (wird, reminder)
+          else if (WirdReminder.of(wird) != null)
+            (wird, _reminders.draftFor(wird)),
       ];
 
   @override
@@ -57,72 +60,172 @@ class _RemindersScreenState extends State<RemindersScreen> {
           child: Obx(() {
             final allowed = _reminders.isAllowed.value;
             final hasEnabled = _reminders.reminders.any((r) => r.isEnabled);
+            final place = PrayerController.instance.place.value;
+            final following =
+                _awrad.where((entry) => _reminders.followsPrayer(entry.$2));
+            // ما يتكرر مع كل صلاة بعد ما له موعد واحد
+            // What repeats with every prayer comes after single times
+            final linked = [
+              ...following.where((entry) => entry.$2.prayers.length == 1),
+              ...following.where((entry) => entry.$2.prayers.length > 1),
+            ];
+            final fixed = [
+              for (final entry in _awrad)
+                if (!_reminders.followsPrayer(entry.$2) &&
+                    // بلا مدينة لا وقت لما يتبع الصلاة وحدها
+                    // Without a city, what only follows prayers has no time
+                    (entry.$2.isFixed ||
+                        entry.$2.prayers.isEmpty ||
+                        WirdReminder.usual[entry.$1.id]?.prayers.length == 1))
+                  entry,
+            ];
             return ListView(
               controller: _scroll,
               padding: EdgeInsets.fromLTRB(Gaps.xl, Gaps.m, Gaps.xl,
                   Gaps.xl + MediaQuery.viewPaddingOf(context).bottom),
               children: [
                 if (!allowed && (hasEnabled || _refused))
-                  _DeniedCard(onOpen: _reminders.openSystemSettings),
-                Semantics(
-                  header: true,
-                  child:
-                      Text('remindersAwrad'.tr, style: context.texts.bodySmall),
-                ),
-                for (final wird in _awrad) _wirdRow(wird),
-                SectionLabel('remindersOther'.tr),
+                  _Card(
+                    title: 'deniedTitle'.tr,
+                    text: 'deniedHint'.tr,
+                    action: 'openDeviceSettings'.tr,
+                    onPressed: _reminders.openSystemSettings,
+                    isLive: true,
+                  ),
+                if (place == null)
+                  _Card(
+                    title: 'withPrayerTitle'.tr,
+                    text: 'withPrayerHint'.tr,
+                    action: 'chooseCity'.tr,
+                    onPressed: () => Get.toNamed(AppRoutes.place),
+                  )
+                else ...[
+                  _PlaceRow(place),
+                  if (linked.isNotEmpty) SectionLabel('withPrayer'.tr),
+                  for (final (wird, reminder) in linked)
+                    _linkedRow(wird, reminder, allowed),
+                ],
+                SectionLabel('atSetTime'.tr),
+                for (final (wird, reminder) in fixed)
+                  _ReminderRow(
+                    title: wird.title,
+                    detail: 'everyDay'.tr,
+                    time: timeLabel(context, reminder.time),
+                    isOn: reminder.isEnabled && allowed,
+                    onTap: () => _editFixed(wird, reminder),
+                    onChanged: (value) => _toggleWird(wird, value),
+                  ),
                 for (final reminder in _reminders.free)
                   _ReminderRow(
                     title: reminder.name.isEmpty
                         ? 'reminderUnnamed'.tr
                         : reminder.name,
-                    time: reminder.time,
+                    detail: 'everyDay'.tr,
+                    time: timeLabel(context, reminder.time),
                     isOn: reminder.isEnabled && allowed,
                     onTap: () => showReminderSheet(context, reminder),
                     onChanged: (value) => _toggle(reminder, value),
                   ),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: SizedBox(
-                    height: 56,
-                    child: AddButton(
-                      label: 'newReminder'.tr,
-                      onPressed: () async {
-                        final created = await showReminderSheet(context, null);
-                        if (created != null) await _toggle(created, true);
-                      },
+                if (_reminders.canAddFree)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: SizedBox(
+                      height: 56,
+                      child: AddButton(
+                        label: 'newReminder'.tr,
+                        onPressed: () async {
+                          final created =
+                              await showReminderSheet(context, null);
+                          if (created != null) await _toggle(created, true);
+                        },
+                      ),
+                    ),
+                  )
+                else
+                  Padding(
+                    padding: const EdgeInsets.only(top: Gaps.m),
+                    child: Text(
+                      'remindersFull'.trParams({
+                        'count': localDigits(ReminderController.maxFree),
+                      }),
+                      style: context.texts.bodySmall,
                     ),
                   ),
-                ),
               ],
             );
           }),
         ),
       );
 
-  Widget _wirdRow(Wird wird) {
-    final reminder = _reminders.forWird(wird.id);
-    final time = reminder?.time ?? ReminderController.suggested[wird.id]!;
-    return _ReminderRow(
-      title: wird.title,
-      time: time,
-      isOn: (reminder?.isEnabled ?? false) && _reminders.isAllowed.value,
-      onTap: () async {
-        final picked = await _pickTime(time);
-        if (picked == null) return;
-        await _reminders.edit(await _reminders.ensureForWird(wird),
-            time: picked);
-      },
-      onChanged: (value) async =>
-          _toggle(await _reminders.ensureForWird(wird), value),
-    );
+  Widget _linkedRow(Wird wird, Reminder reminder, bool allowed) => _ReminderRow(
+        title: wird.title,
+        detail: afterPrayerLabel(reminder),
+        time: reminder.prayers.length > 1
+            ? 'timesADay'
+                .trParams({'count': localDigits(reminder.prayers.length)})
+            : timeLabel(context, _reminders.timeOf(reminder)),
+        isOn: reminder.isEnabled && allowed,
+        onTap: () => showWirdReminderSheet(context, wird, reminder),
+        onChanged: (value) => _toggleWird(wird, value),
+      );
+
+  Future<void> _toggleWird(Wird wird, bool value) async =>
+      _toggle(await _reminders.ensureForWird(wird), value);
+
+  /// مع مدينة يمكن أن يعود إلى الصلاة، ودونها الوقت وحده
+  /// With a city it may follow the prayer again; without one, only a time
+  Future<void> _editFixed(Wird wird, Reminder reminder) async {
+    if (reminder.isFixed && PrayerController.instance.place.value != null) {
+      return showWirdReminderSheet(context, wird, reminder);
+    }
+    final picked = await pickTime(context, reminder.time);
+    if (picked == null) return;
+    await _reminders.edit(await _reminders.ensureForWird(wird), time: picked);
   }
+}
+
+/// المدينة وطريقة الحساب / The city and its calculation method
+class _PlaceRow extends StatelessWidget {
+  const _PlaceRow(this.place);
+
+  final Place place;
+
+  @override
+  Widget build(BuildContext context) => ListRow(
+        minHeight: 64,
+        divider: false,
+        onTap: () => Get.toNamed(AppRoutes.prayerTimes),
+        title: Row(
+          children: [
+            Icon(Icons.location_on_outlined, color: context.colors.text),
+            const SizedBox(width: Gaps.m),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(place.title),
+                  Text(
+                    'method_${PrayerController.instance.method.name}'.tr,
+                    style: context.texts.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        trailing: Text(
+          'change'.tr,
+          style:
+              context.texts.labelLarge!.copyWith(color: context.colors.accent),
+        ),
+      );
 }
 
 /// يُلمس لتغيير الموعد، ومفتاحه للتفعيل / Tap to edit; the switch enables
 class _ReminderRow extends StatelessWidget {
   const _ReminderRow({
     required this.title,
+    required this.detail,
     required this.time,
     required this.isOn,
     required this.onTap,
@@ -130,7 +233,8 @@ class _ReminderRow extends StatelessWidget {
   });
 
   final String title;
-  final TimeOfDay time;
+  final String detail;
+  final String time;
   final bool isOn;
   final VoidCallback onTap;
   final ValueChanged<bool> onChanged;
@@ -140,12 +244,12 @@ class _ReminderRow extends StatelessWidget {
         minHeight: 76,
         onTap: onTap,
         title: Text(title),
-        subtitle: Text('everyDay'.tr, style: context.texts.bodySmall),
+        subtitle: Text(detail, style: context.texts.bodySmall),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              timeLabel(context, time),
+              time,
               style: context.texts.titleLarge!.copyWith(
                 fontWeight: FontWeight.w400,
                 fontVariations: const [FontVariation('wght', 400)],
@@ -159,10 +263,23 @@ class _ReminderRow extends StatelessWidget {
       );
 }
 
-class _DeniedCard extends StatelessWidget {
-  const _DeniedCard({required this.onOpen});
+/// تنبيه أو دعوة، ومعها ما يفعله المستخدم / A notice with what to do about it
+class _Card extends StatelessWidget {
+  const _Card({
+    required this.title,
+    required this.text,
+    required this.action,
+    required this.onPressed,
+    this.isLive = false,
+  });
 
-  final VoidCallback onOpen;
+  final String title;
+  final String text;
+  final String action;
+  final VoidCallback onPressed;
+
+  /// يُقرأ فور ظهوره / Announced when it appears
+  final bool isLive;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -173,22 +290,21 @@ class _DeniedCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Semantics(
-          liveRegion: true,
+          liveRegion: isLive,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('deniedTitle'.tr, style: context.texts.titleLarge),
+              Text(title, style: context.texts.titleLarge),
               const SizedBox(height: Gaps.xs),
               Text(
-                'deniedHint'.tr,
+                text,
                 style: context.texts.bodyLarge!
                     .copyWith(color: context.colors.muted),
               ),
               const SizedBox(height: Gaps.l),
               FilledButton(
-                onPressed: onOpen,
-                child:
-                    Text('openDeviceSettings'.tr, textAlign: TextAlign.center),
+                onPressed: onPressed,
+                child: Text(action, textAlign: TextAlign.center),
               ),
             ],
           ),

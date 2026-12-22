@@ -9,6 +9,7 @@ import '../../core/widgets/time_sheet.dart';
 import '../../data/content/arabic_text.dart';
 import '../../data/models/wird.dart';
 import '../../presentation/controllers/reminder_controller.dart';
+import '../prayers/prayer_controller.dart';
 import 'dhikr_picker_screen.dart';
 import 'wird_builder_controller.dart';
 
@@ -88,7 +89,7 @@ class WirdBuilderScreen extends GetView<WirdBuilderController> {
     final wird = await controller.save();
     if (wird == null) return;
     navigator.pop();
-    if (wird.time == WirdTime.fixed &&
+    if (ReminderController.instance.forWird(wird.id) != null &&
         !ReminderController.instance.isAllowed.value) {
       messenger
           .showSnackBar(SnackBar(content: Text('wirdSavedWithoutReminder'.tr)));
@@ -252,7 +253,10 @@ class _TimeChoices extends StatelessWidget {
         WirdTime.fixed => 'wirdTimeFixed'
             .trParams({'time': timeLabel(context, c.fixedTime.value)}),
         WirdTime.none => 'wirdTimeNone'.tr,
-        final prayer => 'wirdTimePrayer'.trParams({'prayer': prayer.label}),
+        final prayer => (PrayerController.instance.place.value == null
+                ? 'wirdTimePrayer'
+                : 'wirdTimeAfterPrayer')
+            .trParams({'prayer': prayer.label}),
       };
 }
 

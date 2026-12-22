@@ -12,6 +12,7 @@ import '../../presentation/controllers/appearance_controller.dart';
 import '../../presentation/controllers/azkary_controller.dart';
 import '../../presentation/controllers/reminder_controller.dart';
 import '../../presentation/screens/local_notification/local_notification.dart';
+import '../prayers/prayer_controller.dart';
 import '../today/hijri_controller.dart';
 import 'settings_controller.dart';
 
@@ -231,6 +232,13 @@ class _ReadingRows extends StatelessWidget {
                   : 'remindersOn'.trParams({'count': localDigits(enabled)}),
               chevron: true,
               onTap: () => Get.toNamed(AppRoutes.reminders),
+            ),
+            ListRow(
+              title: Text('prayerTimes'.tr),
+              value: PrayerController.instance.place.value?.title ??
+                  'chooseCity'.tr,
+              chevron: true,
+              onTap: () => Get.toNamed(AppRoutes.prayerTimes),
             ),
             _SwitchRow(
               label: 'wirdStats'.tr,

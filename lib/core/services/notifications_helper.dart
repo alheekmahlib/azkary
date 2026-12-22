@@ -4,6 +4,7 @@ import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/material.dart' show Colors;
 
 import '../../presentation/screens/local_notification/local_notification.dart';
+import 'notification_taps.dart';
 
 /// ما يحتاجه منطق التذكيرات من نظام الإشعارات (يُستبدل في الاختبارات)
 /// What the reminder logic needs from notifications (faked in tests)
@@ -18,6 +19,15 @@ abstract interface class ReminderNotifications {
     required String name,
     required int hour,
     required int minute,
+    String? wirdId,
+  });
+
+  /// مرة واحدة في موعد بعينه / Once, at one moment
+  Future<void> scheduleOnce({
+    required int notificationId,
+    required String name,
+    required DateTime at,
+    String? wirdId,
   });
 
   Future<void> cancelNotification(int notificationId);
@@ -46,24 +56,42 @@ class NotifyHelper implements ReminderNotifications {
     required String name,
     required int hour,
     required int minute,
-  }) async {
-    await AwesomeNotifications().createNotification(
-      content: _content(
-        id: notificationId,
-        title: 'أذكاري - مكتبة الحكمة',
-        summary: 'تذكير بالأذكار',
-        body: name.isEmpty ? 'حان وقت الذكر والدعاء' : name,
-        payload: {
-          'type': 'reminder',
-          'reminder_id': notificationId.toString(),
-          'reminder_name': name,
-        },
-      ),
-      schedule: dailySchedule(hour, minute),
-    );
-    log('Daily reminder $notificationId at $hour:$minute',
-        name: 'NotifyHelper');
-  }
+    String? wirdId,
+  }) =>
+      _scheduleReminder(
+          notificationId, name, wirdId, dailySchedule(hour, minute));
+
+  @override
+  Future<void> scheduleOnce({
+    required int notificationId,
+    required String name,
+    required DateTime at,
+    String? wirdId,
+  }) =>
+      _scheduleReminder(
+          notificationId,
+          name,
+          wirdId,
+          NotificationCalendar.fromDate(
+              date: at, allowWhileIdle: true, preciseAlarm: true));
+
+  Future<void> _scheduleReminder(
+          int id, String name, String? wirdId, NotificationCalendar schedule) =>
+      AwesomeNotifications().createNotification(
+        content: _content(
+          id: id,
+          title: 'أذكاري - مكتبة الحكمة',
+          summary: 'تذكير بالأذكار',
+          body: name.isEmpty ? 'حان وقت الذكر والدعاء' : name,
+          payload: {
+            'type': 'reminder',
+            'reminder_id': '$id',
+            'reminder_name': name,
+            if (wirdId != null) 'wird': wirdId,
+          },
+        ),
+        schedule: schedule,
+      );
 
   /// عرض إشعار فوري دون جدولة، ويُتجاهل إن لم يُمنح إذن الإشعارات
   /// Show a notification now; skipped when notifications are not allowed
@@ -224,9 +252,6 @@ class NotifyHelper implements ReminderNotifications {
   static Future<void> onActionReceivedMethod(
     ReceivedAction receivedAction,
   ) async {
-    log(
-      'Received Action: ${receivedAction.body} Received Action ID: ${receivedAction.id}',
-      name: 'NotifyHelper',
-    );
+    NotificationTaps.received(receivedAction.payload);
   }
 }
