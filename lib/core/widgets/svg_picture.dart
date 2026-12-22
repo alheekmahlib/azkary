@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../presentation/controllers/theme_controller.dart';
+import '../../presentation/controllers/appearance_controller.dart';
 
 spaceLine(double height, double? width) {
   return Padding(
@@ -60,7 +60,7 @@ surah_name(BuildContext context, int? index) {
     child: SvgPicture.asset(
       "assets/svg/surah_name/00$index.svg",
       colorFilter: ColorFilter.mode(
-          ThemeController.instance.currentThemeId.value == 'dark'
+          AppearanceController.instance.isDark
               ? Theme.of(context).canvasColor
               : Theme.of(context).primaryColorDark,
           BlendMode.srcIn),

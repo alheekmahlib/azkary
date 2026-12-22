@@ -11,6 +11,7 @@ class ContentRepository {
     required this.groups,
     required this.categories,
     required this.surahs,
+    required this.tib,
     required List<Dhikr> adhkar,
   }) : _adhkar = {for (final d in adhkar) d.id: d};
 
@@ -19,12 +20,13 @@ class ContentRepository {
   final List<DhikrGroup> groups;
   final List<DhikrCategory> categories;
   final List<SurahDuas> surahs;
+  final List<TibChapter> tib;
   final Map<String, Dhikr> _adhkar;
 
   static Future<ContentRepository> load([AssetBundle? bundle]) async {
     final assets = bundle ?? rootBundle;
-    final [adhkarJson, categoriesJson, quranJson] = await Future.wait([
-      for (final name in const ['adhkar', 'categories', 'quran_duas'])
+    final [adhkarJson, categoriesJson, quranJson, tibJson] = await Future.wait([
+      for (final name in const ['adhkar', 'categories', 'quran_duas', 'tib'])
         assets.loadString('$_dir/$name.json'),
     ]);
 
@@ -67,6 +69,22 @@ class ContentRepository {
             ],
           ),
       ],
+      tib: [
+        for (final c in _list(jsonDecode(tibJson), 'chapters'))
+          TibChapter(
+            id: c['id'] as String,
+            title: c['title'] as String,
+            pages: [
+              for (final p in _list(c, 'pages'))
+                TibPage(
+                  number: p['page'] as String,
+                  title: p['title'] as String,
+                  text: p['text'] as String,
+                  footnote: p['footnote'] as String,
+                ),
+            ],
+          ),
+      ],
     );
   }
 
@@ -81,6 +99,6 @@ class ContentRepository {
   DhikrCategory? category(String? id) =>
       categories.where((c) => c.id == id).firstOrNull;
 
-  DhikrCategory? categoryByTitle(String title) =>
-      categories.where((c) => c.title == title).firstOrNull;
+  SurahDuas? surah(int? number) =>
+      surahs.where((s) => s.number == number).firstOrNull;
 }

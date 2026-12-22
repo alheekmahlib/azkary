@@ -12,11 +12,12 @@ import 'core/services/notifications_helper.dart' as notify;
 import 'data/content/content_repository.dart';
 import 'data/migration/favorites_migration.dart';
 import 'data/storage/favorites_repository.dart';
+import 'data/storage/progress_repository.dart';
+import 'data/storage/settings_repository.dart';
+import 'features/favorites/favorites_controller.dart';
+import 'presentation/controllers/appearance_controller.dart';
 import 'presentation/controllers/azkary_controller.dart';
 import 'presentation/controllers/reminder_controller.dart';
-import 'presentation/screens/azkar/azkar.dart';
-import 'presentation/screens/books/books.dart';
-import 'presentation/screens/quran_azkar/quran_azkar.dart';
 
 // دالة التشغيل الرئيسية / Main function
 void main() async {
@@ -29,6 +30,7 @@ void main() async {
 
   // تهيئة GetStorage (طبقة التخزين الموحّدة) / Initialize GetStorage (unified storage)
   await GetStorage.init();
+  await GetStorage.init(ProgressRepository.container);
 
   // تهيئة الإشعارات / Initialize notifications
   // لا يمنع فشلها فتح التطبيق / A failure here must not block launch
@@ -56,13 +58,12 @@ void main() async {
   // Register global controllers (used before any route and across app lifecycle)
   Get.put(AzkaryController());
   Get.put(ReminderController());
-  Get.put(AzkarController());
-  Get.put(BooksController());
-  Get.put(QuranAzkarController());
+  Get.put(FavoritesController(favorites));
+  Get.put(ProgressRepository());
+  final settings = Get.put(SettingsRepository());
+  Get.put(AppearanceController(settings));
 
-  runApp(MyApp(
-    theme: ThemeData.light(),
-  ));
+  runApp(const MyApp());
 
   // تهيئة تقييم التطبيق بعد بناء الإطار الأول / Init app rating after first frame
   WidgetsBinding.instance.addPostFrameCallback(

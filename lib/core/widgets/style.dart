@@ -1,21 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../presentation/controllers/theme_controller.dart';
+import '../theme/app_colors.dart';
 
+/// ألوان نص الشاشات القديمة / Text colours of the old screens
 class ColorStyle {
-  final BuildContext context;
-
   ColorStyle(this.context);
 
-  Color greenTextColor() {
-    return ThemeController.instance.currentThemeId.value == 'dark'
-        ? Theme.of(context).canvasColor
-        : Theme.of(context).primaryColorDark;
-  }
+  final BuildContext context;
 
-  Color whiteTextColor() {
-    return ThemeController.instance.currentThemeId.value == 'dark'
-        ? Theme.of(context).canvasColor
-        : Theme.of(context).colorScheme.secondary;
-  }
+  Color greenTextColor() => context.colors.text;
+
+  Color whiteTextColor() => context.colors.onAccent;
 }

@@ -13,7 +13,7 @@ class FeedbackThreadScreen extends GetView<FeedbackController> {
     WidgetsBinding.instance
         .addPostFrameCallback((_) => controller.ensureLoaded());
     return Obx(() {
-      final isDark = ThemeController.instance.currentThemeId.value == 'dark';
+      final isDark = AppearanceController.instance.isDark;
       return Scaffold(
         backgroundColor: isDark
             ? Theme.of(context).colorScheme.primaryContainer

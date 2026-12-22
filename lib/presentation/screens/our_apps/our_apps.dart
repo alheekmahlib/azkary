@@ -12,7 +12,7 @@ import '../../../core/utils/constants/api_constants.dart';
 import '../../../core/widgets/lottie.dart';
 import '../../../core/widgets/svg_picture.dart';
 import '../../../core/widgets/widgets.dart';
-import '../../../presentation/controllers/theme_controller.dart';
+import '../../../presentation/controllers/appearance_controller.dart';
 
 part 'controllers/our_apps_controller.dart';
 part 'data/models/our_app_model.dart';

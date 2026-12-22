@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import 'feature_strings.dart';
+
 /// GetX Translations map for the app.
 ///
 /// Keys were originally sourced from the project's ARB files (now removed)
@@ -13,6 +15,11 @@ import 'package:get/get.dart';
 class AppTranslations extends Translations {
   @override
   Map<String, Map<String, String>> get keys => {
+        for (final MapEntry(key: lang, value: strings) in _legacy.entries)
+          lang: {...strings, ...featureStrings[lang]!},
+      };
+
+  static const Map<String, Map<String, String>> _legacy = {
         'ar': {
           'appName': 'القرآن الكريم - مكتبة الحكمة',
           'search_hint': 'البحث في آيات القرآن الكريم',

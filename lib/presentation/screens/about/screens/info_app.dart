@@ -62,8 +62,7 @@ class InfoApp extends StatelessWidget {
                           'about_us'.tr,
                           style: TextStyle(
                             color:
-                                ThemeController.instance.currentThemeId.value ==
-                                        'dark'
+                                AppearanceController.instance.isDark
                                     ? Colors.white
                                     : Theme.of(context).primaryColor,
                             fontSize: 18,
@@ -90,8 +89,7 @@ class InfoApp extends StatelessWidget {
                           'about_app'.tr,
                           style: TextStyle(
                             color:
-                                ThemeController.instance.currentThemeId.value ==
-                                        'dark'
+                                AppearanceController.instance.isDark
                                     ? Colors.white
                                     : Theme.of(context).primaryColor,
                             height: 1.7,
@@ -119,8 +117,7 @@ class InfoApp extends StatelessWidget {
                           'about_app2'.tr,
                           style: TextStyle(
                             color:
-                                ThemeController.instance.currentThemeId.value ==
-                                        'dark'
+                                AppearanceController.instance.isDark
                                     ? Colors.white
                                     : Theme.of(context).primaryColor,
                             fontSize: 18,
@@ -147,8 +144,7 @@ class InfoApp extends StatelessWidget {
                           'about_app3'.tr,
                           style: TextStyle(
                             color:
-                                ThemeController.instance.currentThemeId.value ==
-                                        'dark'
+                                AppearanceController.instance.isDark
                                     ? Colors.white
                                     : Theme.of(context).primaryColor,
                             height: 1.7,

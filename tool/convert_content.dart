@@ -162,6 +162,27 @@ void _convertQuranDuas() {
         },
     ],
   });
+  // آية كُتبت مرتين في حقل واحد: نصفا النص متطابقان
+  // An ayah written twice in one field: both halves of the text match
+  _section('أدعية القرآن: نص مكرر داخل الدعاء نفسه', [
+    for (final s in surahs)
+      for (final a in s['ayahs'] as List)
+        if (_isDoubled(a['ayah'] as String))
+          '`quran-${s['surah']}-${a['ayahNumber']}`: '
+              '${_excerpt({'text': a['ayah']})}',
+  ]);
+}
+
+bool _isDoubled(String text) {
+  final words = ArabicText.normalize(text)
+      .replaceAll(RegExp('[0-9٠-٩]'), ' ')
+      .split(' ')
+      .where((w) => w.isNotEmpty)
+      .toList();
+  final half = words.length ~/ 2;
+  return words.length > 5 &&
+      words.length.isEven &&
+      words.take(half).join(' ') == words.skip(half).join(' ');
 }
 
 void _convertRuqyah(List<Row> adhkar) {

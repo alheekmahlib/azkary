@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:rate_my_app/rate_my_app.dart';
 
+import '../../core/theme/app_theme.dart';
 import 'reminder_model.dart';
 import 'reminder_controller.dart';
 
@@ -40,7 +41,7 @@ class AzkaryController extends GetxController {
   final controller = ScrollController();
 
   /// حجم خط الأذكار كمصدر تفاعلي وحيد للحقيقة / Reactive single source of truth for azkar font size
-  final RxDouble fontSizeAzkar = 18.0.obs;
+  final RxDouble fontSizeAzkar = ReadingFonts.defaultSize.obs;
 
   /// اختصار للوصول إلى التذكيرات عبر ReminderController
   /// Shortcut to access reminders via ReminderController (backwards compat)
@@ -79,7 +80,10 @@ class AzkaryController extends GetxController {
 
   Future<void> loadAzkarFontSize() async {
     try {
-      fontSizeAzkar.value = _box.read<double>('font_azkar_size') ?? 18;
+      fontSizeAzkar.value =
+          (_box.read<num>('font_azkar_size') ?? ReadingFonts.defaultSize)
+              .toDouble()
+              .clamp(ReadingFonts.minSize, ReadingFonts.maxSize);
       log('Font size loaded: ${fontSizeAzkar.value}',
           name: 'AzkaryController');
     } catch (e) {

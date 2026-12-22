@@ -8,7 +8,7 @@ class OurApps extends GetView<OurAppsController> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      final isDark = ThemeController.instance.currentThemeId.value == 'dark';
+      final isDark = AppearanceController.instance.isDark;
       return Scaffold(
         backgroundColor: isDark
             ? Theme.of(context).colorScheme.primaryContainer

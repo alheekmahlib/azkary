@@ -1,12 +1,7 @@
 import 'dart:io';
 
-import 'package:another_xlider/another_xlider.dart';
-import 'package:another_xlider/models/handler.dart';
-import 'package:another_xlider/models/handler_animation.dart';
-import 'package:another_xlider/models/trackbar.dart';
 import 'package:arabic_numbers/arabic_numbers.dart';
 import 'package:bot_toast/bot_toast.dart';
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -14,7 +9,7 @@ import 'package:get/get.dart';
 import 'package:hijri_date/hijri_date.dart';
 
 import '../../presentation/controllers/azkary_controller.dart';
-import '../../presentation/controllers/theme_controller.dart';
+import '../../presentation/controllers/appearance_controller.dart';
 import 'svg_picture.dart';
 
 double lowerValue = 25.sp;
@@ -272,7 +267,7 @@ Widget customClose(BuildContext context,
         Icon(Icons.close_outlined,
             size: 20.h,
             color: secondColor ??
-                (ThemeController.instance.currentThemeId.value == 'dark'
+                (AppearanceController.instance.isDark
                     ? Theme.of(context).canvasColor
                     : Theme.of(context).primaryColorDark)),
       ],
@@ -345,82 +340,6 @@ Widget rollingIconBuilder(int value, bool foreground) {
     data,
     size: 18.h,
   );
-}
-
-Widget fontSizeDropDown(BuildContext context, Color color) {
-  final ctrl = AzkaryController.instance;
-  return Obx(() => DropdownButton2(
-        isExpanded: true,
-        items: [
-          DropdownItem(
-            height: 45.h,
-            child: FlutterSlider(
-              values: [ctrl.fontSizeAzkar.value],
-              max: 40,
-              min: 18,
-              rtl: true,
-              trackBar: FlutterSliderTrackBar(
-                inactiveTrackBarHeight: 5,
-                activeTrackBarHeight: 5,
-                inactiveTrackBar: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  color: Theme.of(context).colorScheme.surface,
-                ),
-                activeTrackBar: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    color: Theme.of(context).colorScheme.surface),
-              ),
-              handlerAnimation: const FlutterSliderHandlerAnimation(
-                  curve: Curves.elasticOut,
-                  reverseCurve: null,
-                  duration: Duration(milliseconds: 700),
-                  scale: 1.4),
-              onDragging: (handlerIndex, lowerValue, upperValue) {
-                ctrl.fontSizeAzkar.value = lowerValue;
-                ctrl.saveAzkarFontSize(lowerValue);
-              },
-              handler: FlutterSliderHandler(
-                decoration: const BoxDecoration(),
-                child: Material(
-                  type: MaterialType.circle,
-                  color: Colors.transparent,
-                  elevation: 3,
-                  child: SvgPicture.asset('assets/svg/slider_ic.svg'),
-                ),
-              ),
-            ),
-          ),
-        ],
-        valueListenable: ValueNotifier(null),
-        onChanged: (value) {},
-        customButton: Icon(
-          Icons.format_size,
-          size: 22.h,
-          color: color,
-        ),
-        iconStyleData: IconStyleData(
-          iconSize: 40.h,
-        ),
-        buttonStyleData: ButtonStyleData(
-          height: 60.w,
-          width: 60.w,
-          elevation: 0,
-        ),
-        dropdownStyleData: DropdownStyleData(
-            decoration: BoxDecoration(
-                color:
-                    Theme.of(context).colorScheme.surface.withValues(alpha: .9),
-                borderRadius: const BorderRadius.all(Radius.circular(8))),
-            padding: const EdgeInsets.only(left: 1, right: 1),
-            maxHeight: 230,
-            width: 280,
-            elevation: 0,
-            offset: const Offset(0, 0),
-            scrollbarTheme: ScrollbarThemeData(
-              radius: const Radius.circular(8),
-              thickness: WidgetStateProperty.all(6),
-            )),
-      ));
 }
 
 Widget container(BuildContext context, Widget myWidget, bool show,
@@ -832,7 +751,7 @@ Widget customArrowBack(BuildContext context) {
             color: Theme.of(context).colorScheme.surface.withValues(alpha: .5)),
         Icon(Icons.arrow_back_ios,
             size: 24.h,
-            color: ThemeController.instance.currentThemeId.value == 'dark'
+            color: AppearanceController.instance.isDark
                 ? Theme.of(context).canvasColor
                 : Theme.of(context).primaryColorDark),
       ],
@@ -850,7 +769,7 @@ Widget rightPage(BuildContext context, Widget child) {
         padding: const EdgeInsets.only(right: 4.0, top: 16.0, bottom: 16.0).r,
         child: Container(
           decoration: BoxDecoration(
-              color: ThemeController.instance.currentThemeId.value == 'dark'
+              color: AppearanceController.instance.isDark
                   ? Theme.of(context).primaryColorDark.withValues(alpha: .5)
                   : Theme.of(context).dividerColor.withValues(alpha: .5),
               borderRadius: const BorderRadius.only(
@@ -864,7 +783,7 @@ Widget rightPage(BuildContext context, Widget child) {
         padding: const EdgeInsets.only(right: 8.0, top: 16.0, bottom: 16.0).r,
         child: Container(
           decoration: BoxDecoration(
-              color: ThemeController.instance.currentThemeId.value == 'dark'
+              color: AppearanceController.instance.isDark
                   ? Theme.of(context).primaryColorDark.withValues(alpha: .7)
                   : Theme.of(context).dividerColor.withValues(alpha: .7),
               borderRadius: const BorderRadius.only(
@@ -897,7 +816,7 @@ Widget leftPage(BuildContext context, Widget child) {
         padding: const EdgeInsets.only(left: 4.0, top: 16.0, bottom: 16.0),
         child: Container(
           decoration: BoxDecoration(
-              color: ThemeController.instance.currentThemeId.value == 'dark'
+              color: AppearanceController.instance.isDark
                   ? Theme.of(context).primaryColorDark.withValues(alpha: .5)
                   : Theme.of(context).dividerColor.withValues(alpha: .5),
               borderRadius: const BorderRadius.only(
@@ -910,7 +829,7 @@ Widget leftPage(BuildContext context, Widget child) {
         padding: const EdgeInsets.only(left: 8.0, top: 16.0, bottom: 16.0),
         child: Container(
           decoration: BoxDecoration(
-              color: ThemeController.instance.currentThemeId.value == 'dark'
+              color: AppearanceController.instance.isDark
                   ? Theme.of(context).primaryColorDark.withValues(alpha: .7)
                   : Theme.of(context).dividerColor.withValues(alpha: .7),
               borderRadius: const BorderRadius.only(

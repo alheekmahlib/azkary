@@ -79,3 +79,28 @@ class SurahDuas {
   final String name;
   final List<QuranDua> duas;
 }
+
+/// فصل من كتاب الطب النبوي / A chapter of the Prophetic medicine book
+class TibChapter {
+  const TibChapter(
+      {required this.id, required this.title, required this.pages});
+
+  final String id;
+  final String title;
+  final List<TibPage> pages;
+}
+
+class TibPage {
+  const TibPage({
+    required this.number,
+    required this.title,
+    required this.text,
+    required this.footnote,
+  });
+
+  /// رقم الصفحة في الكتاب المطبوع / Page number in the printed book
+  final String number;
+  final String title;
+  final String text;
+  final String footnote;
+}

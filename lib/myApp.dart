@@ -7,20 +7,16 @@ import 'package:get/get.dart';
 
 import 'core/routes/app_pages.dart';
 import 'core/routes/app_routes.dart';
-import 'core/themes/app_themes.dart';
+import 'core/theme/app_theme.dart';
 import 'core/translations/app_translations.dart';
+import 'presentation/controllers/appearance_controller.dart';
 import 'presentation/controllers/azkary_controller.dart';
-import 'presentation/controllers/theme_controller.dart';
 
 /// مفتاح التنقّل العام لـ GetMaterialApp / Global navigator key
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 class MyApp extends StatelessWidget {
-  const MyApp({
-    Key? key,
-    required this.theme,
-  }) : super(key: key);
-  final ThemeData theme;
+  const MyApp({super.key});
 
   // تُنشأ مرة واحدة حتى لا تُعاد طبقة التنبيهات مع كل بناء
   // Created once so the toast layer is not rebuilt with every build
@@ -28,7 +24,7 @@ class MyApp extends StatelessWidget {
 
   /// أيقونات شريط الحالة تتباين مع خلفية الشاشة / Status icons contrast the page
   static SystemUiOverlayStyle _overlayStyle(BuildContext context) {
-    final background = Theme.of(context).colorScheme.primaryContainer;
+    final background = Theme.of(context).scaffoldBackgroundColor;
     final base =
         ThemeData.estimateBrightnessForColor(background) == Brightness.dark
             ? SystemUiOverlayStyle.light
@@ -44,7 +40,6 @@ class MyApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (context, child) {
         return Obx(() {
-          final themeController = ThemeController.instance;
           return GetMaterialApp(
             navigatorKey: navigatorKey,
             debugShowCheckedModeBanner: false,
@@ -66,12 +61,7 @@ class MyApp extends StatelessWidget {
             translations: AppTranslations(),
             // اللغة الاحتياطية إذا لم توجد ترجمة لمفتاح في اللغة الحالية
             fallbackLocale: const Locale('ar', 'AE'),
-            theme: AppThemes.getThemeById(themeController.currentThemeId.value)
-                .data,
-            darkTheme: AppThemes.darkTheme.data,
-            themeMode: themeController.currentThemeId.value == 'dark'
-                ? ThemeMode.dark
-                : ThemeMode.light,
+            theme: AppTheme.of(AppearanceController.instance.period.value),
             builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
               value: _overlayStyle(context),
               child: _toastBuilder(context, child),

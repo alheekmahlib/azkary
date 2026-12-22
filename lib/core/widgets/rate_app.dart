@@ -1,5 +1,3 @@
-
-
 import 'dart:developer';
 import 'dart:io';
 
@@ -25,7 +23,7 @@ abstract class RateApp {
           title: 'Rate this app',
           // The dialog title.
           message:
-          'If you like this app, please take a little bit of your time to review it !\nIt really helps us and it shouldn\'t take you more than one minute.',
+              'If you like this app, please take a little bit of your time to review it !\nIt really helps us and it shouldn\'t take you more than one minute.',
           // The dialog message.
           rateButton: 'RATE',
           // The dialog "rate" button text.

@@ -16,7 +16,7 @@ import '/core/routes/app_routes.dart';
 import '/core/utils/constants/extensions/share_app_extension.dart';
 import '../../../core/widgets/svg_picture.dart';
 import '../../../core/widgets/widgets.dart';
-import '../../../presentation/controllers/theme_controller.dart';
+import '../../../presentation/controllers/appearance_controller.dart';
 
 part 'controllers/about_controller.dart';
 part 'screens/about_app.dart';
