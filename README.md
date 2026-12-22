@@ -7,11 +7,12 @@
 أذكار اليوم والليلة من الكتاب والسنة، كلٌّ في وقته. لآيفون وآيباد وأندرويد، بواجهة عربية وإنجليزية وإسبانية.
 
 <p align="center">
-  <img src="docs/images/today.png" alt="شاشة اليوم" width="19%">
-  <img src="docs/images/reader.png" alt="القارئ والعداد" width="19%">
-  <img src="docs/images/reminders.png" alt="التذكيرات" width="19%">
-  <img src="docs/images/month.png" alt="الشهر الهجري" width="19%">
-  <img src="docs/images/library.png" alt="مكتبة الأذكار" width="19%">
+  <img src="docs/images/today.png" alt="شاشة اليوم" width="32%">
+  <img src="docs/images/reader.png" alt="القارئ والعداد" width="32%">
+  <img src="docs/images/reminders.png" alt="التذكيرات" width="32%">
+  <img src="docs/images/month.png" alt="الشهر الهجري" width="32%">
+  <img src="docs/images/widgets.png" alt="الودجت" width="32%">
+  <img src="docs/images/library.png" alt="مكتبة الأذكار" width="32%">
 </p>
 
 ## التحميل

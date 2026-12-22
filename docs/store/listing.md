@@ -39,9 +39,9 @@
 
 ## English
 
-- **Name:** Athkary: Daily Adhkar
+- **Name:** Athkary - Alheekmah Library
 - **Subtitle (App Store):** Morning, evening & sleep duas
-- **Keywords (App Store):** azkar,hisn,muslim,dhikr,wird,tasbih,counter,islam,quran,sunnah,prayer,hijri,widget,reminder,dua
+- **Keywords (App Store):** adhkar,daily,azkar,hisn,muslim,dhikr,wird,tasbih,counter,islam,quran,sunnah,prayer,hijri,widget,dua
 - **Short description (Google Play):** Morning, evening and sleep adhkar on time, with prayer reminders and widgets
 
 **Full description:**
@@ -74,9 +74,9 @@ No account and no ads. The adhkar work offline. Prayer times are calculated on y
 
 ## Español
 
-- **Nombre:** Athkary: Adhkar diarios
+- **Nombre:** Athkary - Biblioteca Alheekmah
 - **Subtítulo (App Store):** Mañana, tarde y al dormir
-- **Palabras clave (App Store):** azkar,dua,súplicas,islam,musulmán,corán,sunna,dhikr,tasbih,contador,oración,hijri,widget,avisos
+- **Palabras clave (App Store):** adhkar,azkar,dua,súplicas,islam,musulmán,corán,sunna,dhikr,tasbih,contador,oración,hijri,widget
 - **Descripción breve (Google Play):** Adhkar de mañana, tarde y noche a su hora, con avisos de oración y widgets
 
 **Descripción completa:**
@@ -113,7 +113,20 @@ Sin cuenta ni anuncios. Los adhkar funcionan sin conexión. Los horarios de orac
 TZ=Asia/Riyadh flutter test tool/store/screenshots_test.dart
 ```
 
-يرسم الأمر الصور من شاشات التطبيق نفسها إلى `build/store`، بالعربية والإنجليزية والإسبانية: خمساً لآيفون 6.9 بوصة، وخمساً لآيباد 13 بوصة، وخمساً لهواتف أندرويد، والصورة البارزة في Google Play. المجلد خارج git، و`flutter clean` يحذفه.
+يرسم الأمر الصور من شاشات التطبيق نفسها إلى `build/store`، بالعربية والإنجليزية والإسبانية: ستاً لآيفون 6.9 بوصة، وستاً لآيباد 13 بوصة، وستاً لهواتف أندرويد، وخمساً للماك (2880×1800 في `app-store/mac`)، والصورة البارزة في Google Play. شعار مكتبة الحكمة فيها من `tool/store/library_logo.png`، ولوحة الشاشة الرئيسية رسم يستعمل بيانات الودجت الفعلية. المجلد خارج git، و`flutter clean` يحذفه.
+
+ويرسم أيضاً صورتين لمتجر App Store على iOS 27 وiPadOS 27 فما بعدهما، بكل لغة، من تبويب Header and Search Results في App Store Connect:
+
+| الصورة | الملف | المقاس | المنطقة الآمنة |
+|---|---|---|---|
+| Header | `app-store/header` | 3840×1646 | 1646×661 في الوسط |
+| Search Results | `app-store/search-results` | 3840×2560 | 2168×1030 في الوسط |
+
+المقاسات من [مواصفات Apple](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/). قد يُقص ما خرج عن المنطقة الآمنة، ففيها الشعاران والعنوان.
+
+صور الماك بلا تذكيرات ولا ودجت، لأن مكتبة الإشعارات `awesome_notifications` والودجت لا يعملان عليه.
+
+أيقونة Google Play في `google-play/icon.png`: 512×512 بصيغة PNG، مربع كامل لأن المتجر يقص الزوايا بنفسه.
 
 شعار شاشة البداية يرسمه الأمر نفسه إلى `tool/store/splash`. إن تغيّر الشعار فشغّل بعده:
 
