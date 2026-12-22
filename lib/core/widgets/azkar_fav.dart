@@ -122,7 +122,7 @@ class AzkarFav extends StatelessWidget {
                                         BorderRadius.all(Radius.circular(8.0))),
                                 child: delete(context),
                               ),
-                              key: ValueKey<int>(azkar.id!),
+                              key: ValueKey<String>(azkar.id),
                               onDismissed: (DismissDirection direction) {
                                 final azkarController =
                                     AzkarController.instance;
@@ -161,7 +161,7 @@ class AzkarFav extends StatelessWidget {
                                           child: Padding(
                                             padding: const EdgeInsets.all(8).r,
                                             child: Text(
-                                              azkar.zekr!,
+                                              azkar.zekr,
                                               style: TextStyle(
                                                   color: Theme.of(context)
                                                       .canvasColor,
@@ -197,7 +197,7 @@ class AzkarFav extends StatelessWidget {
                                                                 .surface,
                                                             width: 5.w))),
                                             child: Text(
-                                              azkar.reference!,
+                                              azkar.reference,
                                               style: TextStyle(
                                                   color: Theme.of(context)
                                                       .canvasColor,
@@ -206,7 +206,7 @@ class AzkarFav extends StatelessWidget {
                                                   fontStyle: FontStyle.italic),
                                             )),
                                       ),
-                                      azkar.description! == ''
+                                      azkar.description == ''
                                           ? Container()
                                           : Align(
                                               alignment: Alignment.centerLeft,
@@ -230,7 +230,7 @@ class AzkarFav extends StatelessWidget {
                                                                   .surface,
                                                               width: 5.w))),
                                                   child: Text(
-                                                    azkar.description!,
+                                                    azkar.description,
                                                     style: TextStyle(
                                                         color: ThemeController
                                                                     .instance
@@ -292,8 +292,8 @@ class AzkarFav extends StatelessWidget {
                                                           onPressed: () {
                                                             showVerseOptionsBottomSheet(
                                                                 context,
-                                                                azkar.zekr!,
-                                                                azkar.category!,
+                                                                azkar.zekr,
+                                                                azkar.category,
                                                                 azkar
                                                                     .description,
                                                                 ' التكرار:  ${azkar.count} ',
@@ -337,23 +337,7 @@ class AzkarFav extends StatelessWidget {
                                                                 AzkarController
                                                                     .instance;
                                                             await azkarController
-                                                                .addAzkar(Azkar(
-                                                                    azkar.id,
-                                                                    azkar
-                                                                        .category,
-                                                                    azkar.count ==
-                                                                            ''
-                                                                        ? ''
-                                                                        : azkar
-                                                                            .count,
-                                                                    azkar.description ==
-                                                                            ''
-                                                                        ? ''
-                                                                        : azkar
-                                                                            .description,
-                                                                    azkar
-                                                                        .reference,
-                                                                    azkar.zekr))
+                                                                .addAzkar(azkar)
                                                                 .then((value) =>
                                                                     customSnackBar(
                                                                         context,
@@ -394,7 +378,7 @@ class AzkarFav extends StatelessWidget {
                                                       child: Row(
                                                         children: [
                                                           Text(
-                                                            azkar.count!,
+                                                            azkar.count,
                                                             style: TextStyle(
                                                                 color: Theme.of(
                                                                         context)

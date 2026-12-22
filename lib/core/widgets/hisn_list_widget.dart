@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
 
+import '../../data/content/content_repository.dart';
 import '../../presentation/controllers/azkary_controller.dart';
 import '../../presentation/screens/azkar/azkar.dart';
 import 'style.dart';
@@ -14,13 +15,14 @@ class HisnListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ColorStyle colorStyle = ColorStyle(context);
+    final categories = Get.find<ContentRepository>().categories;
     return AnimationLimiter(
       child: Container(
         width: MediaQuery.sizeOf(context).width,
         padding: const EdgeInsets.all(16.0).r,
         child: ListView.separated(
           controller: AzkaryController.instance.controller,
-          itemCount: azkarDataList.length,
+          itemCount: categories.length,
           padding: EdgeInsets.zero,
           separatorBuilder: (context, index) => const Divider(),
           itemBuilder: (BuildContext context, int index) {
@@ -43,8 +45,7 @@ class HisnListWidget extends StatelessWidget {
                       ),
                       child: InkWell(
                         onTap: () {
-                          final categoryName =
-                              azkarDataList[index].toString().trim();
+                          final categoryName = categories[index].title;
                           // تسجيل المتحكم بعلامة الفئة وإنشاؤه فوراً لتشغيل onInit
                           // Register + create immediately with the category tag to run onInit
                           if (!Get.isRegistered<AzkarItemController>(
@@ -75,7 +76,7 @@ class HisnListWidget extends StatelessWidget {
                                   vertical: 8,
                                 ).r,
                                 child: Text(
-                                  azkarDataList[index].toString(),
+                                  categories[index].title,
                                   style: TextStyle(
                                     color: index % 2 == 0
                                         ? colorStyle.greenTextColor()

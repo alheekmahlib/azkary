@@ -1,0 +1,1864 @@
+{
+ "groups": [
+  {
+   "id": "daily",
+   "title": "اليوم والليلة"
+  },
+  {
+   "id": "sleep",
+   "title": "النوم"
+  },
+  {
+   "id": "prayer",
+   "title": "الطهارة والصلاة"
+  },
+  {
+   "id": "distress",
+   "title": "الهم والكرب والاستعاذة"
+  },
+  {
+   "id": "illness",
+   "title": "المرض والجنائز"
+  },
+  {
+   "id": "travel",
+   "title": "السفر"
+  },
+  {
+   "id": "food",
+   "title": "الطعام والصيام"
+  },
+  {
+   "id": "hajj",
+   "title": "الحج والعمرة"
+  },
+  {
+   "id": "weather",
+   "title": "المطر والريح والهلال"
+  },
+  {
+   "id": "people",
+   "title": "الأهل والناس"
+  },
+  {
+   "id": "forgiveness",
+   "title": "الاستغفار والتسبيح"
+  }
+ ],
+ "categories": [
+  {
+   "id": "cat-001",
+   "title": "أذكار الصباح",
+   "group": "daily",
+   "entries": [
+    {
+     "dhikr": "hisn-001"
+    },
+    {
+     "dhikr": "hisn-002"
+    },
+    {
+     "dhikr": "hisn-003"
+    },
+    {
+     "dhikr": "hisn-004"
+    },
+    {
+     "dhikr": "hisn-005"
+    },
+    {
+     "dhikr": "hisn-006"
+    },
+    {
+     "dhikr": "hisn-007"
+    },
+    {
+     "dhikr": "hisn-008"
+    },
+    {
+     "dhikr": "hisn-009"
+    },
+    {
+     "dhikr": "hisn-010"
+    },
+    {
+     "dhikr": "hisn-011"
+    },
+    {
+     "dhikr": "hisn-012"
+    },
+    {
+     "dhikr": "hisn-013"
+    },
+    {
+     "dhikr": "hisn-014"
+    },
+    {
+     "dhikr": "hisn-015"
+    },
+    {
+     "dhikr": "hisn-016"
+    },
+    {
+     "dhikr": "hisn-017"
+    },
+    {
+     "dhikr": "hisn-018"
+    },
+    {
+     "dhikr": "hisn-019"
+    },
+    {
+     "dhikr": "hisn-020"
+    },
+    {
+     "dhikr": "hisn-021"
+    },
+    {
+     "dhikr": "hisn-022"
+    },
+    {
+     "dhikr": "hisn-023"
+    },
+    {
+     "dhikr": "hisn-024"
+    }
+   ]
+  },
+  {
+   "id": "cat-002",
+   "title": "أذكار المساء",
+   "group": "daily",
+   "entries": [
+    {
+     "dhikr": "hisn-025"
+    },
+    {
+     "dhikr": "hisn-002"
+    },
+    {
+     "dhikr": "hisn-003"
+    },
+    {
+     "dhikr": "hisn-004"
+    },
+    {
+     "dhikr": "hisn-029"
+    },
+    {
+     "dhikr": "hisn-030"
+    },
+    {
+     "dhikr": "hisn-031"
+    },
+    {
+     "dhikr": "hisn-032"
+    },
+    {
+     "dhikr": "hisn-033"
+    },
+    {
+     "dhikr": "hisn-034"
+    },
+    {
+     "dhikr": "hisn-012"
+    },
+    {
+     "dhikr": "hisn-013"
+    },
+    {
+     "dhikr": "hisn-014"
+    },
+    {
+     "dhikr": "hisn-015"
+    },
+    {
+     "dhikr": "hisn-016"
+    },
+    {
+     "dhikr": "hisn-017"
+    },
+    {
+     "dhikr": "hisn-018"
+    },
+    {
+     "dhikr": "hisn-019"
+    },
+    {
+     "dhikr": "hisn-043"
+    },
+    {
+     "dhikr": "hisn-021"
+    },
+    {
+     "dhikr": "hisn-022"
+    },
+    {
+     "dhikr": "hisn-023"
+    },
+    {
+     "dhikr": "hisn-024"
+    }
+   ]
+  },
+  {
+   "id": "cat-003",
+   "title": "أذكار الاستيقاظ من النوم",
+   "group": "daily",
+   "entries": [
+    {
+     "dhikr": "hisn-048"
+    },
+    {
+     "dhikr": "hisn-049"
+    },
+    {
+     "dhikr": "hisn-050"
+    },
+    {
+     "dhikr": "hisn-051"
+    }
+   ]
+  },
+  {
+   "id": "cat-004",
+   "title": "دعاء لبس الثوب",
+   "group": "daily",
+   "entries": [
+    {
+     "dhikr": "hisn-052"
+    }
+   ]
+  },
+  {
+   "id": "cat-005",
+   "title": "دعاء لبس الثوب الجديد",
+   "group": "daily",
+   "entries": [
+    {
+     "dhikr": "hisn-053"
+    }
+   ]
+  },
+  {
+   "id": "cat-006",
+   "title": "الدعاء لمن لبس ثوبا جديدا",
+   "group": "daily",
+   "entries": [
+    {
+     "dhikr": "hisn-054"
+    },
+    {
+     "dhikr": "hisn-055"
+    }
+   ]
+  },
+  {
+   "id": "cat-007",
+   "title": "ما يقول إذا وضع الثوب",
+   "group": "daily",
+   "entries": [
+    {
+     "dhikr": "hisn-056"
+    }
+   ]
+  },
+  {
+   "id": "cat-008",
+   "title": "دعاء دخول الخلاء - الحمام",
+   "group": "daily",
+   "entries": [
+    {
+     "dhikr": "hisn-057"
+    }
+   ]
+  },
+  {
+   "id": "cat-009",
+   "title": "دعاء الخروج من الخلاء - الحمام",
+   "group": "daily",
+   "entries": [
+    {
+     "dhikr": "hisn-058"
+    }
+   ]
+  },
+  {
+   "id": "cat-010",
+   "title": "الذكر قبل الوضوء",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-056",
+     "source": "أبو داود، برقم 101، وابن ماجه، برقم 397، وأحمد، برقم 9418، وانظر إرواء الغليل 1/ 122."
+    }
+   ]
+  },
+  {
+   "id": "cat-011",
+   "title": "الذكر بعد الفراغ من الوضوء",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-060"
+    },
+    {
+     "dhikr": "hisn-061"
+    },
+    {
+     "dhikr": "hisn-062"
+    }
+   ]
+  },
+  {
+   "id": "cat-012",
+   "title": "الذكر عند الخروج من المنزل",
+   "group": "daily",
+   "entries": [
+    {
+     "dhikr": "hisn-063"
+    },
+    {
+     "dhikr": "hisn-064"
+    }
+   ]
+  },
+  {
+   "id": "cat-013",
+   "title": "الذكر عند دخول المنزل",
+   "group": "daily",
+   "entries": [
+    {
+     "dhikr": "hisn-065"
+    }
+   ]
+  },
+  {
+   "id": "cat-014",
+   "title": "دعاء الذهاب إلى المسجد",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-066"
+    }
+   ]
+  },
+  {
+   "id": "cat-015",
+   "title": "دعاء دخول المسجد",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-067"
+    }
+   ]
+  },
+  {
+   "id": "cat-016",
+   "title": "دعاء الخروج من المسجد",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-068"
+    }
+   ]
+  },
+  {
+   "id": "cat-017",
+   "title": "أذكار الأذان",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-069"
+    },
+    {
+     "dhikr": "hisn-070"
+    },
+    {
+     "dhikr": "hisn-071"
+    },
+    {
+     "dhikr": "hisn-072"
+    },
+    {
+     "dhikr": "hisn-073"
+    }
+   ]
+  },
+  {
+   "id": "cat-018",
+   "title": "دعاء الاستفتاح",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-074"
+    },
+    {
+     "dhikr": "hisn-075"
+    },
+    {
+     "dhikr": "hisn-076"
+    },
+    {
+     "dhikr": "hisn-077"
+    },
+    {
+     "dhikr": "hisn-078"
+    },
+    {
+     "dhikr": "hisn-079"
+    }
+   ]
+  },
+  {
+   "id": "cat-019",
+   "title": "دعاء الركوع",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-080"
+    },
+    {
+     "dhikr": "hisn-081"
+    },
+    {
+     "dhikr": "hisn-082"
+    },
+    {
+     "dhikr": "hisn-083"
+    },
+    {
+     "dhikr": "hisn-084"
+    }
+   ]
+  },
+  {
+   "id": "cat-020",
+   "title": "دعاء الرفع من الركوع",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-085"
+    },
+    {
+     "dhikr": "hisn-086"
+    },
+    {
+     "dhikr": "hisn-087"
+    }
+   ]
+  },
+  {
+   "id": "cat-021",
+   "title": "دعاء السجود",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-088"
+    },
+    {
+     "dhikr": "hisn-081",
+     "source": "البخاري، برقم، 794، ومسلم، برقم 484."
+    },
+    {
+     "dhikr": "hisn-090"
+    },
+    {
+     "dhikr": "hisn-091"
+    },
+    {
+     "dhikr": "hisn-084",
+     "source": "أبو داود، 1/ 230، برقم 873، والنسائي، برقم 1131، وأحمد، برقم 23980."
+    },
+    {
+     "dhikr": "hisn-093"
+    },
+    {
+     "dhikr": "hisn-094"
+    }
+   ]
+  },
+  {
+   "id": "cat-022",
+   "title": "دعاء الجلسة بين السجدتين",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-095"
+    },
+    {
+     "dhikr": "hisn-096"
+    }
+   ]
+  },
+  {
+   "id": "cat-023",
+   "title": "دعاء سجود التلاوة",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-097"
+    },
+    {
+     "dhikr": "hisn-098"
+    }
+   ]
+  },
+  {
+   "id": "cat-024",
+   "title": "التشهد",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-099"
+    }
+   ]
+  },
+  {
+   "id": "cat-025",
+   "title": "الصلاة على النبي بعد التشهد",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-100"
+    },
+    {
+     "dhikr": "hisn-101"
+    }
+   ]
+  },
+  {
+   "id": "cat-026",
+   "title": "الدعاء بعد التشهد الأخير قبل السلام",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-102"
+    },
+    {
+     "dhikr": "hisn-103"
+    },
+    {
+     "dhikr": "hisn-104"
+    },
+    {
+     "dhikr": "hisn-105"
+    },
+    {
+     "dhikr": "hisn-106"
+    },
+    {
+     "dhikr": "hisn-107"
+    },
+    {
+     "dhikr": "hisn-108"
+    },
+    {
+     "dhikr": "hisn-109"
+    },
+    {
+     "dhikr": "hisn-110"
+    },
+    {
+     "dhikr": "hisn-111"
+    },
+    {
+     "dhikr": "hisn-112"
+    }
+   ]
+  },
+  {
+   "id": "cat-027",
+   "title": "الأذكار بعد السلام من الصلاة",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-113"
+    },
+    {
+     "dhikr": "hisn-114"
+    },
+    {
+     "dhikr": "hisn-115"
+    },
+    {
+     "dhikr": "hisn-116"
+    },
+    {
+     "dhikr": "hisn-117"
+    },
+    {
+     "dhikr": "hisn-118"
+    },
+    {
+     "dhikr": "hisn-119"
+    },
+    {
+     "dhikr": "hisn-120"
+    },
+    {
+     "dhikr": "hisn-121"
+    }
+   ]
+  },
+  {
+   "id": "cat-028",
+   "title": "دعاء صلاة الاستخارة",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-122"
+    }
+   ]
+  },
+  {
+   "id": "cat-029",
+   "title": "أذكار النوم",
+   "group": "sleep",
+   "entries": [
+    {
+     "dhikr": "hisn-123"
+    },
+    {
+     "dhikr": "hisn-124"
+    },
+    {
+     "dhikr": "hisn-125"
+    },
+    {
+     "dhikr": "hisn-126"
+    },
+    {
+     "dhikr": "hisn-127"
+    },
+    {
+     "dhikr": "hisn-128"
+    },
+    {
+     "dhikr": "hisn-129"
+    },
+    {
+     "dhikr": "hisn-130"
+    },
+    {
+     "dhikr": "hisn-131"
+    },
+    {
+     "dhikr": "hisn-132"
+    },
+    {
+     "dhikr": "hisn-133"
+    },
+    {
+     "dhikr": "hisn-134"
+    },
+    {
+     "dhikr": "hisn-135"
+    }
+   ]
+  },
+  {
+   "id": "cat-030",
+   "title": "الدعاء إذا تقلب في الليل",
+   "group": "sleep",
+   "entries": [
+    {
+     "dhikr": "hisn-136"
+    }
+   ]
+  },
+  {
+   "id": "cat-031",
+   "title": "دعاء الفزع في النوم و من بلي بالوحشة",
+   "group": "sleep",
+   "entries": [
+    {
+     "dhikr": "hisn-137"
+    }
+   ]
+  },
+  {
+   "id": "cat-032",
+   "title": "ما يفعل من رأى الرؤيا أو الحلم في النوم",
+   "group": "sleep",
+   "entries": [
+    {
+     "dhikr": "hisn-138"
+    },
+    {
+     "dhikr": "hisn-139"
+    },
+    {
+     "dhikr": "hisn-140"
+    },
+    {
+     "dhikr": "hisn-141"
+    }
+   ]
+  },
+  {
+   "id": "cat-033",
+   "title": "دعاء قنوت الوتر",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-142"
+    },
+    {
+     "dhikr": "hisn-143"
+    },
+    {
+     "dhikr": "hisn-144"
+    }
+   ]
+  },
+  {
+   "id": "cat-034",
+   "title": "الذكر عقب السلام من الوتر",
+   "group": "prayer",
+   "entries": [
+    {
+     "dhikr": "hisn-145"
+    }
+   ]
+  },
+  {
+   "id": "cat-035",
+   "title": "دعاء الهم والحزن",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-146"
+    },
+    {
+     "dhikr": "hisn-147"
+    }
+   ]
+  },
+  {
+   "id": "cat-036",
+   "title": "دعاء الكرب",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-148"
+    },
+    {
+     "dhikr": "hisn-149"
+    },
+    {
+     "dhikr": "hisn-150"
+    },
+    {
+     "dhikr": "hisn-151"
+    }
+   ]
+  },
+  {
+   "id": "cat-037",
+   "title": "دعاء لقاء العدو و ذي السلطان",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-152"
+    },
+    {
+     "dhikr": "hisn-153"
+    },
+    {
+     "dhikr": "hisn-154"
+    }
+   ]
+  },
+  {
+   "id": "cat-038",
+   "title": "دعاء من خاف ظلم السلطان",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-155"
+    },
+    {
+     "dhikr": "hisn-156"
+    }
+   ]
+  },
+  {
+   "id": "cat-039",
+   "title": "الدعاء على العدو",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-157"
+    }
+   ]
+  },
+  {
+   "id": "cat-040",
+   "title": "ما يقول من خاف قوما",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-158"
+    }
+   ]
+  },
+  {
+   "id": "cat-041",
+   "title": "دعاء من أصابه وسوسة في الإيمان",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-159"
+    },
+    {
+     "dhikr": "hisn-160"
+    },
+    {
+     "dhikr": "hisn-161"
+    }
+   ]
+  },
+  {
+   "id": "cat-042",
+   "title": "دعاء قضاء الدين",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-162"
+    },
+    {
+     "dhikr": "hisn-147",
+     "source": "البخاري، 7/ 158، برقم 2893، وتقدم ص 83، برقم 121."
+    }
+   ]
+  },
+  {
+   "id": "cat-043",
+   "title": "دعاء الوسوسة في الصلاة و القراءة",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-164"
+    }
+   ]
+  },
+  {
+   "id": "cat-044",
+   "title": "دعاء من استصعب عليه أمر",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-165"
+    }
+   ]
+  },
+  {
+   "id": "cat-045",
+   "title": "ما يقول ويفعل من أذنب ذنباً",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-166"
+    }
+   ]
+  },
+  {
+   "id": "cat-046",
+   "title": "دعاء طرد الشيطان و وساوسه",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-167"
+    },
+    {
+     "dhikr": "hisn-168"
+    },
+    {
+     "dhikr": "hisn-169"
+    }
+   ]
+  },
+  {
+   "id": "cat-047",
+   "title": "الدعاء حينما يقع ما لا يرضاه أو غلب على أمره",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-170"
+    }
+   ]
+  },
+  {
+   "id": "cat-048",
+   "title": "تهنئة المولود له وجوابه",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-171"
+    }
+   ]
+  },
+  {
+   "id": "cat-049",
+   "title": "ما يعوذ به الأولاد - رقية",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-172"
+    }
+   ]
+  },
+  {
+   "id": "cat-050",
+   "title": "الدعاء للمريض في عيادته",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-173"
+    },
+    {
+     "dhikr": "hisn-174"
+    }
+   ]
+  },
+  {
+   "id": "cat-051",
+   "title": "فضل عيادة المريض",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-175"
+    }
+   ]
+  },
+  {
+   "id": "cat-052",
+   "title": "دعاء المريض الذي يئس من حياته",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-176"
+    },
+    {
+     "dhikr": "hisn-177"
+    },
+    {
+     "dhikr": "hisn-178"
+    }
+   ]
+  },
+  {
+   "id": "cat-053",
+   "title": "تلقين المحتضر",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-179"
+    }
+   ]
+  },
+  {
+   "id": "cat-054",
+   "title": "دعاء من أصيب بمصيبة",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-180"
+    }
+   ]
+  },
+  {
+   "id": "cat-055",
+   "title": "الدعاء عند إغماض الميت",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-181"
+    }
+   ]
+  },
+  {
+   "id": "cat-056",
+   "title": "الدعاء للميت في الصلاة عليه",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-182"
+    },
+    {
+     "dhikr": "hisn-183"
+    },
+    {
+     "dhikr": "hisn-184"
+    },
+    {
+     "dhikr": "hisn-185"
+    }
+   ]
+  },
+  {
+   "id": "cat-057",
+   "title": "الدعاء للفرط في الصلاة عليه",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-186"
+    },
+    {
+     "dhikr": "hisn-187"
+    }
+   ]
+  },
+  {
+   "id": "cat-058",
+   "title": "دعاء التعزية",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-188"
+    }
+   ]
+  },
+  {
+   "id": "cat-059",
+   "title": "الدعاء عند إدخال الميت القبر",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-189"
+    }
+   ]
+  },
+  {
+   "id": "cat-060",
+   "title": "الدعاء بعد دفن الميت",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-190"
+    }
+   ]
+  },
+  {
+   "id": "cat-061",
+   "title": "دعاء زيارة القبور",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-191"
+    }
+   ]
+  },
+  {
+   "id": "cat-062",
+   "title": "دعاء الريح",
+   "group": "weather",
+   "entries": [
+    {
+     "dhikr": "hisn-192"
+    },
+    {
+     "dhikr": "hisn-193"
+    }
+   ]
+  },
+  {
+   "id": "cat-063",
+   "title": "دعاء الرعد",
+   "group": "weather",
+   "entries": [
+    {
+     "dhikr": "hisn-194"
+    }
+   ]
+  },
+  {
+   "id": "cat-064",
+   "title": "من أدعية الاستسقاء",
+   "group": "weather",
+   "entries": [
+    {
+     "dhikr": "hisn-195"
+    },
+    {
+     "dhikr": "hisn-196"
+    },
+    {
+     "dhikr": "hisn-197"
+    }
+   ]
+  },
+  {
+   "id": "cat-065",
+   "title": "الدعاء إذا نزل المطر",
+   "group": "weather",
+   "entries": [
+    {
+     "dhikr": "hisn-198"
+    }
+   ]
+  },
+  {
+   "id": "cat-066",
+   "title": "الذكر بعد نزول المطر",
+   "group": "weather",
+   "entries": [
+    {
+     "dhikr": "hisn-199"
+    }
+   ]
+  },
+  {
+   "id": "cat-067",
+   "title": "من أدعية الاستصحاء",
+   "group": "weather",
+   "entries": [
+    {
+     "dhikr": "hisn-200"
+    }
+   ]
+  },
+  {
+   "id": "cat-068",
+   "title": "دعاء رؤية الهلال",
+   "group": "weather",
+   "entries": [
+    {
+     "dhikr": "hisn-201"
+    }
+   ]
+  },
+  {
+   "id": "cat-069",
+   "title": "الدعاء عند إفطار الصائم",
+   "group": "food",
+   "entries": [
+    {
+     "dhikr": "hisn-202"
+    },
+    {
+     "dhikr": "hisn-203"
+    }
+   ]
+  },
+  {
+   "id": "cat-070",
+   "title": "الدعاء قبل الطعام",
+   "group": "food",
+   "entries": [
+    {
+     "dhikr": "hisn-204"
+    },
+    {
+     "dhikr": "hisn-205"
+    }
+   ]
+  },
+  {
+   "id": "cat-071",
+   "title": "الدعاء عند الفراغ من الطعام",
+   "group": "food",
+   "entries": [
+    {
+     "dhikr": "hisn-206"
+    },
+    {
+     "dhikr": "hisn-207"
+    }
+   ]
+  },
+  {
+   "id": "cat-072",
+   "title": "دعاء الضيف لصاحب الطعام",
+   "group": "food",
+   "entries": [
+    {
+     "dhikr": "hisn-208"
+    }
+   ]
+  },
+  {
+   "id": "cat-073",
+   "title": "التعريض بالدعاء لطلب الطعام أو الشراب",
+   "group": "food",
+   "entries": [
+    {
+     "dhikr": "hisn-209"
+    }
+   ]
+  },
+  {
+   "id": "cat-074",
+   "title": "الدعاء إذا أفطر عند أهل بيت",
+   "group": "food",
+   "entries": [
+    {
+     "dhikr": "hisn-210"
+    }
+   ]
+  },
+  {
+   "id": "cat-075",
+   "title": "دعاء الصائم إذا حضر الطعام ولم يفطر",
+   "group": "food",
+   "entries": [
+    {
+     "dhikr": "hisn-211"
+    }
+   ]
+  },
+  {
+   "id": "cat-076",
+   "title": "ما يقول الصائم إذا سابه أحد",
+   "group": "food",
+   "entries": [
+    {
+     "dhikr": "hisn-212"
+    }
+   ]
+  },
+  {
+   "id": "cat-077",
+   "title": "الدعاء عند رؤية باكورة الثمر",
+   "group": "food",
+   "entries": [
+    {
+     "dhikr": "hisn-213"
+    }
+   ]
+  },
+  {
+   "id": "cat-078",
+   "title": "دعاء العطاس",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-214"
+    }
+   ]
+  },
+  {
+   "id": "cat-079",
+   "title": "ما يقال للكافر إذا عطس فحمد الله",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-215"
+    }
+   ]
+  },
+  {
+   "id": "cat-080",
+   "title": "الدعاء للمتزوج",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-216"
+    }
+   ]
+  },
+  {
+   "id": "cat-081",
+   "title": "دعاء المتزوج و شراء الدابة",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-217"
+    }
+   ]
+  },
+  {
+   "id": "cat-082",
+   "title": "الدعاء قبل إتيان الزوجة - الجماع",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-218"
+    }
+   ]
+  },
+  {
+   "id": "cat-083",
+   "title": "دعاء الغضب",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-219"
+    }
+   ]
+  },
+  {
+   "id": "cat-084",
+   "title": "دعاء من رأى مبتلى",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-220"
+    }
+   ]
+  },
+  {
+   "id": "cat-085",
+   "title": "ما يقال في المجلس",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-221"
+    }
+   ]
+  },
+  {
+   "id": "cat-086",
+   "title": "كفارة المجلس",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-222"
+    }
+   ]
+  },
+  {
+   "id": "cat-087",
+   "title": "الدعاء لمن قال غفر الله لك",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-223"
+    }
+   ]
+  },
+  {
+   "id": "cat-088",
+   "title": "الدعاء لمن صنع إليك معروفا",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-224"
+    }
+   ]
+  },
+  {
+   "id": "cat-089",
+   "title": "ما يعصم الله به من الدجال",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-225"
+    }
+   ]
+  },
+  {
+   "id": "cat-090",
+   "title": "الدعاء لمن قال إني أحبك في الله",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-226"
+    }
+   ]
+  },
+  {
+   "id": "cat-091",
+   "title": "الدعاء لمن عرض عليك ماله",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-227"
+    }
+   ]
+  },
+  {
+   "id": "cat-092",
+   "title": "الدعاء لمن أقرض عند القضاء",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-228"
+    }
+   ]
+  },
+  {
+   "id": "cat-093",
+   "title": "دعاء الخوف من الشرك",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-229"
+    }
+   ]
+  },
+  {
+   "id": "cat-094",
+   "title": "الدعاء لمن قال بارك الله فيك",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-230"
+    }
+   ]
+  },
+  {
+   "id": "cat-095",
+   "title": "دعاء كراهية الطيرة",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-231"
+    }
+   ]
+  },
+  {
+   "id": "cat-096",
+   "title": "دعاء الركوب",
+   "group": "travel",
+   "entries": [
+    {
+     "dhikr": "hisn-232"
+    }
+   ]
+  },
+  {
+   "id": "cat-097",
+   "title": "دعاء السفر",
+   "group": "travel",
+   "entries": [
+    {
+     "dhikr": "hisn-233"
+    }
+   ]
+  },
+  {
+   "id": "cat-098",
+   "title": "دعاء دخول القرية أو البلدة",
+   "group": "travel",
+   "entries": [
+    {
+     "dhikr": "hisn-234"
+    }
+   ]
+  },
+  {
+   "id": "cat-099",
+   "title": "دعاء دخول السوق",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-235"
+    }
+   ]
+  },
+  {
+   "id": "cat-100",
+   "title": "الدعاء إذا تعس المركوب",
+   "group": "travel",
+   "entries": [
+    {
+     "dhikr": "hisn-236"
+    }
+   ]
+  },
+  {
+   "id": "cat-101",
+   "title": "دعاء المسافر للمقيم",
+   "group": "travel",
+   "entries": [
+    {
+     "dhikr": "hisn-237"
+    }
+   ]
+  },
+  {
+   "id": "cat-102",
+   "title": "دعاء المقيم للمسافر",
+   "group": "travel",
+   "entries": [
+    {
+     "dhikr": "hisn-238"
+    },
+    {
+     "dhikr": "hisn-239"
+    }
+   ]
+  },
+  {
+   "id": "cat-103",
+   "title": "التكبير و التسبيح في سير السفر",
+   "group": "travel",
+   "entries": [
+    {
+     "dhikr": "hisn-240"
+    }
+   ]
+  },
+  {
+   "id": "cat-104",
+   "title": "دعاء المسافر إذا أسحر",
+   "group": "travel",
+   "entries": [
+    {
+     "dhikr": "hisn-241"
+    }
+   ]
+  },
+  {
+   "id": "cat-105",
+   "title": "الدعاء إذا نزل منزلا في سفر أو غيره",
+   "group": "travel",
+   "entries": [
+    {
+     "dhikr": "hisn-242"
+    }
+   ]
+  },
+  {
+   "id": "cat-106",
+   "title": "ذكر الرجوع من السفر",
+   "group": "travel",
+   "entries": [
+    {
+     "dhikr": "hisn-243"
+    }
+   ]
+  },
+  {
+   "id": "cat-107",
+   "title": "ما يقول من أتاه أمر يسره أو يكرهه",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-244"
+    }
+   ]
+  },
+  {
+   "id": "cat-108",
+   "title": "فضل الصلاة على النبي صلى الله عليه و سلم",
+   "group": "forgiveness",
+   "entries": [
+    {
+     "dhikr": "hisn-245"
+    },
+    {
+     "dhikr": "hisn-246"
+    },
+    {
+     "dhikr": "hisn-247"
+    },
+    {
+     "dhikr": "hisn-248"
+    },
+    {
+     "dhikr": "hisn-249"
+    }
+   ]
+  },
+  {
+   "id": "cat-109",
+   "title": "إفشاء السلام",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-250"
+    },
+    {
+     "dhikr": "hisn-251"
+    },
+    {
+     "dhikr": "hisn-252"
+    }
+   ]
+  },
+  {
+   "id": "cat-110",
+   "title": "كيف يرد السلام على الكافر إذا سلم",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-253"
+    }
+   ]
+  },
+  {
+   "id": "cat-111",
+   "title": "الدعاء عند سماع صياح الديك ونهيق الحمار",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-254"
+    }
+   ]
+  },
+  {
+   "id": "cat-112",
+   "title": "الدعاء عند سماع نباح الكلاب بالليل",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-255"
+    }
+   ]
+  },
+  {
+   "id": "cat-113",
+   "title": "الدعاء لمن سببته",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-256"
+    }
+   ]
+  },
+  {
+   "id": "cat-114",
+   "title": "ما يقول المسلم إذا مدح المسلم",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-257"
+    }
+   ]
+  },
+  {
+   "id": "cat-115",
+   "title": "ما يقول المسلم إذا زكي",
+   "group": "people",
+   "entries": [
+    {
+     "dhikr": "hisn-258"
+    }
+   ]
+  },
+  {
+   "id": "cat-116",
+   "title": "كيف يلبي المحرم في الحج أو العمرة ؟",
+   "group": "hajj",
+   "entries": [
+    {
+     "dhikr": "hisn-259"
+    }
+   ]
+  },
+  {
+   "id": "cat-117",
+   "title": "التكبير إذا أتى الركن الأسود",
+   "group": "hajj",
+   "entries": [
+    {
+     "dhikr": "hisn-260"
+    }
+   ]
+  },
+  {
+   "id": "cat-118",
+   "title": "الدعاء بين الركن اليماني والحجر الأسود",
+   "group": "hajj",
+   "entries": [
+    {
+     "dhikr": "hisn-261"
+    }
+   ]
+  },
+  {
+   "id": "cat-119",
+   "title": "دعاء الوقوف على الصفا والمروة",
+   "group": "hajj",
+   "entries": [
+    {
+     "dhikr": "hisn-262"
+    }
+   ]
+  },
+  {
+   "id": "cat-120",
+   "title": "الدعاء يوم عرفة",
+   "group": "hajj",
+   "entries": [
+    {
+     "dhikr": "hisn-263"
+    }
+   ]
+  },
+  {
+   "id": "cat-121",
+   "title": "الذكر عند المشعر الحرام",
+   "group": "hajj",
+   "entries": [
+    {
+     "dhikr": "hisn-264"
+    }
+   ]
+  },
+  {
+   "id": "cat-122",
+   "title": "التكبير عند رمي الجمار مع كل حصاة",
+   "group": "hajj",
+   "entries": [
+    {
+     "dhikr": "hisn-265"
+    }
+   ]
+  },
+  {
+   "id": "cat-123",
+   "title": "دعاء التعجب والأمر السار",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-266"
+    },
+    {
+     "dhikr": "hisn-267"
+    }
+   ]
+  },
+  {
+   "id": "cat-124",
+   "title": "ما يفعل من أتاه أمر يسره",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-268"
+    }
+   ]
+  },
+  {
+   "id": "cat-125",
+   "title": "ما يقول من أحس وجعا في جسده",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-269"
+    }
+   ]
+  },
+  {
+   "id": "cat-126",
+   "title": "دعاء من خشي أن يصيب شيئا بعينه",
+   "group": "illness",
+   "entries": [
+    {
+     "dhikr": "hisn-270"
+    }
+   ]
+  },
+  {
+   "id": "cat-127",
+   "title": "ما يقال عند الفزع",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-271"
+    }
+   ]
+  },
+  {
+   "id": "cat-128",
+   "title": "ما يقول عند الذبح أو النحر",
+   "group": "hajj",
+   "entries": [
+    {
+     "dhikr": "hisn-272"
+    }
+   ]
+  },
+  {
+   "id": "cat-129",
+   "title": "ما يقول لرد كيد مردة الشياطين",
+   "group": "distress",
+   "entries": [
+    {
+     "dhikr": "hisn-273"
+    }
+   ]
+  },
+  {
+   "id": "cat-130",
+   "title": "الاستغفار و التوبة",
+   "group": "forgiveness",
+   "entries": [
+    {
+     "dhikr": "hisn-274"
+    },
+    {
+     "dhikr": "hisn-275"
+    },
+    {
+     "dhikr": "hisn-276"
+    },
+    {
+     "dhikr": "hisn-277"
+    },
+    {
+     "dhikr": "hisn-278"
+    },
+    {
+     "dhikr": "hisn-279"
+    }
+   ]
+  },
+  {
+   "id": "cat-131",
+   "title": "فضل التسبيح والتحميد، والتهليل، والتكبير",
+   "group": "forgiveness",
+   "entries": [
+    {
+     "dhikr": "hisn-280"
+    },
+    {
+     "dhikr": "hisn-281"
+    },
+    {
+     "dhikr": "hisn-282"
+    },
+    {
+     "dhikr": "hisn-283"
+    },
+    {
+     "dhikr": "hisn-284"
+    },
+    {
+     "dhikr": "hisn-285"
+    },
+    {
+     "dhikr": "hisn-286"
+    },
+    {
+     "dhikr": "hisn-287"
+    },
+    {
+     "dhikr": "hisn-288"
+    },
+    {
+     "dhikr": "hisn-289"
+    },
+    {
+     "dhikr": "hisn-290"
+    },
+    {
+     "dhikr": "hisn-291"
+    }
+   ]
+  },
+  {
+   "id": "cat-132",
+   "title": "كيف كان النبي ﷺ يسبح؟",
+   "group": "forgiveness",
+   "entries": [
+    {
+     "dhikr": "hisn-292"
+    }
+   ]
+  },
+  {
+   "id": "cat-133",
+   "title": "من أنواع الخير والآداب الجامعة",
+   "group": "forgiveness",
+   "entries": [
+    {
+     "dhikr": "hisn-293"
+    }
+   ]
+  }
+ ]
+}

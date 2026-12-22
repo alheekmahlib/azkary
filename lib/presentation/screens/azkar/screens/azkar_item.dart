@@ -58,7 +58,7 @@ class AzkarItem extends GetView<AzkarItemController> {
                             width: 250.w,
                             alignment: Alignment.center,
                             child: Text(
-                              azkarByCategory.azkarList.first.category!,
+                              azkarByCategory.azkarList.first.category,
                               style: TextStyle(
                                 color: colorStyle.whiteTextColor(),
                                 fontSize: 19.0,
@@ -105,7 +105,7 @@ class AzkarItem extends GetView<AzkarItemController> {
                               width: MediaQuery.sizeOf(context).width,
                               Container(
                                 child: Text(
-                                  azkarByCategory.azkarList.first.category!,
+                                  azkarByCategory.azkarList.first.category,
                                   style: TextStyle(
                                     color: colorStyle.whiteTextColor(),
                                     fontSize: 19.0,
@@ -167,7 +167,7 @@ class AzkarItem extends GetView<AzkarItemController> {
                       child: Padding(
                         padding: const EdgeInsets.all(8).r,
                         child: Obx(() => Text(
-                              azkar.zekr!,
+                              azkar.zekr,
                               style: TextStyle(
                                   color: colorStyle.greenTextColor(),
                                   height: 1.4,
@@ -193,7 +193,7 @@ class AzkarItem extends GetView<AzkarItemController> {
                                         Theme.of(context).colorScheme.surface,
                                     width: 5.w))),
                         child: Text(
-                          azkar.reference!,
+                          azkar.reference,
                           style: TextStyle(
                               color: colorStyle.greenTextColor(),
                               fontSize: 12,
@@ -201,7 +201,7 @@ class AzkarItem extends GetView<AzkarItemController> {
                               fontStyle: FontStyle.italic),
                         )),
                   ),
-                  azkar.description! == ''
+                  azkar.description == ''
                       ? Container()
                       : Align(
                           alignment: Alignment.centerLeft,
@@ -221,7 +221,7 @@ class AzkarItem extends GetView<AzkarItemController> {
                                               .surface,
                                           width: 5.w))),
                               child: Text(
-                                azkar.description!,
+                                azkar.description,
                                 style: TextStyle(
                                     color: colorStyle.greenTextColor(),
                                     fontSize: 16,
@@ -243,8 +243,8 @@ class AzkarItem extends GetView<AzkarItemController> {
                                   onPressed: () {
                                     showVerseOptionsBottomSheet(
                                         context,
-                                        azkar.zekr!,
-                                        azkar.category!,
+                                        azkar.zekr,
+                                        azkar.category,
                                         azkar.description,
                                         ' التكرار:  ${azkar.count} ',
                                         azkar.reference);
@@ -275,13 +275,7 @@ class AzkarItem extends GetView<AzkarItemController> {
                                     final azkarController =
                                         AzkarController.instance;
                                     await azkarController
-                                        .addAzkar(Azkar(
-                                            azkar.id,
-                                            azkar.category,
-                                            azkar.count,
-                                            azkar.description,
-                                            azkar.reference,
-                                            azkar.zekr))
+                                        .addAzkar(azkar)
                                         .then((value) => customSnackBar(
                                             context, 'addZekrBookmark'.tr));
                                   },
@@ -307,7 +301,7 @@ class AzkarItem extends GetView<AzkarItemController> {
                               child: Row(
                                 children: [
                                   Text(
-                                    azkar.count!,
+                                    azkar.count,
                                     style: TextStyle(
                                         color: Theme.of(context).canvasColor,
                                         fontSize: 14,

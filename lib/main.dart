@@ -9,6 +9,9 @@ import 'package:get_storage/get_storage.dart';
 
 import '/myApp.dart';
 import 'core/services/notifications_helper.dart' as notify;
+import 'data/content/content_repository.dart';
+import 'data/migration/favorites_migration.dart';
+import 'data/storage/favorites_repository.dart';
 import 'presentation/controllers/azkary_controller.dart';
 import 'presentation/controllers/reminder_controller.dart';
 import 'presentation/screens/azkar/azkar.dart';
@@ -36,6 +39,18 @@ void main() async {
   }
 
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+
+  // تحميل المحتوى ثم ترحيل بيانات الإصدارات السابقة
+  // Load the content, then migrate data from earlier releases
+  final content = Get.put(await ContentRepository.load());
+  final favorites = Get.put(FavoritesRepository());
+  try {
+    await FavoritesMigration(content, favorites).run();
+  } catch (e) {
+    // المفضلة القديمة باقية، ويُعاد الترحيل في التشغيل التالي
+    // Old favorites are intact; the migration runs again on next launch
+    log('Favorites migration failed: $e', name: 'main');
+  }
 
   // تسجيل المتحكمات العامة (تُستخدم قبل أي مسار وأثناء دورة حياة التطبيق)
   // Register global controllers (used before any route and across app lifecycle)

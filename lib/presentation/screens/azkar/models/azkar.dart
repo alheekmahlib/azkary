@@ -1,54 +1,49 @@
 part of '../azkar.dart';
 
+/// صف العرض في الشاشات الحالية / Row shown by the current screens
 class Azkar {
-  int? id;
-  String? category;
-  String? count;
-  String? description;
-  String? reference;
-  String? zekr;
+  const Azkar({
+    required this.id,
+    required this.category,
+    required this.zekr,
+    this.categoryId,
+    this.count = '1',
+    this.description = '',
+    this.reference = '',
+  });
 
-  Azkar(
-      this.id,
-      this.category,
-      this.count,
-      this.description,
-      this.reference,
-      this.zekr);
+  Azkar.fromDhikr(Dhikr dhikr, DhikrCategory? category)
+      : id = dhikr.id,
+        category = category?.title ?? '',
+        categoryId = category?.id,
+        count = '${dhikr.repeat}',
+        description = dhikr.virtue ?? '',
+        reference = dhikr.source ?? '',
+        zekr = dhikr.text;
 
-  Map<String, dynamic> toMap() {
-    return {
-      'id': id,
-      'category': category,
-      'count': count,
-      'description': description,
-      'reference': reference,
-      'zekr': zekr,
-    };
-  }
+  Azkar.fromQuranDua(QuranDua dua, SurahDuas surah)
+      : id = dua.id,
+        category = surah.name,
+        categoryId = null,
+        count = '1',
+        description = '',
+        reference = dua.ayahs,
+        zekr = dua.text;
 
-  Azkar.fromJson(Map<String, dynamic> map) {
-      id = map['id'];
-      category = map['category'];
-      count = map['count'];
-      description = map['description'];
-      reference = map['reference'];
-      zekr = map['zekr'];
-  }
+  /// مفضلة قديمة بقيت بنصها / An old favourite kept with its own text
+  Azkar.fromLegacy(this.id, Map<String, dynamic> map)
+      : category = map['category'] as String? ?? '',
+        categoryId = null,
+        count = map['count'] as String? ?? '',
+        description = map['description'] as String? ?? '',
+        reference = map['reference'] as String? ?? '',
+        zekr = map['zekr'] as String? ?? '';
 
-  Map<String, dynamic> toJson() {
-    return <String, dynamic>{
-      'id': id,
-      'category': category,
-      'count': count,
-      'description': description,
-      'reference': reference,
-      'zekr': zekr,
-    };
-  }
-
-  @override
-  String toString() {
-    return 'Azkar(id: $id, category: $category, count: $count, description: $description, reference: $reference, zekr: $zekr)';
-  }
+  final String id;
+  final String category;
+  final String? categoryId;
+  final String count;
+  final String description;
+  final String reference;
+  final String zekr;
 }

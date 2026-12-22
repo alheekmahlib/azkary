@@ -1,7 +1,7 @@
 part of '../quran_azkar.dart';
 
 class QuranAzkarView extends StatelessWidget {
-  final Surah surah;
+  final SurahDuas surah;
 
   const QuranAzkarView({super.key, required this.surah});
 
@@ -49,7 +49,7 @@ class QuranAzkarView extends StatelessWidget {
                             width: MediaQuery.sizeOf(context).width),
                         Align(
                           alignment: Alignment.topCenter,
-                          child: surah_name(context, surah.surah),
+                          child: surah_name(context, surah.number),
                         ),
                       ],
                     ),
@@ -71,7 +71,7 @@ class QuranAzkarView extends StatelessWidget {
                       children: [
                         fontSizeDropDown(context,
                             Theme.of(context).colorScheme.surface),
-                        surah_name(context, surah.surah),
+                        surah_name(context, surah.number),
                       ],
                     )),
               ),
@@ -95,12 +95,12 @@ class QuranAzkarView extends StatelessWidget {
       final fontSize = AzkarItem.fontSizeAzkar;
       return ListView.separated(
         shrinkWrap: true,
-        itemCount: surah.ayahs.length,
+        itemCount: surah.duas.length,
         separatorBuilder: (c, i) => Divider(
               color: Theme.of(context).colorScheme.surface,
             ),
         itemBuilder: (context, index) {
-          final ayah = surah.ayahs[index];
+          final ayah = surah.duas[index];
           return ClipRRect(
             child: Container(
               alignment: Alignment.bottomCenter,
@@ -129,7 +129,7 @@ class QuranAzkarView extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(8).r,
                         child: SelectableText(
-                          ayah.ayah,
+                          ayah.text,
                           style: TextStyle(
                               color: colorStyle.greenTextColor(),
                               height: 1.4,
@@ -160,7 +160,7 @@ class QuranAzkarView extends StatelessWidget {
                                         Theme.of(context).colorScheme.surface,
                                     width: 5.w))),
                         child: Text(
-                          "${'ayah'.tr} | ${arabicNumbers.convert(ayah.ayahNumber)}",
+                          "${'ayah'.tr} | ${arabicNumbers.convert(ayah.ayahs)}",
                           style: TextStyle(
                               color: colorStyle.greenTextColor(),
                               fontSize: 14,
@@ -178,8 +178,8 @@ class QuranAzkarView extends StatelessWidget {
                           children: [
                             IconButton(
                               onPressed: () {
-                                showVerseOptionsBottomSheet(context, ayah.ayah,
-                                    surah.name, '', "", ayah.ayahNumber);
+                                showVerseOptionsBottomSheet(context, ayah.text,
+                                    surah.name, '', "", ayah.ayahs);
                               },
                               icon: Icon(
                                 Icons.share,
@@ -190,8 +190,8 @@ class QuranAzkarView extends StatelessWidget {
                             IconButton(
                               onPressed: () {
                                 FlutterClipboard.copy('${surah.name}\n\n'
-                                        '${ayah.ayah}\n\n'
-                                        '| ${ayah.ayahNumber} |')
+                                        '${ayah.text}\n\n'
+                                        '| ${ayah.ayahs} |')
                                     .then((value) => customSnackBar(
                                         context,
                                         'copyAzkarText'.tr));
@@ -207,8 +207,7 @@ class QuranAzkarView extends StatelessWidget {
                                 final azkarController =
                                     AzkarController.instance;
                                 await azkarController
-                                    .addAzkar(Azkar(null, surah.name,
-                                        '1', '', ayah.ayahNumber, ayah.ayah))
+                                    .addAzkar(Azkar.fromQuranDua(ayah, surah))
                                     .then((value) => customSnackBar(
                                         context,
                                         'addZekrBookmark'.tr));

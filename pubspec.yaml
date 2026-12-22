@@ -95,7 +95,7 @@ flutter:
     - assets/svg/
     - assets/svg/hijri/
     - assets/svg/surah_name/
-    - assets/books/
+    - assets/content/
 
   fonts:
     - family: uthmanic
