@@ -1,67 +1,76 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:day_night_time_picker/lib/daynight_timepicker.dart';
-import 'package:day_night_time_picker/lib/state/time.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'reminder_model.dart';
 import '../../core/services/notification_ids.dart';
 import '../../core/services/notifications_helper.dart';
+import '../../data/models/wird.dart';
+import 'reminder_model.dart';
 
-/// ReminderController - تحكم في التذكيرات والإشعارات المجدولة
-/// Controller for managing reminders and scheduled notifications
-///
-/// منطق التذكيرات المستخرج من AzkaryController لفصل المسؤوليات.
-/// Reminders logic extracted from AzkaryController for separation of concerns.
-class ReminderController extends GetxController {
+/// التذكيرات وجداولها / Reminders and their schedules
+class ReminderController extends GetxController with WidgetsBindingObserver {
   ReminderController({ReminderNotifications? notifications})
       : _notifications = notifications ?? NotifyHelper();
 
+  static ReminderController get instance => Get.find<ReminderController>();
+
+  /// مواعيد مقترحة حتى تُحسب مواقيت الصلاة في المرحلة 5
+  /// Suggested times until prayer times are calculated in phase 5
+  static const Map<String, TimeOfDay> suggested = {
+    'cat-001': TimeOfDay(hour: 6, minute: 0),
+    'cat-002': TimeOfDay(hour: 16, minute: 30),
+    'cat-029': TimeOfDay(hour: 21, minute: 30),
+  };
+
   final ReminderNotifications _notifications;
 
-  static ReminderController get instance =>
-      Get.isRegistered<ReminderController>()
-          ? Get.find<ReminderController>()
-          : Get.put(ReminderController());
-
-  // المتغيرات التفاعلية للتذكيرات / Reactive reminder variables
-  final RxBool isReminderEnabled = false.obs;
-  final Rx<Time> time = Time(hour: 11, minute: 30, second: 20).obs;
-  final RxBool iosStyle = true.obs;
   final RxList<Reminder> reminders = <Reminder>[].obs;
+
+  /// يُفترض السماح حتى يُعرف خلافه / Assumed until known otherwise
+  final RxBool isAllowed = true.obs;
 
   @override
   void onInit() {
     super.onInit();
+    WidgetsBinding.instance.addObserver(this);
     unawaited(loadReminders().then((_) => syncSchedules()));
-    log('ReminderController initialized', name: 'ReminderController');
   }
 
-  /// تحميل التذكيرات / Load reminders
+  @override
+  void onClose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.onClose();
+  }
+
+  /// قد يعود المستخدم من إعدادات الجهاز بعد السماح أو المنع
+  /// The user may come back from the device settings
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(syncSchedules());
+  }
+
   Future<void> loadReminders() async {
     try {
-      List<Reminder> loadedReminders = await ReminderStorage.loadReminders();
-      reminders.value = loadedReminders;
-      log('Reminders loaded: ${reminders.length}', name: 'ReminderController');
+      reminders.value = await ReminderStorage.loadReminders();
     } catch (e) {
       log('Error loading reminders: $e', name: 'ReminderController');
     }
   }
 
-  /// مطابقة الجداول مع التذكيرات المحفوظة عند كل تشغيل
-  /// Match schedules to the stored reminders on every launch
+  /// مطابقة الجداول مع التذكيرات المحفوظة / Match schedules to reminders
   ///
   /// تُلغى جداول الإصدارات القديمة مرة واحدة لأن أرقامها ومواعيدها غير صالحة.
-  /// Schedules from old releases are cancelled once: their ids and dates are wrong.
+  /// Schedules from old releases are cancelled once: ids and dates are wrong.
   Future<void> syncSchedules() async {
     try {
       if (!ReminderStorage.legacySchedulesCleared) {
         await _notifications.cancelAllSchedules();
         await ReminderStorage.markLegacySchedulesCleared();
       }
-      if (!await _notifications.isAllowed()) return;
+      isAllowed.value = await _notifications.isAllowed();
+      if (!isAllowed.value) return;
       for (final reminder in reminders.where((r) => r.isEnabled).toList()) {
         await _schedule(reminder);
       }
@@ -70,103 +79,89 @@ class ReminderController extends GetxController {
     }
   }
 
-  /// عرض منتقي الوقت، ويعيد null عند الإلغاء / Show time picker; null when cancelled
-  Future<TimeOfDay?> pickTime(BuildContext context, Reminder reminder) async {
-    TimeOfDay? picked;
-    final color = Theme.of(context).colorScheme.surface;
-    final style = TextStyle(fontFamily: 'kufi', fontSize: 14, color: color);
-    await Navigator.of(context).push(
-      showPicker(
-        context: context,
-        value: reminder.time,
-        onChange: (selectedTime) => picked = selectedTime,
-        accentColor: color,
-        okText: 'ok'.tr,
-        okStyle: style,
-        cancelText: 'cancel'.tr,
-        cancelStyle: style,
-        themeData: ThemeData(cardColor: color),
-      ),
+  int get enabledCount =>
+      isAllowed.value ? reminders.where((r) => r.isEnabled).length : 0;
+
+  /// تذكيرات لا تخص ورداً / Reminders not tied to a wird
+  List<Reminder> get free => reminders.where((r) => r.wirdId == null).toList();
+
+  Reminder? forWird(String wirdId) =>
+      reminders.where((r) => r.wirdId == wirdId).firstOrNull;
+
+  Future<Reminder> addReminder({
+    String name = '',
+    TimeOfDay? time,
+    String? wirdId,
+  }) async {
+    final reminder = Reminder(
+      // رقم كل تذكير ثابت، ومنه رقم إشعاره / Ids are stable, as schedules use them
+      id: reminders.fold(-1, (max, r) => r.id > max ? r.id : max) + 1,
+      time: time ?? TimeOfDay.now(),
+      name: name,
+      wirdId: wirdId,
     );
-    return picked;
+    reminders.add(reminder);
+    await _save();
+    return reminder;
   }
 
-  /// إضافة تذكير جديد / Add new reminder
-  Future<void> addReminder() async {
-    try {
-      String reminderName = '';
-      DateTime now = DateTime.now();
-      Time currentTime = Time(hour: now.hour, minute: now.minute);
+  /// تذكير الورد، ويُنشأ عند أول حاجة إليه / Created when first needed
+  Future<Reminder> ensureForWird(Wird wird, {TimeOfDay? time}) async =>
+      forWird(wird.id) ??
+      await addReminder(
+        name: wird.title,
+        time: time ?? suggested[wird.id],
+        wirdId: wird.id,
+      );
 
-      reminders.add(Reminder(
-          id: reminders.fold(-1, (max, r) => r.id > max ? r.id : max) + 1,
-          isEnabled: false,
-          time: currentTime,
-          name: reminderName));
-
-      await ReminderStorage.saveReminders(reminders);
-      log('Reminder added, total: ${reminders.length}',
-          name: 'ReminderController');
-    } catch (e) {
-      log('Error adding reminder: $e', name: 'ReminderController');
-    }
-  }
-
-  /// حذف تذكير وإلغاء إشعاره، ورقم كل تذكير آخر يبقى ثابتاً
-  /// Delete a reminder and its schedule; every other reminder keeps its id
-  Future<void> deleteReminder(int index) async {
-    if (index < 0 || index >= reminders.length) return;
-    final reminder = reminders.removeAt(index);
-    await ReminderStorage.saveReminders(reminders);
+  Future<void> delete(Reminder reminder) async {
+    if (!reminders.remove(reminder)) return;
+    await _save();
     await _cancel(reminder);
   }
 
-  /// تغيير الوقت / Change time
-  void onTimeChanged(Time newTime) {
-    time.value = newTime;
-    log('Time changed to: ${newTime.hour}:${newTime.minute}',
-        name: 'ReminderController');
-  }
-
-  /// تحديث اسم تذكير، ونص إشعاره إن كان مفعّلاً
-  /// Rename a reminder, and its notification text when enabled
-  Future<void> updateReminderName(int index, String name) async {
-    if (index < 0 || index >= reminders.length) return;
-    final reminder = reminders[index]..name = name;
+  /// يعدّل الاسم أو الوقت، والإشعار معهما إن كان مفعّلاً
+  /// Edits name or time, and the notification with them when enabled
+  Future<void> edit(Reminder reminder, {String? name, TimeOfDay? time}) async {
+    reminder
+      ..name = name ?? reminder.name
+      ..time = time ?? reminder.time;
     await _save();
     if (reminder.isEnabled) await _schedule(reminder);
   }
 
-  /// طلب إذن الإشعارات عند تفعيل تذكير فقط / Ask only when enabling a reminder
+  /// طلب الإذن عند تفعيل تذكير فقط / Ask only when enabling a reminder
   Future<bool> requestPermission() async {
     try {
-      return await _notifications.requestPermission();
+      isAllowed.value = await _notifications.requestPermission();
     } catch (e) {
       log('Error requesting permission: $e', name: 'ReminderController');
-      return false;
+      isAllowed.value = false;
     }
+    return isAllowed.value;
   }
 
-  /// تفعيل تذكير يومياً في وقت محدد / Enable a reminder daily at a given time
-  Future<void> enableReminder(Reminder reminder, TimeOfDay at) async {
-    reminder
-      ..time = Time(hour: at.hour, minute: at.minute)
-      ..isEnabled = true;
+  /// يعيد false إن مُنعت الإشعارات، ولا يغيّر شيئاً عندها
+  /// False, changing nothing, when notifications are not allowed
+  Future<bool> enable(Reminder reminder) async {
+    if (!await requestPermission()) return false;
+    reminder.isEnabled = true;
     await _save();
     await _schedule(reminder);
+    return true;
   }
 
-  /// إيقاف تذكير وإلغاء إشعاره / Disable a reminder and cancel its schedule
-  Future<void> disableReminder(Reminder reminder) async {
+  Future<void> disable(Reminder reminder) async {
     reminder.isEnabled = false;
     await _save();
     await _cancel(reminder);
   }
 
+  Future<void> openSystemSettings() => _notifications.openSystemSettings();
+
   Future<void> _save() async {
     await ReminderStorage.saveReminders(reminders);
     reminders.refresh();
-    update(['main_screen']);
   }
 
   Future<void> _schedule(Reminder reminder) async {

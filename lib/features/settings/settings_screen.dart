@@ -6,9 +6,14 @@ import '../../core/text/local_text.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/text_size_picker.dart';
 import '../../data/storage/settings_repository.dart';
 import '../../presentation/controllers/appearance_controller.dart';
 import '../../presentation/controllers/azkary_controller.dart';
+import '../../presentation/controllers/reminder_controller.dart';
+import '../../presentation/screens/local_notification/local_notification.dart';
+import '../today/hijri_controller.dart';
+import 'settings_controller.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -20,78 +25,144 @@ class SettingsScreen extends StatelessWidget {
   };
 
   @override
-  Widget build(BuildContext context) {
-    final app = AzkaryController.instance;
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: ContentWidth(
-          child: ListView(
-            key: const PageStorageKey('settings'),
-            padding: const EdgeInsets.all(Gaps.xl).copyWith(top: Gaps.l),
+  Widget build(BuildContext context) => Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: ContentWidth(
+            child: ListView(
+              key: const PageStorageKey('settings'),
+              padding: const EdgeInsets.all(Gaps.xl).copyWith(top: Gaps.l),
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text('tabSettings'.tr,
+                      style: context.texts.headlineMedium),
+                ),
+                const SizedBox(height: Gaps.l),
+                Text('appearance'.tr, style: context.texts.bodySmall),
+                const SizedBox(height: Gaps.s),
+                const _PaletteStrip(),
+                const SizedBox(height: Gaps.xs),
+                const _AppearanceChoices(),
+                SectionLabel('readingAndReminders'.tr),
+                const _ReadingRows(),
+                SectionLabel('theApp'.tr),
+                Obx(() => ListRow(
+                      title: Text('language'.tr),
+                      value: _languages[AzkaryController
+                          .instance.initialLang.value?.languageCode],
+                      chevron: true,
+                      onTap: () => _showLanguages(context),
+                    )),
+                Obx(() => ListRow(
+                      title: Text('hijriAdjust'.tr),
+                      value: _hijriValue(
+                          HijriController.instance.adjustment.value),
+                      chevron: true,
+                      onTap: () => _showSheet(
+                          context, 'hijriAdjust'.tr, const _HijriAdjuster()),
+                    )),
+                _link('sendFeedback', AppRoutes.feedback),
+                Obx(() {
+                  final unread =
+                      LocalNotificationsController.instance.unreadCount;
+                  return ListRow(
+                    title: Text('announcements'.tr),
+                    value: unread == 0 ? null : localDigits(unread),
+                    chevron: true,
+                    onTap: () => Get.toNamed(AppRoutes.announcements),
+                  );
+                }),
+                _link('aboutApp', AppRoutes.about),
+              ],
+            ),
+          ),
+        ),
+      );
+
+  static String _hijriValue(int days) => days == 0
+      ? 'hijriNoShift'.tr
+      : (days > 0 ? 'hijriAhead' : 'hijriBehind')
+          .trParams({'days': counted('day', days.abs())});
+
+  Widget _link(String key, String route) => ListRow(
+        title: Text(key.tr),
+        chevron: true,
+        onTap: () => Get.toNamed(route),
+      );
+
+  Future<void> _showLanguages(BuildContext context) => _showSheet(
+        context,
+        'language'.tr,
+        Builder(
+          builder: (sheet) => Column(
             children: [
-              Semantics(
-                header: true,
-                child:
-                    Text('tabSettings'.tr, style: context.texts.headlineMedium),
+              for (final MapEntry(key: code, value: name) in _languages.entries)
+                ChoiceRow(
+                  label: name,
+                  selected: Get.locale?.languageCode == code,
+                  onTap: () {
+                    Navigator.pop(sheet);
+                    AzkaryController.instance.changeLocale(code);
+                  },
+                ),
+            ],
+          ),
+        ),
+      );
+}
+
+Future<void> _showSheet(BuildContext context, String title, Widget child) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+              Gaps.xl, Gaps.m, Gaps.m, Gaps.l),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SheetHeader(title),
+              Padding(
+                padding:
+                    const EdgeInsetsDirectional.only(top: Gaps.s, end: Gaps.m),
+                child: child,
               ),
-              SectionLabel('appearance'.tr),
-              const _AppearanceChoices(),
-              SectionLabel('reading'.tr),
-              Obx(() => ListRow(
-                    title: Text('textSize'.tr),
-                    trailing: TextSizeStepper(
-                      value: app.fontSizeAzkar.value,
-                      label: localDigits(app.fontSizeAzkar.value.round()),
-                      onChanged: app.saveAzkarFontSize,
-                    ),
-                  )),
-              const _HapticsRow(),
-              SectionLabel('theApp'.tr),
-              Obx(() => ListRow(
-                    title: Text('language'.tr),
-                    trailing: Text(
-                      _languages[app.initialLang.value?.languageCode] ?? '',
-                      style: context.texts.bodySmall,
-                    ),
-                    onTap: () => _showLanguages(context),
-                  )),
-              _link('sendFeedback', AppRoutes.feedback),
-              _link('ourApps', AppRoutes.ourApps),
-              _link('aboutApp', AppRoutes.about),
             ],
           ),
         ),
       ),
     );
-  }
 
-  Widget _link(String key, String route) =>
-      ListRow(title: Text(key.tr), onTap: () => Get.toNamed(route));
+/// ألوان أقسام اليوم الأربعة / The four time-of-day colours
+class _PaletteStrip extends StatelessWidget {
+  const _PaletteStrip();
 
-  Future<void> _showLanguages(BuildContext context) =>
-      showModalBottomSheet<void>(
-        context: context,
-        builder: (sheet) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-                Gaps.xl, Gaps.m, Gaps.m, Gaps.l),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SheetHeader('language'.tr),
-                for (final MapEntry(key: code, value: name)
-                    in _languages.entries)
-                  ChoiceRow(
-                    label: name,
-                    selected: Get.locale?.languageCode == code,
-                    onTap: () {
-                      Navigator.pop(sheet);
-                      AzkaryController.instance.changeLocale(code);
-                    },
-                  ),
-              ],
-            ),
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+        child: Container(
+          height: 40,
+          clipBehavior: Clip.antiAlias,
+          foregroundDecoration: BoxDecoration(
+            // لتظهر حدود لون الليل فوق خلفية الليل
+            // Keeps the night swatch visible on the night background
+            border: Border.all(color: context.colors.track),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(4)),
+          child: Row(
+            children: [
+              for (final color in [
+                AppColors.fajr.accent,
+                AppColors.day.accent,
+                AppColors.evening.accent,
+                AppColors.night.background,
+              ])
+                Expanded(
+                    child: ColoredBox(
+                        color: color, child: const SizedBox.expand())),
+            ],
           ),
         ),
       );
@@ -125,75 +196,119 @@ class _AppearanceChoices extends StatelessWidget {
       });
 }
 
-/// خيار واحد من مجموعة، بمربع على هيئة الشعار / One choice of a group
-class ChoiceRow extends StatelessWidget {
-  const ChoiceRow({
-    super.key,
+class _ReadingRows extends StatelessWidget {
+  const _ReadingRows();
+
+  @override
+  Widget build(BuildContext context) => Obx(() {
+        final settings = SettingsController.instance;
+        final enabled = ReminderController.instance.enabledCount;
+        return Column(
+          children: [
+            ListRow(
+              title: Text('textSize'.tr),
+              value: localDigits(
+                  AzkaryController.instance.fontSizeAzkar.value.round()),
+              chevron: true,
+              onTap: () => _showSheet(
+                context,
+                'textSize'.tr,
+                TextSizePicker(
+                  boxColor: context.colors.background,
+                  sampleHeight: 220,
+                ),
+              ),
+            ),
+            _SwitchRow(
+              label: 'haptics'.tr,
+              value: settings.haptics.value,
+              onChanged: settings.setHaptics,
+            ),
+            ListRow(
+              title: Text('reminders'.tr),
+              value: enabled == 0
+                  ? 'remindersOff'.tr
+                  : 'remindersOn'.trParams({'count': localDigits(enabled)}),
+              chevron: true,
+              onTap: () => Get.toNamed(AppRoutes.reminders),
+            ),
+            _SwitchRow(
+              label: 'wirdStats'.tr,
+              value: settings.showStats.value,
+              onChanged: settings.setShowStats,
+            ),
+          ],
+        );
+      });
+}
+
+class _SwitchRow extends StatelessWidget {
+  const _SwitchRow({
     required this.label,
-    required this.selected,
-    required this.onTap,
-    this.detail,
+    required this.value,
+    required this.onChanged,
   });
 
   final String label;
-  final String? detail;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Semantics(
-      inMutuallyExclusiveGroup: true,
-      checked: selected,
-      child: ListRow(
-        onTap: onTap,
-        title: Row(
-          children: [
-            Container(
-              width: 20,
-              height: 20,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: selected ? colors.accent : colors.muted,
-                  width: 1.6,
-                ),
-              ),
-              child: selected
-                  ? Container(width: 10, height: 10, color: colors.accent)
-                  : null,
-            ),
-            const SizedBox(width: Gaps.m),
-            Flexible(child: Text(label)),
-          ],
-        ),
-        trailing: detail == null
-            ? null
-            : Text(detail!, style: context.texts.bodySmall),
-      ),
-    );
-  }
-}
-
-class _HapticsRow extends StatefulWidget {
-  const _HapticsRow();
-
-  @override
-  State<_HapticsRow> createState() => _HapticsRowState();
-}
-
-class _HapticsRowState extends State<_HapticsRow> {
-  final SettingsRepository _settings = Get.find<SettingsRepository>();
-
-  void _set(bool value) => setState(() => _settings.setHaptics(value));
+  final bool value;
+  final ValueChanged<bool> onChanged;
 
   @override
   Widget build(BuildContext context) => MergeSemantics(
         child: ListRow(
-          title: Text('haptics'.tr),
-          trailing: Switch(value: _settings.haptics, onChanged: _set),
-          onTap: () => _set(!_settings.haptics),
+          title: Text(label),
+          onTap: () => onChanged(!value),
+          trailing: SquareSwitch(value: value, onChanged: onChanged),
         ),
       );
+}
+
+/// تعديل التاريخ الهجري مع معاينة نتيجته / Hijri shift with its result
+class _HijriAdjuster extends StatelessWidget {
+  const _HijriAdjuster();
+
+  @override
+  Widget build(BuildContext context) => Obx(() {
+        final hijri = HijriController.instance;
+        final days = hijri.adjustment.value;
+        const max = SettingsRepository.maxHijriAdjustment;
+        final date = hijri.date;
+        Widget button(IconData icon, String tooltip, int next) => IconButton(
+              tooltip: tooltip,
+              onPressed:
+                  next.abs() > max ? null : () => hijri.setAdjustment(next),
+              icon: Icon(icon),
+            );
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('hijriAdjustHint'.tr, style: context.texts.bodySmall),
+            const SizedBox(height: Gaps.m),
+            Row(
+              children: [
+                button(Icons.remove, 'hijriEarlier'.tr, days - 1),
+                Expanded(
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Column(
+                      children: [
+                        Text(
+                          '${localDigits(date.hDay)} '
+                          '${'hijriMonth_${date.hMonth}'.tr} '
+                          '${localDigits(date.hYear)}',
+                          textAlign: TextAlign.center,
+                          style: context.texts.titleLarge,
+                        ),
+                        Text(SettingsScreen._hijriValue(days),
+                            style: context.texts.bodySmall),
+                      ],
+                    ),
+                  ),
+                ),
+                button(Icons.add, 'hijriLater'.tr, days + 1),
+              ],
+            ),
+          ],
+        );
+      });
 }

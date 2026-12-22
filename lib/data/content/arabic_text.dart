@@ -45,6 +45,31 @@ abstract final class ArabicText {
     return NormalizedText(out.toString(), offsets);
   }
 
+  /// أول كلمات الذكر دون تشكيل، ليُعرف بها / The dhikr's first words, bare
+  ///
+  /// تُتجاوز الاستعاذة والبسملة إن تلاهما نص.
+  /// The isti'adhah and basmala are skipped when more text follows.
+  static String opening(String text, {int words = 5}) {
+    final lines = text.split('\n').where((l) => l.trim().isNotEmpty);
+    final body = lines.firstWhere(
+      (line) {
+        final plain = normalize(line);
+        return !plain.startsWith('اعوذ بالله من الشيطان') &&
+            plain != 'بسم الله الرحمن الرحيم';
+      },
+      orElse: () => lines.firstOrNull ?? '',
+    );
+    final bare = String.fromCharCodes([
+      for (final u in body.codeUnits)
+        if (!_isIgnored(u)) u == 0x0671 ? 0x0627 : u,
+    ]).replaceAll(RegExp(r'\([0-9]+\)|[^\u0621-\u064A ]'), ' ');
+    return bare
+        .split(' ')
+        .where((word) => word.isNotEmpty)
+        .take(words)
+        .join(' ');
+  }
+
   /// التشكيل والتطويل وعلامات الوقف والمحارف الخفية
   /// Diacritics, tatweel, Quranic marks and invisible characters
   static bool _isIgnored(int u) =>

@@ -10,12 +10,8 @@ environment:
   flutter: '>=3.0.0'
 
 dependencies:
-  animated_toggle_switch: ^0.8.5
-  arabic_numbers: ^1.0.0
   awesome_notifications: ^0.10.0
-  bot_toast: ^4.1.3
   cupertino_icons: ^1.0.9
-  day_night_time_picker: ^1.3.1
   desktop_window: ^0.4.4
   dio: ^5.11.0
   either_dart: ^1.0.0
@@ -23,14 +19,9 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  flutter_screenutil: ^5.9.3
-  flutter_svg: ^2.3.0
-  gap: ^3.0.1
   get: ^4.7.3
   get_storage: ^2.1.1
   hijri_date: ^1.1.0
-  horizontal_stepper_step: ^0.0.5
-  image: ^4.9.1
   image_picker: ^1.2.3
   in_app_review: ^2.0.12
   lottie: ^3.5.1
@@ -52,7 +43,6 @@ dev_dependencies:
 flutter_native_splash:
   color: "#F5EFE7"
   color_dark: "#263A29"
-  image: assets/app_icon.png
   image_dark: assets/app_icon.png
 
   android_12:
@@ -79,22 +69,9 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/onboarding/
-    - assets/images/
-    - assets/icons/
-    - assets/lottie/
-    - assets/share_images/
-    - assets/app_icon.png
-    - assets/svg/
-    - assets/svg/hijri/
-    - assets/svg/surah_name/
     - assets/content/
 
   fonts:
-    - family: uthmanic
-      fonts:
-        - asset: assets/fonts/UthmanTN1_Ver10.otf
-
     - family: uthmanic2
       fonts:
         - asset: assets/fonts/UthmanicHafs_V20.ttf
@@ -103,24 +80,6 @@ flutter:
       fonts:
         - asset: assets/fonts/Kufam-VariableFont_wght.ttf
 
-    - family: kufi
-      fonts:
-        - asset: assets/fonts/Kufam-Italic-VariableFont_wght.ttf
-          style: italic
-        - asset: assets/fonts/Kufam-VariableFont_wght.ttf
-          weight: 500
-        - asset: assets/fonts/Kufam-Regular.ttf
-          weight: 100
-
     - family: naskh
       fonts:
         - asset: assets/fonts/NotoNaskhArabic-VariableFont_wght.ttf
-
-    - family: vexa
-      fonts:
-        - asset: assets/fonts/VEXA.ttf
-          weight: 800
-        - asset: assets/fonts/VEXA-light.ttf
-          weight: 500
-        - asset: assets/fonts/VEXA-ITALIC.ttf
-          style: italic

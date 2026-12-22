@@ -13,6 +13,7 @@ import '../../data/content/content_repository.dart';
 import '../../data/storage/favorites_repository.dart';
 import '../../data/storage/progress_repository.dart';
 import '../../data/storage/settings_repository.dart';
+import '../../data/storage/wird_repository.dart';
 import '../../presentation/controllers/azkary_controller.dart';
 import '../favorites/favorites_controller.dart';
 import 'counter_panel.dart';
@@ -28,6 +29,7 @@ class ReaderBinding extends Bindings {
     final collection = ReadingCollections(
       Get.find<ContentRepository>(),
       Get.find<FavoritesRepository>(),
+      Get.find<WirdRepository>(),
     ).find(Get.parameters['id'] ?? '');
     if (collection == null || collection.items.isEmpty) return;
     Get.put(ReaderController(
@@ -271,15 +273,21 @@ class DhikrText extends StatelessWidget {
   final ReadingItem item;
 
   @override
-  Widget build(BuildContext context) => Obx(() => Text(
-        item.text,
-        textDirection: TextDirection.rtl,
-        style: ReadingFonts.style(
-          size: AzkaryController.instance.fontSizeAzkar.value,
-          color: context.colors.text,
-          quranFont: item.quranFont,
-        ),
-      ));
+  Widget build(BuildContext context) => Obx(() {
+        TextStyle style({required bool quranFont}) => ReadingFonts.style(
+              size: AzkaryController.instance.fontSizeAzkar.value,
+              color: context.colors.text,
+              quranFont: quranFont,
+            );
+        return Text.rich(
+          TextSpan(children: [
+            if (item.lead case final lead?)
+              TextSpan(text: '$lead\n', style: style(quranFont: false)),
+            TextSpan(text: item.text, style: style(quranFont: item.quranFont)),
+          ]),
+          textDirection: TextDirection.rtl,
+        );
+      });
 }
 
 class _PagedView extends StatelessWidget {

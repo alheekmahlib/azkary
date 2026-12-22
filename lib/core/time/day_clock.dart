@@ -17,13 +17,19 @@ abstract final class DayClock {
     return DayPart.night;
   }
 
+  /// اليوم الذي تُحسب له القراءة / The day a reading counts for
+  static DateTime dayOf(DateTime time) => DateTime(
+        time.year,
+        time.month,
+        // بالتقويم لا بطرح ساعات، فلا يتأثر بالتوقيت الصيفي
+        // By calendar, not by subtracting hours, so DST cannot shift it
+        time.hour < startHour ? time.day - 1 : time.day,
+      );
+
   /// مفتاح اليوم مثل `2026-12-21` / Day key such as `2026-12-21`
-  static String dayKey(DateTime time) {
-    // بالتقويم لا بطرح ساعات، فلا يتأثر بالتوقيت الصيفي
-    // By calendar, not by subtracting hours, so DST cannot shift it
-    final day = time.hour < startHour
-        ? DateTime(time.year, time.month, time.day - 1)
-        : time;
+  static String dayKey(DateTime time) => keyOf(dayOf(time));
+
+  static String keyOf(DateTime day) {
     String two(int n) => '$n'.padLeft(2, '0');
     return '${day.year}-${two(day.month)}-${two(day.day)}';
   }

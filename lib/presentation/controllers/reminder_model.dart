@@ -1,41 +1,43 @@
-import 'package:day_night_time_picker/lib/state/time.dart';
+import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:get_storage/get_storage.dart';
 
 class Reminder {
-  int id;
-  Time time;
+  Reminder({
+    required this.id,
+    required this.time,
+    required this.name,
+    this.isEnabled = false,
+    this.wirdId,
+  });
+
+  factory Reminder.fromJson(Map<String, dynamic> json) => Reminder(
+        id: json['id'] as int,
+        time:
+            TimeOfDay(hour: json['hour'] as int, minute: json['minute'] as int),
+        isEnabled: json['isEnabled'] as bool,
+        name: json['name'] as String,
+        wirdId: json['wird'] as String?,
+      );
+
+  final int id;
+  TimeOfDay time;
   bool isEnabled;
   String name;
 
-  Reminder({required this.id, required this.time, this.isEnabled = false, required this.name});
+  /// الورد الذي يذكّر به، أو null لتذكير حر / Its wird, or null when free
+  final String? wirdId;
 
-  factory Reminder.fromJson(Map<String, dynamic> json) {
-    return Reminder(
-      id: json['id'],
-      time: Time(hour: json['hour'], minute: json['minute']),
-      isEnabled: json['isEnabled'],
-      name: json['name'],
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'hour': time.hour,
-      'minute': time.minute,
-      'isEnabled': isEnabled,
-      'name': name,
-    };
-  }
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'hour': time.hour,
+        'minute': time.minute,
+        'isEnabled': isEnabled,
+        'name': name,
+        if (wirdId != null) 'wird': wirdId,
+      };
 }
 
-/// ReminderStorage — تخزين التذكيرات فوق GetStorage
-/// Reminders storage backed by GetStorage
-///
-/// استُبدلت shared_preferences بـ GetStorage. يخزّن قائمة Map مباشرة
-/// (بدل StringList + jsonEncode لكل عنصر).
-/// Replaced shared_preferences with GetStorage. Stores a list of Map directly
-/// (instead of StringList + per-element jsonEncode).
+/// تخزين التذكيرات / Reminders storage
 class ReminderStorage {
   static final GetStorage _box = GetStorage();
   static const String _storageKey = 'reminders';
@@ -48,17 +50,11 @@ class ReminderStorage {
   static Future<void> markLegacySchedulesCleared() =>
       _box.write(_legacyClearedKey, true);
 
-  static Future<void> saveReminders(List<Reminder> reminders) async {
-    await _box.write(
-        _storageKey, reminders.map((r) => r.toJson()).toList());
-  }
+  static Future<void> saveReminders(List<Reminder> reminders) =>
+      _box.write(_storageKey, [for (final r in reminders) r.toJson()]);
 
-  static Future<List<Reminder>> loadReminders() async {
-    final List<dynamic> raw =
-        _box.read<List<dynamic>>(_storageKey) ?? [];
-    return raw
-        .cast<Map<String, dynamic>>()
-        .map((r) => Reminder.fromJson(r))
-        .toList();
-  }
+  static Future<List<Reminder>> loadReminders() async => [
+        for (final json in _box.read<List<dynamic>>(_storageKey) ?? const [])
+          Reminder.fromJson((json as Map).cast<String, dynamic>()),
+      ];
 }

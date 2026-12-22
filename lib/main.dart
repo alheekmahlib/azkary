@@ -14,7 +14,12 @@ import 'data/migration/favorites_migration.dart';
 import 'data/storage/favorites_repository.dart';
 import 'data/storage/progress_repository.dart';
 import 'data/storage/settings_repository.dart';
+import 'data/storage/wird_repository.dart';
+import 'features/about/rating_prompt.dart';
 import 'features/favorites/favorites_controller.dart';
+import 'features/settings/settings_controller.dart';
+import 'features/today/hijri_controller.dart';
+import 'features/wird/wird_controller.dart';
 import 'presentation/controllers/appearance_controller.dart';
 import 'presentation/controllers/azkary_controller.dart';
 import 'presentation/controllers/reminder_controller.dart';
@@ -59,16 +64,23 @@ void main() async {
   Get.put(AzkaryController());
   Get.put(ReminderController());
   Get.put(FavoritesController(favorites));
-  Get.put(ProgressRepository());
+  final progress = Get.put(ProgressRepository());
   final settings = Get.put(SettingsRepository());
   Get.put(AppearanceController(settings));
+  Get.put(HijriController(settings));
+  Get.put(SettingsController(settings));
+  Get.put(WirdController(
+    content: content,
+    favorites: favorites,
+    progress: progress,
+    repository: Get.put(WirdRepository()),
+  ));
 
   runApp(const MyApp());
 
-  // تهيئة تقييم التطبيق بعد بناء الإطار الأول / Init app rating after first frame
-  WidgetsBinding.instance.addPostFrameCallback(
-    (_) => AzkaryController.instance.initAppRating(),
-  );
+  // طلب التقييم بعد بناء الإطار الأول / Ask for a rating after the first frame
+  WidgetsBinding.instance
+      .addPostFrameCallback((_) => RatingPrompt.showWhenDue());
 }
 
 // تعيين حجم النافذة / Set window size

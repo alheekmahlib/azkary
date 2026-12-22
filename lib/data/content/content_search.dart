@@ -59,7 +59,7 @@ class ContentSearch {
   List<_Entry> _buildEntries() {
     final seen = <String>{};
     return [
-      for (final c in _content.categories)
+      for (final c in _content.allCategories)
         _Entry(c.id, c.title, [_Field(c.title)]),
       for (final c in _content.categories)
         for (final d in c.adhkar)
@@ -67,12 +67,17 @@ class ContentSearch {
           if (seen.add(d.id)) _dhikrEntry(c, d),
       for (final s in _content.surahs)
         for (final d in s.duas)
-          _Entry(
-            'quran-${s.number}',
-            s.name,
-            [_Field(d.text, uthmani: true)],
-            itemId: d.id,
-          ),
+          if (seen.add(d.id))
+            _Entry(
+              'quran-${s.number}',
+              s.name,
+              [_Field(d.text, uthmani: true)],
+              itemId: d.id,
+            ),
+      for (final shelf in _content.shelves)
+        for (final c in shelf.categories)
+          for (final d in c.adhkar)
+            if (seen.add(d.id)) _dhikrEntry(c, d),
     ];
   }
 
@@ -80,7 +85,7 @@ class ContentSearch {
         c.id,
         c.title,
         [
-          _Field(d.text),
+          _Field(d.text, uthmani: d.text == d.uthmani),
           if (d.virtue case final virtue?) _Field(virtue),
           if (d.source case final source?) _Field(source),
         ],

@@ -23,6 +23,8 @@ abstract interface class ReminderNotifications {
   Future<void> cancelNotification(int notificationId);
 
   Future<void> cancelAllSchedules();
+
+  Future<void> openSystemSettings();
 }
 
 class NotifyHelper implements ReminderNotifications {
@@ -150,6 +152,10 @@ class NotifyHelper implements ReminderNotifications {
   @override
   Future<void> cancelAllSchedules() =>
       AwesomeNotifications().cancelAllSchedules();
+
+  @override
+  Future<void> openSystemSettings() =>
+      AwesomeNotifications().showNotificationConfigPage();
 
   @override
   Future<bool> isAllowed() => AwesomeNotifications().isNotificationAllowed();

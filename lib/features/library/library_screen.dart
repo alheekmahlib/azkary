@@ -99,6 +99,25 @@ class _Browse extends StatelessWidget {
   Widget build(BuildContext context) {
     final content = c.content;
     final duas = content.surahs.fold(0, (sum, s) => sum + s.duas.length);
+    final shelves = [
+      _ShelfCard(
+        title: 'quranDuas'.tr,
+        detail: counted('dua', duas),
+        onTap: () => Get.toNamed(AppRoutes.quranDuas),
+      ),
+      for (final shelf in content.shelves)
+        _ShelfCard(
+          title: shelf.title,
+          detail: counted('category', shelf.categories.length),
+          onTap: () =>
+              Get.toNamed(AppRoutes.shelf, parameters: {'id': shelf.id}),
+        ),
+      _ShelfCard(
+        title: 'propheticMedicine'.tr,
+        detail: counted('chapter', content.tib.length),
+        onTap: () => Get.toNamed(AppRoutes.tib),
+      ),
+    ];
     return ListView(
       key: const PageStorageKey('library'),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -114,28 +133,23 @@ class _Browse extends StatelessWidget {
           );
         }),
         const SizedBox(height: Gaps.s),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: _ShelfCard(
-                  title: 'quranDuas'.tr,
-                  detail: counted('dua', duas),
-                  onTap: () => Get.toNamed(AppRoutes.quranDuas),
+        for (var i = 0; i < shelves.length; i += 2) ...[
+          if (i > 0) const SizedBox(height: Gaps.s),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: shelves[i]),
+                const SizedBox(width: Gaps.s),
+                Expanded(
+                  child: i + 1 < shelves.length
+                      ? shelves[i + 1]
+                      : const SizedBox.shrink(),
                 ),
-              ),
-              const SizedBox(width: Gaps.s),
-              Expanded(
-                child: _ShelfCard(
-                  title: 'propheticMedicine'.tr,
-                  detail: counted('chapter', content.tib.length),
-                  onTap: () => Get.toNamed(AppRoutes.tib),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ],
         SectionLabel('hisnHeading'.trParams(
             {'count': counted('category', content.categories.length)})),
         for (final group in content.groups)

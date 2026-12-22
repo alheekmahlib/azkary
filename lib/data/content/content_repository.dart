@@ -12,8 +12,14 @@ class ContentRepository {
     required this.categories,
     required this.surahs,
     required this.tib,
+    this.shelves = const [],
     required List<Dhikr> adhkar,
-  }) : _adhkar = {for (final d in adhkar) d.id: d};
+  }) : _adhkar = {
+          for (final d in adhkar) d.id: d,
+          for (final shelf in shelves)
+            for (final c in shelf.categories)
+              for (final d in c.adhkar) d.id: d,
+        };
 
   static const String _dir = 'assets/content';
 
@@ -21,12 +27,23 @@ class ContentRepository {
   final List<DhikrCategory> categories;
   final List<SurahDuas> surahs;
   final List<TibChapter> tib;
+
+  /// الرقية والأدعية الجامعة، ولا يصلها إلا المعتمد في `docs/content-review.md`
+  /// Ruqyah and duas; only what `docs/content-review.md` approves gets here
+  final List<DhikrShelf> shelves;
   final Map<String, Dhikr> _adhkar;
 
   static Future<ContentRepository> load([AssetBundle? bundle]) async {
     final assets = bundle ?? rootBundle;
-    final [adhkarJson, categoriesJson, quranJson, tibJson] = await Future.wait([
-      for (final name in const ['adhkar', 'categories', 'quran_duas', 'tib'])
+    final [adhkarJson, categoriesJson, quranJson, tibJson, shelvesJson] =
+        await Future.wait([
+      for (final name in const [
+        'adhkar',
+        'categories',
+        'quran_duas',
+        'tib',
+        'collections',
+      ])
         assets.loadString('$_dir/$name.json'),
     ]);
 
@@ -64,7 +81,26 @@ class ContentRepository {
                 QuranDua(
                   id: d['id'] as String,
                   ayahs: d['ayahs'] as String,
-                  text: d['text'] as String,
+                  original: d['text'] as String,
+                  corrected: d['corrected'] as String?,
+                ),
+            ],
+          ),
+      ],
+      shelves: [
+        for (final s in _list(jsonDecode(shelvesJson), 'shelves'))
+          DhikrShelf(
+            id: s['id'] as String,
+            title: s['title'] as String,
+            categories: [
+              for (final c in _list(s, 'categories'))
+                DhikrCategory(
+                  id: c['id'] as String,
+                  title: c['title'] as String,
+                  groupId: s['id'] as String,
+                  adhkar: [
+                    for (final d in _list(c, 'adhkar')) Dhikr.fromJson(d),
+                  ],
                 ),
             ],
           ),
@@ -92,12 +128,18 @@ class ContentRepository {
       ((json as Map<String, dynamic>)[key] as List)
           .cast<Map<String, dynamic>>();
 
+  /// كل الأبواب: الحصن ثم ما خارجه / Every category, Hisn first
+  Iterable<DhikrCategory> get allCategories =>
+      categories.followedBy(shelves.expand((s) => s.categories));
+
+  DhikrShelf? shelf(String? id) => shelves.where((s) => s.id == id).firstOrNull;
+
   Iterable<Dhikr> get adhkar => _adhkar.values;
 
   Dhikr? dhikr(String id) => _adhkar[id];
 
   DhikrCategory? category(String? id) =>
-      categories.where((c) => c.id == id).firstOrNull;
+      allCategories.where((c) => c.id == id).firstOrNull;
 
   SurahDuas? surah(int? number) =>
       surahs.where((s) => s.number == number).firstOrNull;

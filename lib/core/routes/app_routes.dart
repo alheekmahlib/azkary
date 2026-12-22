@@ -6,9 +6,13 @@ class AppRoutes {
   static const reader = '/reader';
   static const favorites = '/favorites';
   static const quranDuas = '/quran-duas';
+  static const shelf = '/shelf';
   static const tib = '/tib';
   static const tibChapter = '/tib-chapter';
-  static const notifications = '/notifications';
+  static const announcements = '/announcements';
+  static const reminders = '/reminders';
+  static const wirdBuilder = '/wird-builder';
+  static const welcome = '/welcome';
   static const about = '/about';
   static const ourApps = '/ourApps';
   static const feedback = '/feedback';

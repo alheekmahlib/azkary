@@ -16,22 +16,23 @@ class KufiLogo extends StatelessWidget {
     final colors = context.colors;
     return ExcludeSemantics(
       child: AspectRatio(
-        aspectRatio: _LogoPainter.columns / _LogoPainter.rows,
+        aspectRatio: KufiLogoPainter.columns / KufiLogoPainter.rows,
         child: TweenAnimationBuilder<double>(
           tween: Tween(begin: 0, end: progress),
           duration:
               reduceMotion ? Duration.zero : const Duration(milliseconds: 600),
           curve: Curves.easeOut,
           builder: (_, value, __) =>
-              CustomPaint(painter: _LogoPainter(value, colors)),
+              CustomPaint(painter: KufiLogoPainter(value, colors)),
         ),
       ),
     );
   }
 }
 
-class _LogoPainter extends CustomPainter {
-  _LogoPainter(this.progress, this.colors);
+/// رسام الشعار، للشاشات ولصورة المشاركة / Paints it on screens and images
+class KufiLogoPainter extends CustomPainter {
+  KufiLogoPainter(this.progress, this.colors);
 
   static const int columns = 20;
   static const int rows = 9;
@@ -63,6 +64,6 @@ class _LogoPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_LogoPainter old) =>
+  bool shouldRepaint(KufiLogoPainter old) =>
       old.progress != progress || old.colors != colors;
 }

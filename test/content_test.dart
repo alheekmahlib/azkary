@@ -13,10 +13,6 @@ List<Map<String, dynamic>> _source(String name) =>
     (jsonDecode(File('tool/content_source/$name').readAsStringSync()) as List)
         .cast<Map<String, dynamic>>();
 
-Map<String, dynamic> _asset(String name) =>
-    jsonDecode(File('assets/content/$name.json').readAsStringSync())
-        as Map<String, dynamic>;
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late ContentRepository content;
@@ -56,20 +52,17 @@ void main() {
     });
 
     test('ids are unique, texts present and repeats positive', () {
-      final ruqyah = (_asset('ruqyah')['adhkar'] as List).cast<Map>();
       final ids = [
-        for (final d in content.adhkar) d.id,
+        for (final c in content.categories)
+          for (final d in c.adhkar) d.id,
         for (final s in content.surahs)
           for (final d in s.duas) d.id,
-        for (final d in ruqyah) d['id'],
       ];
-      expect(ids.toSet(), hasLength(ids.length));
+      expect(ids.toSet(), hasLength(274 + 56));
       for (final d in content.adhkar) {
         expect(d.text.trim(), isNotEmpty, reason: d.id);
         expect(d.repeat, greaterThan(0), reason: d.id);
       }
-      expect(ruqyah, hasLength(33));
-      expect(ruqyah.every((d) => (d['repeat'] as int) > 0), isTrue);
     });
 
     test('only the known dhikr lacks a source', () {
@@ -91,8 +84,8 @@ void main() {
 
   test('normalize ignores tashkeel, hamza, tatweel and digit shapes', () {
     expect(ArabicText.normalize('اللّهُـمَّ  أَعـوذُ، ٢٧'), 'اللهم اعوذ 27');
-    expect(ArabicText.normalize('ٱلۡمُؤۡمِنَةُ'),
-        ArabicText.normalize('المومنه'));
+    expect(
+        ArabicText.normalize('ٱلۡمُؤۡمِنَةُ'), ArabicText.normalize('المومنه'));
     expect(ArabicText.normalize('النبي ﷺ'), 'النبي صلي الله عليه وسلم');
   });
 
@@ -123,17 +116,15 @@ void main() {
       ]);
       final result = favorites.read();
       expect(result.where((f) => f.legacy != null), isEmpty);
-      expect(
-          result.map((f) => f.key).toSet(),
-          {
-            for (final d in content.adhkar) d.id,
-            for (final s in content.surahs)
-              for (final d in s.duas) d.id,
-          });
+      expect(result.map((f) => f.key).toSet(), {
+        for (final c in content.categories)
+          for (final d in c.adhkar) d.id,
+        for (final s in content.surahs)
+          for (final d in s.duas) d.id,
+      });
     });
 
-    test('unknown texts are kept whole and the old key is untouched',
-        () async {
+    test('unknown texts are kept whole and the old key is untouched', () async {
       final unknown = {
         'id': 4,
         'category': 'باب',

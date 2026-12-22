@@ -8,15 +8,16 @@ import 'package:share_plus/share_plus.dart';
 import '../../core/text/local_text.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
-import '../../core/widgets/share/ayah_to_images.dart';
 import 'reading_session.dart';
+import 'share_image.dart';
 
 /// نص الذكر كما يُشارك ويُنسخ / The dhikr as shared and copied
 String shareableText(ReadingItem item) => [
       if (item.origin != null) item.origin!,
-      item.text,
+      item.fullText,
       if (item.virtue != null) item.virtue!,
       if (item.source != null) item.source!,
+      if (item.grading != null) item.grading!,
       if (item.repeat > 1) 'التكرار: ${item.repeat}',
     ].join('\n\n');
 
@@ -64,14 +65,7 @@ Future<void> showShareSheet(BuildContext context, ReadingItem item) {
               onTap: () async {
                 Navigator.pop(sheet);
                 try {
-                  await shareDhikrImage(
-                    text: item.text,
-                    category: item.origin ?? '',
-                    virtue: item.virtue ?? '',
-                    count: item.repeat,
-                    source: item.source ?? '',
-                    origin: origin,
-                  );
+                  await shareDhikrImage(item, origin: origin);
                 } catch (e) {
                   failed(e);
                 }
@@ -117,6 +111,8 @@ Future<void> showInfoSheet(BuildContext context, ReadingItem item) =>
                   _InfoBlock(label: 'virtue'.tr, text: virtue),
                 if (item.source case final source?)
                   _InfoBlock(label: 'source'.tr, text: localDigits(source)),
+                if (item.grading case final grading?)
+                  _InfoBlock(label: 'grading'.tr, text: localDigits(grading)),
               ],
             ),
           ),

@@ -11,6 +11,11 @@ class SettingsRepository {
   static const String _appearanceKey = 'appearance';
   static const String _listModeKey = 'reader_list_mode';
   static const String _hapticsKey = 'haptics';
+  static const String _statsKey = 'wird_stats';
+  static const String _hijriKey = 'hijri_adjustment';
+
+  /// أقصى فرق مسموح بين الرؤية والحساب / Largest allowed Hijri shift
+  static const int maxHijriAdjustment = 2;
 
   final GetStorage _box;
 
@@ -38,4 +43,15 @@ class SettingsRepository {
   bool get haptics => _box.read<bool>(_hapticsKey) ?? true;
 
   Future<void> setHaptics(bool value) => _box.write(_hapticsKey, value);
+
+  /// إحصاءات «وردي» لمن يفضل ألا يراها / Hideable statistics in My wird
+  bool get showStats => _box.read<bool>(_statsKey) ?? true;
+
+  Future<void> setShowStats(bool value) => _box.write(_statsKey, value);
+
+  /// أيام تُضاف إلى تاريخ أم القرى / Days added to the Umm al-Qura date
+  int get hijriAdjustment => (_box.read<int>(_hijriKey) ?? 0)
+      .clamp(-maxHijriAdjustment, maxHijriAdjustment);
+
+  Future<void> setHijriAdjustment(int days) => _box.write(_hijriKey, days);
 }

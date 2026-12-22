@@ -47,7 +47,7 @@ class FavoritesMigration {
     }
     for (final surah in _content.surahs) {
       for (final d in surah.duas) {
-        add(_Candidate(d.id, d.text, surah.name, null));
+        add(_Candidate(d.id, d.original, surah.name, null));
       }
     }
     return index;

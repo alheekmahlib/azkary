@@ -80,15 +80,6 @@ class FeedbackController extends GetxController {
     checkForNewReplies();
   }
 
-  /// يضمن تحميل القائمة عند فتح شاشة الملاحظات (ولو بعد hot restart).
-  ///
-  /// يُستدعى من بناء الشاشة عبر [WidgetsBinding.addPostFrameCallback].
-  /// لا يعيد التحميل إن كان جارياً already.
-  Future<void> ensureLoaded() async {
-    if (isLoadingList.value) return;
-    await loadAllThreads();
-  }
-
   // ---------- Tokens ----------
   /// قائمة الـ tokens المحفوظة (Rx داخلي للتفاعل).
   final _tokens = <String>[].obs;
@@ -231,10 +222,18 @@ class FeedbackController extends GetxController {
 
   // ---------- المحادثة المفتوحة ----------
 
+  String? _openToken;
+
+  /// إعادة المحاولة بعد تعذّر التحميل / Try again after a failed load
+  Future<void> reopenConversation() async {
+    if (_openToken case final token?) await openConversation(token);
+  }
+
   /// فتح محادثة للعرض في شاشة المحادثة.
   ///
   /// يعتمد على token المحادثة المطلوبة.
   Future<void> openConversation(String token) async {
+    _openToken = token;
     isLoadingThread.value = true;
     openThread.value = null;
     try {

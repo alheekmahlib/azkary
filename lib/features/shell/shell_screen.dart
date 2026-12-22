@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/theme/legacy_theme.dart';
-import '../../core/widgets/kufi_logo.dart';
-import '../../presentation/screens/home/home.dart';
+import '../../core/widgets/tab_icon.dart';
 import '../library/library_screen.dart';
 import '../settings/settings_screen.dart';
+import '../today/today_screen.dart';
+import '../wird/wird_screen.dart';
 import 'shell_controller.dart';
 
 /// هيكل التطبيق: التبويبات وكل منها يحفظ موضعه
@@ -18,20 +17,36 @@ class ShellScreen extends GetView<ShellController> {
 
   static const double _railWidth = 720;
 
+  static const List<(TabIcon, String)> _tabs = [
+    (TabIcon.today, 'tabToday'),
+    (TabIcon.library, 'tabLibrary'),
+    (TabIcon.wird, 'tabWird'),
+    (TabIcon.settings, 'tabSettings'),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final isWide = MediaQuery.sizeOf(context).width >= _railWidth;
-    final items = [
-      (Icons.wb_twilight_outlined, Icons.wb_twilight, 'tabToday'.tr),
-      (Icons.menu_book_outlined, Icons.menu_book, 'tabLibrary'.tr),
-      (Icons.tune_outlined, Icons.tune, 'tabSettings'.tr),
-    ];
     return Obx(() {
       final tab = controller.tab.value;
       final pages = IndexedStack(
         index: tab,
-        children: const [_TodayTab(), LibraryScreen(), SettingsScreen()],
+        children: const [
+          TodayScreen(),
+          LibraryScreen(),
+          WirdScreen(),
+          SettingsScreen(),
+        ],
       );
+      final items = [
+        for (final (i, (icon, label)) in _tabs.indexed)
+          _TabItem(
+            icon: icon,
+            label: label.tr,
+            selected: i == tab,
+            onTap: () => controller.select(i),
+          ),
+      ];
       return PopScope(
         // الرجوع من أي تبويب يعود إلى «اليوم» قبل الخروج
         // Back from any tab returns to Today before leaving the app
@@ -43,18 +58,21 @@ class ShellScreen extends GetView<ShellController> {
           body: isWide
               ? Row(
                   children: [
-                    NavigationRail(
-                      selectedIndex: tab,
-                      onDestinationSelected: controller.select,
-                      labelType: NavigationRailLabelType.all,
-                      destinations: [
-                        for (final (icon, selected, label) in items)
-                          NavigationRailDestination(
-                            icon: Icon(icon),
-                            selectedIcon: Icon(selected),
-                            label: Text(label),
+                    ColoredBox(
+                      color: context.colors.surface,
+                      child: SafeArea(
+                        child: SizedBox(
+                          width: 96,
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                const SizedBox(height: Gaps.m),
+                                ...items,
+                              ],
+                            ),
                           ),
-                      ],
+                        ),
+                      ),
                     ),
                     Expanded(child: pages),
                   ],
@@ -62,17 +80,21 @@ class ShellScreen extends GetView<ShellController> {
               : pages,
           bottomNavigationBar: isWide
               ? null
-              : NavigationBar(
-                  selectedIndex: tab,
-                  onDestinationSelected: controller.select,
-                  destinations: [
-                    for (final (icon, selected, label) in items)
-                      NavigationDestination(
-                        icon: Icon(icon),
-                        selectedIcon: Icon(selected),
-                        label: label,
+              : ColoredBox(
+                  color: context.colors.surface,
+                  child: SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                          Gaps.s, Gaps.xs, Gaps.s, Gaps.xs),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (final item in items) Expanded(child: item),
+                        ],
                       ),
-                  ],
+                    ),
+                  ),
                 ),
         ),
       );
@@ -80,41 +102,54 @@ class ShellScreen extends GetView<ShellController> {
   }
 }
 
-/// محتوى «اليوم» الحالي حتى تُبنى شاشته في المرحلة 4
-/// The current Today content until its screen is built in phase 4
-class _TodayTab extends StatelessWidget {
-  const _TodayTab();
+class _TabItem extends StatelessWidget {
+  const _TabItem({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final TabIcon icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          bottom: false,
+  Widget build(BuildContext context) {
+    final color = selected ? context.colors.accent : context.colors.muted;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 64),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: Gaps.m, vertical: Gaps.xs),
-                child: Row(
-                  children: [
-                    const SizedBox(width: Gaps.touch),
-                    const Expanded(
-                      child: Center(
-                        child:
-                            SizedBox(width: 60, child: KufiLogo(progress: 1)),
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: 'notifications'.tr,
-                      color: context.colors.text,
-                      onPressed: () => Get.toNamed(AppRoutes.notifications),
-                      icon: const Icon(Icons.notifications_none),
-                    ),
-                  ],
+              TabIconView(icon, color: color),
+              const SizedBox(height: 2),
+              // النص لا يكبر بلا حد حتى تبقى التبويبات الأربعة في سطر
+              // Capped so the four tabs stay on one line
+              MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.3,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: (selected
+                          ? context.texts.labelLarge!
+                              .copyWith(fontSize: 13, height: 20 / 13)
+                          : context.texts.bodySmall!)
+                      .copyWith(color: color),
                 ),
               ),
-              Expanded(child: LegacyTheme(child: MainScreen())),
             ],
           ),
         ),
-      );
+      ),
+    );
+  }
 }

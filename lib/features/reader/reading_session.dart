@@ -5,8 +5,10 @@ class ReadingItem {
     required this.text,
     this.repeat = 1,
     this.quranFont = false,
+    this.lead,
     this.virtue,
     this.source,
+    this.grading,
     this.origin,
     this.categoryId,
   });
@@ -17,10 +19,30 @@ class ReadingItem {
   final bool quranFont;
   final String? virtue;
   final String? source;
+  final String? grading;
+
+  /// تسبق الآية بخط الذكر، كالاستعاذة / Precedes the ayah in the dhikr font
+  final String? lead;
+
+  /// النص كاملاً للمشاركة / The whole text, for sharing
+  String get fullText => lead == null ? text : '$lead\n$text';
 
   /// الباب أو السورة التي أُخذ منها / The category or surah it came from
   final String? origin;
   final String? categoryId;
+
+  ReadingItem withRepeat(int value) => ReadingItem(
+        id: id,
+        text: text,
+        repeat: value,
+        quranFont: quranFont,
+        lead: lead,
+        virtue: virtue,
+        source: source,
+        grading: grading,
+        origin: origin,
+        categoryId: categoryId,
+      );
 }
 
 /// ما يُقرأ متتابعاً: باب أو سورة أو المفضلة

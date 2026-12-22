@@ -51,14 +51,22 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
 
   late bool listMode = _settings.readerListMode;
 
+  bool get _isRepeated => ProgressRepository.roundsOf(collection.id) > 1;
+
   void _open({String? startId}) {
     _day = _progress.today;
     _completedBefore = _progress.completed().contains(collection.id);
-    session = ReadingSession(
-      collection.items,
-      counts: _progress.counts(collection.id),
-      startId: startId ?? _startId,
-    );
+    ReadingSession resume(Map<String, int> counts) => ReadingSession(
+          collection.items,
+          counts: counts,
+          startId: startId ?? _startId,
+        );
+    session = resume(_progress.counts(collection.id));
+    // أُتمت بعد صلاة وبقيت صلوات، فتبدأ من جديد
+    // Finished after one prayer with more to come, so start afresh
+    if (session.isComplete && !_completedBefore && _isRepeated) {
+      session = resume(const {});
+    }
   }
 
   @override
@@ -137,7 +145,7 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
     _advance?.cancel();
     session.restart();
     showDone = false;
-    _completedBefore = true;
+    _completedBefore = _progress.completed().contains(collection.id);
     _save();
     _showPage(0);
     update();

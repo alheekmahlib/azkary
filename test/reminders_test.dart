@@ -2,47 +2,20 @@ import 'dart:io';
 
 import 'package:azkary/core/services/notification_ids.dart';
 import 'package:azkary/core/services/notifications_helper.dart';
+import 'package:azkary/data/models/wird.dart';
 import 'package:azkary/presentation/controllers/reminder_controller.dart';
 import 'package:azkary/presentation/controllers/reminder_model.dart';
-import 'package:day_night_time_picker/lib/state/time.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 
-class _FakeNotifications implements ReminderNotifications {
-  bool allowed = true;
-
-  /// رقم الإشعار ← وصفه / notification id -> description
-  final Map<int, String> scheduled = {};
-
-  @override
-  Future<bool> isAllowed() async => allowed;
-
-  @override
-  Future<bool> requestPermission() async => allowed;
-
-  @override
-  Future<void> scheduleDaily({
-    required int notificationId,
-    required String name,
-    required int hour,
-    required int minute,
-  }) async =>
-      scheduled[notificationId] = '$name@$hour:$minute';
-
-  @override
-  Future<void> cancelNotification(int notificationId) async =>
-      scheduled.remove(notificationId);
-
-  @override
-  Future<void> cancelAllSchedules() async => scheduled.clear();
-}
+import 'fake_notifications.dart';
 
 Reminder _reminder(int id, {bool enabled = false, String name = ''}) =>
     Reminder(
       id: id,
-      time: Time(hour: 5, minute: 30),
+      time: const TimeOfDay(hour: 5, minute: 30),
       isEnabled: enabled,
       name: name,
     );
@@ -50,7 +23,7 @@ Reminder _reminder(int id, {bool enabled = false, String name = ''}) =>
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory dir;
-  late _FakeNotifications fake;
+  late FakeNotifications fake;
   late ReminderController ctrl;
 
   setUpAll(() async {
@@ -65,7 +38,7 @@ void main() {
 
   setUp(() async {
     await GetStorage().erase();
-    fake = _FakeNotifications();
+    fake = FakeNotifications();
     ctrl = ReminderController(notifications: fake);
   });
 
@@ -90,44 +63,62 @@ void main() {
     expect(NotificationIds.reminder(999999), lessThan(NotificationIds.post(0)));
   });
 
+  Future<Reminder> added(int hour, {String name = ''}) =>
+      ctrl.addReminder(name: name, time: TimeOfDay(hour: hour, minute: 15));
+
   test('enabling schedules, disabling cancels, both are saved', () async {
-    await ctrl.addReminder();
-    final reminder = ctrl.reminders.single;
+    final reminder = await added(6);
     expect(fake.scheduled, isEmpty);
 
-    await ctrl.enableReminder(reminder, const TimeOfDay(hour: 6, minute: 15));
+    expect(await ctrl.enable(reminder), isTrue);
     expect(fake.scheduled, {NotificationIds.reminder(0): '@6:15'});
     expect((await ReminderStorage.loadReminders()).single.isEnabled, isTrue);
 
-    await ctrl.disableReminder(reminder);
+    await ctrl.disable(reminder);
     expect(fake.scheduled, isEmpty);
     expect((await ReminderStorage.loadReminders()).single.isEnabled, isFalse);
   });
 
   test('deleting one reminder leaves the others scheduled', () async {
     for (var i = 0; i < 3; i++) {
-      await ctrl.addReminder();
-      await ctrl.enableReminder(
-          ctrl.reminders[i], TimeOfDay(hour: i, minute: 0));
+      await ctrl.enable(await added(i));
     }
-    await ctrl.deleteReminder(0);
+    await ctrl.delete(ctrl.reminders.first);
     expect(fake.scheduled, {
-      NotificationIds.reminder(1): '@1:0',
-      NotificationIds.reminder(2): '@2:0',
+      NotificationIds.reminder(1): '@1:15',
+      NotificationIds.reminder(2): '@2:15',
     });
 
-    await ctrl.addReminder();
+    await added(9);
     expect(ctrl.reminders.map((r) => r.id), [1, 2, 3]);
   });
 
-  test('renaming updates the notification only when enabled', () async {
-    await ctrl.addReminder();
-    await ctrl.updateReminderName(0, 'a');
+  test('editing updates the notification only when enabled', () async {
+    final reminder = await added(1);
+    await ctrl.edit(reminder, name: 'a');
     expect(fake.scheduled, isEmpty);
-    await ctrl.enableReminder(
-        ctrl.reminders[0], const TimeOfDay(hour: 1, minute: 2));
-    await ctrl.updateReminderName(0, 'b');
-    expect(fake.scheduled.values, ['b@1:2']);
+    await ctrl.enable(reminder);
+    await ctrl.edit(reminder,
+        name: 'b', time: const TimeOfDay(hour: 7, minute: 0));
+    expect(fake.scheduled.values, ['b@7:0']);
+  });
+
+  test('a wird has one reminder at its suggested time', () async {
+    final first = await ctrl.ensureForWird(Wird.evening);
+    expect(await ctrl.ensureForWird(Wird.evening), same(first));
+    expect(first.time, const TimeOfDay(hour: 16, minute: 30));
+    expect(ctrl.free, isEmpty);
+    expect(
+        (await ReminderStorage.loadReminders()).single.wirdId, Wird.evening.id);
+  });
+
+  test('a refused permission enables nothing', () async {
+    fake.allowed = false;
+    final reminder = await added(6);
+    expect(await ctrl.enable(reminder), isFalse);
+    expect(reminder.isEnabled, isFalse);
+    expect(ctrl.isAllowed.value, isFalse);
+    expect(fake.scheduled, isEmpty);
   });
 
   test('upgrade drops old schedules and keeps every reminder', () async {

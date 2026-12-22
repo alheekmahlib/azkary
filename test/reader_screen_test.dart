@@ -1,96 +1,21 @@
-import 'dart:io';
-
-import 'package:azkary/core/routes/app_pages.dart';
 import 'package:azkary/core/routes/app_routes.dart';
-import 'package:azkary/core/theme/app_theme.dart';
-import 'package:azkary/core/translations/app_translations.dart';
-import 'package:azkary/data/content/content_repository.dart';
 import 'package:azkary/data/storage/favorites_repository.dart';
 import 'package:azkary/data/storage/progress_repository.dart';
 import 'package:azkary/data/storage/settings_repository.dart';
-import 'package:azkary/features/favorites/favorites_controller.dart';
-import 'package:azkary/features/library/library_controller.dart';
-import 'package:azkary/features/library/library_screen.dart';
+import 'package:azkary/features/library/shelf_screen.dart';
 import 'package:azkary/features/settings/settings_screen.dart';
-import 'package:azkary/presentation/controllers/appearance_controller.dart';
-import 'package:azkary/presentation/controllers/azkary_controller.dart';
+import 'package:azkary/features/today/hijri_controller.dart';
+import 'package:azkary/features/today/occasion_strip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
+
+import 'screen_harness.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  late ContentRepository content;
-
-  setUpAll(() async {
-    final dir = await Directory.systemTemp.createTemp('azkary_test');
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-      const MethodChannel('plugins.flutter.io/path_provider'),
-      (_) async => dir.path,
-    );
-    await GetStorage.init();
-    await GetStorage.init(ProgressRepository.container);
-    content = await ContentRepository.load();
-    // الخطوط الحقيقية حتى تكون القياسات صادقة / Real fonts, honest layout
-    for (final (family, file) in [
-      ('Kufam', 'Kufam-VariableFont_wght.ttf'),
-      ('naskh', 'NotoNaskhArabic-VariableFont_wght.ttf'),
-      ('uthmanic2', 'UthmanicHafs_V20.ttf'),
-    ]) {
-      final bytes = File('assets/fonts/$file').readAsBytesSync();
-      await (FontLoader(family)
-            ..addFont(Future.value(ByteData.sublistView(bytes))))
-          .load();
-    }
-  });
-
-  Future<void> open(
-    WidgetTester tester, {
-    Widget home = const LibraryScreen(),
-    Size size = const Size(390, 844),
-    double textScale = 1,
-    String lang = 'ar',
-  }) async {
-    // تُزال الشجرة السابقة قبل مسح مساراتها / Drop the old tree and its routes
-    await tester.pumpWidget(const SizedBox());
-    Get.reset();
-    await tester.runAsync(() async {
-      await GetStorage().erase();
-      await GetStorage(ProgressRepository.container).erase();
-      await GetStorage().write('lang', lang);
-    });
-    Get
-      ..put(content)
-      ..put(ProgressRepository())
-      ..put(FavoritesController(Get.put(FavoritesRepository())))
-      ..put(AppearanceController(Get.put(SettingsRepository())))
-      ..put(AzkaryController())
-      ..put(LibraryController(content));
-    tester.view
-      ..physicalSize = size
-      ..devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = textScale;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await tester.pumpWidget(GetMaterialApp(
-      theme: AppTheme.of(AppearanceController.instance.period.value),
-      locale: Locale(lang),
-      supportedLocales: const [Locale('ar'), Locale('en'), Locale('es')],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      translations: AppTranslations(),
-      home: home,
-      getPages: AppPages.pages,
-    ));
-    await tester.pump();
-  }
+  setUpAll(setUpScreens);
 
   final countArea = find.byKey(const ValueKey('count-area'));
 
@@ -100,7 +25,7 @@ void main() {
   }
 
   testWidgets('counts, moves on, undoes and resumes', (tester) async {
-    await open(tester);
+    await openApp(tester);
     openReader('cat-001');
     await tester.pumpAndSettle();
     expect(find.text('١ من ٢٤'), findsOneWidget);
@@ -126,8 +51,8 @@ void main() {
 
   testWidgets('finishing shows completion, and reopening offers a reread',
       (tester) async {
-    final single = content.categories.firstWhere((c) => c.adhkar.length == 1);
-    await open(tester);
+    final single = shipped.categories.firstWhere((c) => c.adhkar.length == 1);
+    await openApp(tester);
     openReader(single.id);
     await tester.pumpAndSettle();
     for (var i = 0; i < single.adhkar.single.repeat; i++) {
@@ -152,7 +77,7 @@ void main() {
   });
 
   testWidgets('swiping moves between adhkar without counting', (tester) async {
-    await open(tester);
+    await openApp(tester);
     openReader('cat-001');
     await tester.pumpAndSettle();
     // في العربية التالي إلى اليسار، فيُسحب إلى اليمين
@@ -165,7 +90,7 @@ void main() {
 
   testWidgets('one heart adds and removes; favourites show and restore it',
       (tester) async {
-    await open(tester);
+    await openApp(tester);
     openReader('cat-001');
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('أضف إلى المفضلة'));
@@ -186,7 +111,7 @@ void main() {
   });
 
   testWidgets('list mode counts in place', (tester) async {
-    await open(tester);
+    await openApp(tester);
     await SettingsRepository().setReaderListMode(true);
     openReader('cat-001');
     await tester.pumpAndSettle();
@@ -197,7 +122,7 @@ void main() {
   });
 
   testWidgets('search opens the reader at the dhikr found', (tester) async {
-    await open(tester);
+    await openApp(tester);
     await tester.enterText(find.byType(TextField), 'التسبيح');
     await tester.pumpAndSettle();
     expect(find.textContaining(RegExp('نتيجة|نتيجتان|نتائج')), findsWidgets);
@@ -213,6 +138,49 @@ void main() {
   });
 
   // أي تجاوز لحدود الشاشة يُفشل الاختبار / Any overflow fails these tests
+  testWidgets('unapproved shelves are hidden, approved ones open',
+      (tester) async {
+    await openApp(tester);
+    expect(find.text('الرقية الشرعية'), findsNothing);
+
+    await openApp(tester, content: trial);
+    await tester.tap(find.text('الرقية الشرعية'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('الرُّقية الشرعية من السنة النبوية'));
+    await tester.pumpAndSettle();
+    expect(find.text('١ من ٢٥'), findsOneWidget);
+  });
+
+  testWidgets('the Hijri date is adjusted within two days', (tester) async {
+    await openApp(tester,
+        home: const SettingsScreen(), now: DateTime(2026, 5, 26));
+    await tester.scrollUntilVisible(find.text('تعديل التاريخ الهجري'), 200,
+        scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('تعديل التاريخ الهجري'));
+    await tester.pumpAndSettle();
+    final later = find.byTooltip('زيادة يوم');
+    final hijri = HijriController.instance;
+    final before = hijri.date.hDay;
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(later);
+      await tester.pump();
+    }
+    expect(hijri.adjustment.value, 2);
+    expect(hijri.date.hDay, before + 2);
+    expect(find.text('زيادة يومين'), findsNWidgets(2));
+    expect(SettingsRepository().hijriAdjustment, 2);
+  });
+
+  testWidgets('an occasion opens its category', (tester) async {
+    // الجمعة / Friday
+    await openApp(tester,
+        home: const Scaffold(body: OccasionStrip()),
+        now: DateTime(2026, 12, 25));
+    await tester.tap(find.textContaining('فضل الصلاة على النبي'));
+    await tester.pumpAndSettle();
+    expect(find.text('١ من ٥'), findsOneWidget);
+  });
+
   for (final (name, size) in [
     ('small phone', const Size(320, 568)),
     ('phone', const Size(390, 844)),
@@ -222,9 +190,10 @@ void main() {
     for (final scale in [1.0, 2.0]) {
       testWidgets('fits $name at ${scale}x', (tester) async {
         for (final lang in ['ar', 'es']) {
-          await open(tester, size: size, textScale: scale, lang: lang);
+          await openApp(tester,
+              size: size, textScale: scale, lang: lang, content: trial);
           await tester.pumpAndSettle();
-          for (final id in ['cat-001', 'quran-2']) {
+          for (final id in ['cat-001', 'quran-2', 'dua-khatm']) {
             openReader(id);
             await tester.pumpAndSettle();
             expect(countArea.hitTestable(), findsOneWidget);
@@ -245,12 +214,27 @@ void main() {
             Get.back<void>();
             await tester.pumpAndSettle();
           }
-          await open(tester,
+          await openApp(tester,
               size: size,
               textScale: scale,
               lang: lang,
               home: const SettingsScreen());
           await tester.pumpAndSettle();
+          // عرفة والجمعة معاً أطول ما يظهر / Arafah on a Friday is the tallest
+          await openApp(tester,
+              size: size,
+              textScale: scale,
+              lang: lang,
+              content: trial,
+              now: DateTime(2020, 7, 31),
+              home: const Scaffold(
+                  body: SingleChildScrollView(child: OccasionStrip())));
+          await tester.pumpAndSettle();
+          await openApp(tester,
+              size: size, textScale: scale, lang: lang, content: trial);
+          Get.toNamed(AppRoutes.shelf, parameters: {'id': 'duas'});
+          await tester.pumpAndSettle();
+          expect(find.byType(ShelfScreen), findsOneWidget);
         }
       });
     }
