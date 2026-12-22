@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:azkary/core/routes/app_routes.dart';
 import 'package:azkary/core/services/notification_ids.dart';
-import 'package:azkary/core/services/notification_taps.dart';
+import 'package:azkary/core/services/reader_requests.dart';
 import 'package:azkary/data/models/place.dart';
 import 'package:azkary/data/models/wird.dart';
 import 'package:azkary/features/prayers/device_location.dart';
@@ -128,7 +128,7 @@ void main() {
   });
 
   testWidgets('a tapped reminder opens its wird once', (tester) async {
-    NotificationTaps.received({'type': 'reminder', 'wird': 'cat-002'});
+    ReaderRequests.notificationTapped({'type': 'reminder', 'wird': 'cat-002'});
     await openApp(tester, now: now);
     Get.put(ShellController());
     await tester.pumpWidget(tester.widget(find.byType(GetMaterialApp)));
@@ -140,8 +140,8 @@ void main() {
     Get.back<void>();
     await settle(tester);
     // وما لا ورد له لا يفتح شيئاً / Unknown awrad open nothing
-    NotificationTaps.received({'type': 'reminder', 'wird': 'wird-99'});
-    NotificationTaps.received({'type': 'post', 'wird': 'cat-001'});
+    ReaderRequests.notificationTapped({'type': 'reminder', 'wird': 'wird-99'});
+    ReaderRequests.notificationTapped({'type': 'post', 'wird': 'cat-001'});
     await settle(tester);
     expect(Get.currentRoute, isNot(startsWith(AppRoutes.reader)));
   });
@@ -156,7 +156,7 @@ void main() {
     final first = Get.find<ReaderController>();
     expect(first.collection.id, 'cat-001');
 
-    NotificationTaps.received({'type': 'reminder', 'wird': 'cat-002'});
+    ReaderRequests.notificationTapped({'type': 'reminder', 'wird': 'cat-002'});
     await settle(tester);
     await settle(tester);
     expect(Get.find<ReaderController>().collection.id, 'cat-002');
@@ -164,7 +164,7 @@ void main() {
     // ولمس تذكير الورد المفتوح لا يقطع القراءة
     // Tapping the open wird's reminder does not interrupt it
     final open = Get.find<ReaderController>();
-    NotificationTaps.received({'type': 'reminder', 'wird': 'cat-002'});
+    ReaderRequests.notificationTapped({'type': 'reminder', 'wird': 'cat-002'});
     await settle(tester);
     expect(Get.find<ReaderController>(), same(open));
 

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wird_now_widget_name">Wird actual</string>
+    <string name="wird_now_widget_description">El wird de este momento y lo que queda</string>
+    <string name="daily_dhikr_widget_name">Dhikr del día</string>
+    <string name="daily_dhikr_widget_description">Una súplica del Corán cada día</string>
+    <string name="widget_open_app">Abre Azkary para ver tu wird aquí</string>
+</resources>

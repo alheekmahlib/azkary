@@ -98,7 +98,10 @@ class WirdController extends GetxController with WidgetsBindingObserver {
 
   List<Wird> get all => [...Wird.daily, ...custom];
 
-  Wird get current => switch (DayClock.periodOf(now)) {
+  Wird get current => wirdAt(now);
+
+  /// ورد ساعة بعينها / The wird of a given time
+  static Wird wirdAt(DateTime time) => switch (DayClock.periodOf(time)) {
         DayPart.fajr || DayPart.day => Wird.morning,
         DayPart.evening => Wird.evening,
         DayPart.night => Wird.sleep,
@@ -127,6 +130,9 @@ class WirdController extends GetxController with WidgetsBindingObserver {
       nextWords: items.isEmpty ? '' : ArabicText.opening(items[next].text),
     );
   }
+
+  /// هل يوجد ما يُقرأ بهذا المعرّف؟ / Is there anything to read by this id?
+  bool canRead(String id) => _collections.find(id)?.items.isNotEmpty ?? false;
 
   int countOf(Wird wird) => _collections.find(wird.id)?.items.length ?? 0;
 

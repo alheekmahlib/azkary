@@ -65,14 +65,19 @@ class AppearanceController extends GetxController with WidgetsBindingObserver {
     if (!_reading) period.value = _current();
   }
 
-  DayPart _current() => switch (mode.value) {
-        AppearanceMode.auto => DayClock.periodOf(_now()),
+  DayPart _current() =>
+      partAt(_now()) ??
+      (WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+              Brightness.dark
+          ? DayPart.night
+          : DayPart.day);
+
+  /// ألوان ساعة بعينها، أو null إن كانت تتبع النظام
+  /// The colours of a given time, or null when they follow the system
+  DayPart? partAt(DateTime time) => switch (mode.value) {
+        AppearanceMode.auto => DayClock.periodOf(time),
         AppearanceMode.day => DayPart.day,
         AppearanceMode.night => DayPart.night,
-        AppearanceMode.system =>
-          WidgetsBinding.instance.platformDispatcher.platformBrightness ==
-                  Brightness.dark
-              ? DayPart.night
-              : DayPart.day,
+        AppearanceMode.system => null,
       };
 }

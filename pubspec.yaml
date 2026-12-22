@@ -24,6 +24,7 @@ dependencies:
   get: ^4.7.3
   get_storage: ^2.1.1
   hijri_date: ^1.1.0
+  home_widget: ^0.11.0
   image_picker: ^1.2.3
   in_app_review: ^2.0.12
   lottie: ^3.5.1

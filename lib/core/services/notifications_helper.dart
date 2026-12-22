@@ -4,7 +4,7 @@ import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/material.dart' show Colors;
 
 import '../../presentation/screens/local_notification/local_notification.dart';
-import 'notification_taps.dart';
+import 'reader_requests.dart';
 
 /// ما يحتاجه منطق التذكيرات من نظام الإشعارات (يُستبدل في الاختبارات)
 /// What the reminder logic needs from notifications (faked in tests)
@@ -252,6 +252,6 @@ class NotifyHelper implements ReminderNotifications {
   static Future<void> onActionReceivedMethod(
     ReceivedAction receivedAction,
   ) async {
-    NotificationTaps.received(receivedAction.payload);
+    ReaderRequests.notificationTapped(receivedAction.payload);
   }
 }

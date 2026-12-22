@@ -157,6 +157,7 @@ const Map<String, Map<String, String>> featureStrings = {
     'wirdCompleted': 'اكتملت',
     'otherAwrad': 'بقية أوراد اليوم',
     'dhikrOfTheDay': 'ذكر اليوم، @place',
+    'widgetNow': 'ورد الآن',
     // الأوراد / Awrad
     'wirdMorning': 'أذكار الصباح',
     'wirdMorningShort': 'الصباح',
@@ -510,6 +511,7 @@ const Map<String, Map<String, String>> featureStrings = {
     'wirdCompleted': 'Complete',
     'otherAwrad': 'The rest of today',
     'dhikrOfTheDay': 'Dhikr of the day, @place',
+    'widgetNow': 'Current wird',
     'wirdMorning': 'Morning adhkar',
     'wirdMorningShort': 'Morning',
     'wirdAfterPrayer': 'Adhkar after prayer',
@@ -861,6 +863,7 @@ const Map<String, Map<String, String>> featureStrings = {
     'wirdCompleted': 'Completo',
     'otherAwrad': 'El resto de hoy',
     'dhikrOfTheDay': 'Dhikr del día, @place',
+    'widgetNow': 'Wird actual',
     'wirdMorning': 'Adhkar de la mañana',
     'wirdMorningShort': 'Mañana',
     'wirdAfterPrayer': 'Adhkar tras la oración',

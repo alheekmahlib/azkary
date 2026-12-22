@@ -53,6 +53,30 @@
         <!-- مستقبلات الإشعارات تعلنها الحزمة نفسها
              awesome_notifications declares its own receivers -->
 
+        <!-- ودجت الشاشة الرئيسية. لا يُغيَّر اسماهما بعد النشر
+             Home screen widgets. Never rename them after release -->
+        <receiver
+            android:name=".WirdNowWidget"
+            android:exported="false"
+            android:label="@string/wird_now_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/wird_now_widget" />
+        </receiver>
+        <receiver
+            android:name=".DailyDhikrWidget"
+            android:exported="false"
+            android:label="@string/daily_dhikr_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/daily_dhikr_widget" />
+        </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

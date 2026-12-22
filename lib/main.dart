@@ -19,6 +19,7 @@ import 'data/storage/settings_repository.dart';
 import 'data/storage/wird_repository.dart';
 import 'features/about/rating_prompt.dart';
 import 'features/favorites/favorites_controller.dart';
+import 'features/home_widgets/widget_sync.dart';
 import 'features/prayers/prayer_controller.dart';
 import 'features/settings/settings_controller.dart';
 import 'features/today/hijri_controller.dart';
@@ -82,6 +83,9 @@ void main() async {
     progress: progress,
     repository: Get.put(WirdRepository()),
   ));
+  if (WidgetSync.isSupported) {
+    Get.put(WidgetSync(content: content, progress: progress));
+  }
 
   // رخصة بيانات المدن تلزم ذكر مصدرها / The city data's licence asks for credit
   LicenseRegistry.addLicense(

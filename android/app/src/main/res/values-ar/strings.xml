@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wird_now_widget_name">ورد الآن</string>
+    <string name="wird_now_widget_description">ورد وقتك هذا وما بقي منه</string>
+    <string name="daily_dhikr_widget_name">ذكر اليوم</string>
+    <string name="daily_dhikr_widget_description">دعاء من القرآن لكل يوم</string>
+    <string name="widget_open_app">افتح أذكاري ليظهر وردك هنا</string>
+</resources>

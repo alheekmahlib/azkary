@@ -49,6 +49,14 @@ abstract final class DayClock {
     return DayPart.night;
   }
 
+  /// متى تبدأ أقسام يوم بعينه / When each part of a given day begins
+  static List<DateTime> startsOn(DateTime day) {
+    if (_boundsOf(day) case final b?) return [b.fajr, b.sunrise, b.asr, b.isha];
+    DateTime at(int hour, [int minute = 0]) =>
+        DateTime(day.year, day.month, day.day, hour, minute);
+    return [at(startHour), at(7), at(15, 30), at(19)];
+  }
+
   /// اليوم الذي تُحسب له القراءة / The day a reading counts for
   static DateTime dayOf(DateTime time) {
     final bounds = _boundsOf(time);
