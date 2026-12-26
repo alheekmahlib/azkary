@@ -1,6 +1,6 @@
 - New duas from the Quran and Sunnah: for parents, children, spouses and family, plus duas of the prophets and ruqyah.
-- New card stack layout: tap to count, and the next dhikr appears when one is complete. Choose it from the reader's display button.
+- New card stack layout: tap to count, and the next dhikr appears when one is complete. Choose it in the reader.
 - Hisn al-Muslim has its own card and screen.
 - Dhikr text is now justified.
-- Reminders come only at the times you set. Prayer times are gone, and the app no longer asks for your location.
+- Reminders come only at the times you set. Prayer times are gone, and the app no longer needs your location.
 - Reminders tied to a prayer now have a fixed time. Please check them.
