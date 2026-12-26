@@ -9,7 +9,6 @@ import '../../core/widgets/time_sheet.dart';
 import '../../data/content/arabic_text.dart';
 import '../../data/models/wird.dart';
 import '../../presentation/controllers/reminder_controller.dart';
-import '../prayers/prayer_controller.dart';
 import 'dhikr_picker_screen.dart';
 import 'wird_builder_controller.dart';
 
@@ -210,10 +209,7 @@ class _TimeChoices extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, box) {
-          // أربعة في الصف، وتقل حين يكبر الخط / Four a row, fewer when enlarged
-          final scale = MediaQuery.textScalerOf(context).scale(15) / 15;
-          final columns = scale > 1.6 ? 2 : (scale > 1.2 ? 3 : 4);
-          final width = (box.maxWidth - Gaps.s * (columns - 1)) / columns - .01;
+          final width = (box.maxWidth - Gaps.s) / 2 - .01;
           return Obx(() => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -253,10 +249,6 @@ class _TimeChoices extends StatelessWidget {
         WirdTime.fixed => 'wirdTimeFixed'
             .trParams({'time': timeLabel(context, c.fixedTime.value)}),
         WirdTime.none => 'wirdTimeNone'.tr,
-        final prayer => (PrayerController.instance.place.value == null
-                ? 'wirdTimePrayer'
-                : 'wirdTimeAfterPrayer')
-            .trParams({'prayer': prayer.label}),
       };
 }
 

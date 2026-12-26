@@ -8,7 +8,6 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/kufi_logo.dart';
 import '../../data/content/content_search.dart';
-import '../../data/models/content_models.dart';
 import '../favorites/favorites_controller.dart';
 import 'library_controller.dart';
 
@@ -133,34 +132,28 @@ class _Browse extends StatelessWidget {
           );
         }),
         const SizedBox(height: Gaps.s),
+        _ShelfCard(
+          title: 'hisn'.tr,
+          detail: counted('category', content.categories.length),
+          onTap: () => Get.toNamed(AppRoutes.hisn),
+        ),
         for (var i = 0; i < shelves.length; i += 2) ...[
-          if (i > 0) const SizedBox(height: Gaps.s),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: shelves[i]),
-                const SizedBox(width: Gaps.s),
-                Expanded(
-                  child: i + 1 < shelves.length
-                      ? shelves[i + 1]
-                      : const SizedBox.shrink(),
-                ),
-              ],
+          const SizedBox(height: Gaps.s),
+          // البطاقة الأخيرة وحدها تأخذ العرض كله / A lone last card is full width
+          if (i + 1 == shelves.length)
+            shelves[i]
+          else
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: shelves[i]),
+                  const SizedBox(width: Gaps.s),
+                  Expanded(child: shelves[i + 1]),
+                ],
+              ),
             ),
-          ),
         ],
-        SectionLabel('hisnHeading'.trParams(
-            {'count': counted('category', content.categories.length)})),
-        for (final group in content.groups)
-          _GroupTile(
-            c: c,
-            group: group,
-            categories: [
-              for (final category in content.categories)
-                if (category.groupId == group.id) category,
-            ],
-          ),
       ],
     );
   }
@@ -217,81 +210,6 @@ class _ShelfCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _GroupTile extends StatelessWidget {
-  const _GroupTile({
-    required this.c,
-    required this.group,
-    required this.categories,
-  });
-
-  final LibraryController c;
-  final DhikrGroup group;
-  final List<DhikrCategory> categories;
-
-  @override
-  Widget build(BuildContext context) => Obx(() {
-        final isOpen = c.openGroup.value == group.id;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              expanded: isOpen,
-              button: true,
-              child: ListRow(
-                divider: !isOpen,
-                onTap: () => c.toggleGroup(group.id),
-                title: Text(
-                  group.title,
-                  style: isOpen
-                      ? context.texts.labelLarge
-                      : context.texts.bodyLarge,
-                ),
-                trailing: Row(
-                  children: [
-                    Text(
-                      localDigits(categories.length),
-                      style: context.texts.bodyLarge!
-                          .copyWith(color: context.colors.muted),
-                    ),
-                    const SizedBox(width: Gaps.s),
-                    Icon(
-                      isOpen
-                          ? Icons.keyboard_arrow_up
-                          : Icons.keyboard_arrow_down,
-                      color: context.colors.muted,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            if (isOpen)
-              for (final category in categories)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 2),
-                  child: Material(
-                    color: context.colors.surface,
-                    child: InkWell(
-                      onTap: () => openReader(category.id),
-                      child: Semantics(
-                        button: true,
-                        child: Container(
-                          constraints:
-                              const BoxConstraints(minHeight: Gaps.touch),
-                          alignment: AlignmentDirectional.centerStart,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: Gaps.l, vertical: Gaps.s),
-                          child: Text(category.title),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            if (isOpen) const SizedBox(height: Gaps.m),
-          ],
-        );
-      });
 }
 
 class _Results extends StatelessWidget {

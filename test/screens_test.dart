@@ -125,7 +125,6 @@ void main() {
     await tapText(tester, 'احفظ الورد');
     expect(find.text('أضف ذكراً واحداً على الأقل'), findsOneWidget);
 
-    await tapText(tester, 'الظهر');
     await tapText(tester, 'أضف ذكراً');
     await tapText(tester, shipped.allCategories.first.title);
     final marks = find.byType(SquareMark);
@@ -138,11 +137,11 @@ void main() {
     await tapText(tester, 'احفظ الورد');
 
     final wird = WirdController.instance.custom.single;
-    expect((wird.title, wird.time, wird.items.length),
-        ('وردي', WirdTime.dhuhr, 2));
+    expect(
+        (wird.title, wird.time, wird.items.length), ('وردي', WirdTime.none, 2));
     expect(WirdController.instance.itemOf(wird.items.first)!.repeat,
         wird.items.first.repeat);
-    await tester.scrollUntilVisible(find.text('ذكران، بعد الظهر'), 200,
+    await tester.scrollUntilVisible(find.text('ذكران'), 200,
         scrollable: find.byType(Scrollable).first);
 
     await tester.tap(find.byTooltip('عدّل وردي'));
@@ -161,7 +160,7 @@ void main() {
     await tester.pumpAndSettle();
     await tapText(tester, 'ورد جديد');
     await tester.enterText(find.byType(TextField), 'وردي');
-    await tapText(tester, 'وقت ثابت');
+    await tapText(tester, 'وقت محدد');
     await tapText(tester, 'تم');
     expect(find.textContaining('نذكّرك به كل يوم'), findsOneWidget);
     await tapText(tester, 'أضف ذكراً');
@@ -254,6 +253,24 @@ void main() {
     expect(posts.unreadCount, 0);
   });
 
+  testWidgets('a wird reminds at the time the user picks', (tester) async {
+    await openApp(tester, home: const RemindersScreen(), now: _morning);
+    await tester.pumpAndSettle();
+    // لا وقت واحد لأذكار ما بعد الصلاة / No single time fits these
+    expect(find.text('أذكار بعد الصلاة'), findsNothing);
+    await tester.tap(find.byType(SquareSwitch).first);
+    await tester.pumpAndSettle();
+    expect(notifications.scheduled.values.single, endsWith('@6:0'));
+
+    await tapText(tester, 'أذكار الصباح');
+    final wheel = tester
+        .widget<ListWheelScrollView>(find.byType(ListWheelScrollView).first);
+    (wheel.controller! as FixedExtentScrollController).jumpToItem(7);
+    await tester.pumpAndSettle();
+    await tapText(tester, 'تم');
+    expect(notifications.scheduled.values.single, endsWith('@7:0'));
+  });
+
   testWidgets('a free reminder is added and deleted', (tester) async {
     await openApp(tester, home: const RemindersScreen(), now: _morning);
     await tester.pumpAndSettle();
@@ -282,9 +299,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(AzkaryController.instance.fontSizeAzkar.value, before + 2);
     await tapText(tester, 'التالي');
+    // يغيّر وقت المساء قبل التفعيل / The evening time is changed first
+    await tapText(tester, 'أذكار المساء');
+    final wheel = tester
+        .widget<ListWheelScrollView>(find.byType(ListWheelScrollView).first);
+    (wheel.controller! as FixedExtentScrollController).jumpToItem(5);
+    await tester.pumpAndSettle();
+    await tapText(tester, 'تم');
     await tapText(tester, 'فعّل التذكيرات');
     expect(find.byType(WelcomeScreen), findsNothing);
-    expect(notifications.scheduled, hasLength(3));
+    expect(notifications.scheduled.values.map((s) => s.split('@').last),
+        ['6:0', '17:30', '21:30']);
   });
 
   for (final (name, size) in [

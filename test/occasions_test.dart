@@ -78,7 +78,7 @@ void main() {
 
   group('approved content', () {
     test('shelves open, and Quran is set in Uthmani', () {
-      expect(trial.shelves.map((s) => s.id), ['ruqyah', 'duas']);
+      expect(trial.shelves.map((s) => s.id), ['ruqyah', 'duas', 'family']);
       expect(
           trial
               .shelf('ruqyah')!
@@ -94,6 +94,18 @@ void main() {
         expect(item.source, contains('غير مأثور'));
       }
       expect(ContentSearch(trial).search('مصرف القلوب'), isNotEmpty);
+      final family = trial.shelf('family')!.categories;
+      expect(family.map((c) => c.id), [
+        'family-parents',
+        'family-parents-deceased',
+        'family-children',
+        'family-offspring',
+        'family-home',
+      ]);
+      for (final d in family.expand((c) => c.adhkar)) {
+        expect(d.source, isNotEmpty, reason: d.id);
+      }
+      expect(collections.find('family-parents')!.items.first.quranFont, isTrue);
     });
 
     test('Uthmani ayahs say the same words as the text they replace', () {

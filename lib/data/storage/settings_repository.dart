@@ -3,13 +3,19 @@ import 'package:get_storage/get_storage.dart';
 /// اختيار المستخدم للألوان / The user's colour choice
 enum AppearanceMode { auto, system, day, night }
 
+/// كيف تُعرض الأذكار في القراءة / How the reader lays out the adhkar
+///
+/// اسم القيمة محفوظ في التخزين، فلا يُغيّر / Names are stored; do not rename.
+enum ReaderMode { pages, stack, list }
+
 /// إعدادات المظهر والقراءة / Appearance and reading settings
 class SettingsRepository {
   SettingsRepository([GetStorage? box]) : _box = box ?? GetStorage();
 
   static const String legacyThemeKey = 'selected_theme';
   static const String _appearanceKey = 'appearance';
-  static const String _listModeKey = 'reader_list_mode';
+  static const String _legacyListModeKey = 'reader_list_mode';
+  static const String _readerModeKey = 'reader_mode';
   static const String _hapticsKey = 'haptics';
   static const String _statsKey = 'wird_stats';
   static const String _hijriKey = 'hijri_adjustment';
@@ -34,10 +40,16 @@ class SettingsRepository {
   Future<void> setAppearance(AppearanceMode mode) =>
       _box.write(_appearanceKey, mode.name);
 
-  /// قائمة بدل ذكر في الصفحة / A list instead of one dhikr per page
-  bool get readerListMode => _box.read<bool>(_listModeKey) ?? false;
+  /// في 2.0.0 كان الاختيار قائمة أو صفحات فقط
+  /// In 2.0.0 the choice was only a list or pages
+  ReaderMode get readerMode =>
+      ReaderMode.values.asNameMap()[_box.read<String>(_readerModeKey)] ??
+      ((_box.read<bool>(_legacyListModeKey) ?? false)
+          ? ReaderMode.list
+          : ReaderMode.pages);
 
-  Future<void> setReaderListMode(bool value) => _box.write(_listModeKey, value);
+  Future<void> setReaderMode(ReaderMode value) =>
+      _box.write(_readerModeKey, value.name);
 
   /// اهتزاز عند اكتمال التكرار / Vibrate when a repeat count completes
   bool get haptics => _box.read<bool>(_hapticsKey) ?? true;

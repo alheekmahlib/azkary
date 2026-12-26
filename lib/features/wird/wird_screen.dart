@@ -348,19 +348,15 @@ class _Awrad extends StatelessWidget {
         );
       });
 
-  /// «٢٤ ذكراً، بعد الفجر» / Its count and when it is read
+  /// «٢٤ ذكراً، ٦:٠٠ ص» / Its count and when it reminds
   String _detail(BuildContext context, Wird w) {
     final count = counted('dhikr', WirdController.instance.countOf(w));
+    final reminder = ReminderController.instance.forWird(w.id);
     final when = w.id == Wird.afterPrayer.id
         ? 'afterEveryPrayer'.tr
-        : w.time.isPrayer
-            ? 'afterPrayer'.trParams({'prayer': w.time.label})
-            : w.time == WirdTime.fixed
-                ? switch (ReminderController.instance.forWird(w.id)) {
-                    final r? => timeLabel(context, r.time),
-                    null => null,
-                  }
-                : null;
+        : reminder != null && (reminder.isEnabled || w.time == WirdTime.fixed)
+            ? timeLabel(context, reminder.time)
+            : null;
     return when == null
         ? count
         : 'countAndTime'.trParams({'count': count, 'time': when});

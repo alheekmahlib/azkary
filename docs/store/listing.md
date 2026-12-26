@@ -8,8 +8,8 @@
 
 - **الاسم:** أذكاري - مكتبة الحكمة
 - **العنوان الفرعي (App Store):** أذكار الصباح والمساء والنوم
-- **الكلمات المفتاحية (App Store):** حصن المسلم,أدعية,دعاء,تسبيح,ورد,استغفار,مواقيت,الصلاة,قرآن,سنة,تذكير,ودجت,عداد,رقية,ذكر
-- **الوصف القصير (Google Play):** أذكار الصباح والمساء والنوم في وقتها، مع تذكير مرتبط بالصلاة وودجت
+- **الكلمات المفتاحية (App Store):** حصن المسلم,أدعية,دعاء,تسبيح,ورد,استغفار,أذكار,الصلاة,قرآن,سنة,تذكير,ودجت,عداد,رقية,ذكر
+- **الوصف القصير (Google Play):** أذكار الصباح والمساء والنوم في وقتها، مع تذكير في الوقت الذي تحدده وودجت
 
 **الوصف الكامل:**
 
@@ -17,11 +17,12 @@
 
 في وقتها
 • شاشة «اليوم» تعرض ورد الوقت: الصباح أو المساء أو النوم أو بعد الصلاة.
-• تذكير بعد الصلاة التي تختارها، أو في وقت ثابت.
+• تذكير يومي لكل ورد في الوقت الذي تحدده.
 • ودجت لورد الوقت، وآخر لدعاء من القرآن كل يوم.
 
 قراءة مريحة
 • عدّ بلمسة واحدة، وتراجع عن الخطأ، وتكمل من حيث وقفت.
+• ثلاث طرق للعرض: ذكر في الصفحة، أو بطاقات مكدّسة، أو قائمة.
 • خط بالحجم الذي يناسبك، وألوان تتبدل مع الفجر والنهار والمساء والليل.
 • التخريج مع الذكر، والفضل حيث ورد.
 
@@ -33,16 +34,18 @@
 المحتوى
 • أبواب حصن المسلم.
 • أدعية القرآن الكريم.
+• أدعية للوالدين والأولاد والأهل، وأدعية الأنبياء، وجوامع الدعاء من السنة.
+• الرقية الشرعية.
 • فصول من الطب النبوي.
 
-بلا حساب ولا إعلانات. تُقرأ الأذكار بلا اتصال، وتُحسب المواقيت على جهازك ولا يُرسل موقعك.
+بلا حساب ولا إعلانات، ولا يطلب موقعك. تُقرأ الأذكار بلا اتصال.
 
 ## English
 
 - **Name:** Athkary - Alheekmah Library
 - **Subtitle (App Store):** Morning, evening & sleep duas
 - **Keywords (App Store):** adhkar,daily,azkar,hisn,muslim,dhikr,wird,tasbih,counter,islam,quran,sunnah,prayer,hijri,widget,dua
-- **Short description (Google Play):** Morning, evening and sleep adhkar on time, with prayer reminders and widgets
+- **Short description (Google Play):** Morning, evening and sleep adhkar with daily reminders and widgets
 
 **Full description:**
 
@@ -52,11 +55,12 @@ The adhkar are in Arabic. The interface is in Arabic, English and Spanish.
 
 On time
 • Today shows the wird of the hour: morning, evening, sleep or after prayer.
-• Get a reminder after the prayer you choose, or at a fixed time.
+• Get a daily reminder for each wird at the time you set.
 • Add a widget for the current wird, and another with a dua from the Quran each day.
 
 Comfortable reading
 • Count with one tap, undo a mistake, and continue where you stopped.
+• Three layouts: one dhikr per page, a card stack or a list.
 • Pick the text size that suits you. Colors change from dawn to day, evening and night.
 • Each dhikr comes with its source, and its virtue where one is recorded.
 
@@ -68,16 +72,18 @@ Your own wird
 What is inside
 • The chapters of Hisn al-Muslim.
 • Duas from the Quran.
+• Duas for parents, children and family, duas of the prophets, and duas from the Sunnah.
+• Ruqyah.
 • Chapters on Prophetic medicine.
 
-No account and no ads. The adhkar work offline. Prayer times are calculated on your device and your location is never sent.
+No account, no ads, and no access to your location. The adhkar work offline.
 
 ## Español
 
 - **Nombre:** Athkary - Biblioteca Alheekmah
 - **Subtítulo (App Store):** Mañana, tarde y al dormir
 - **Palabras clave (App Store):** adhkar,azkar,dua,súplicas,islam,musulmán,corán,sunna,dhikr,tasbih,contador,oración,hijri,widget
-- **Descripción breve (Google Play):** Adhkar de mañana, tarde y noche a su hora, con avisos de oración y widgets
+- **Descripción breve (Google Play):** Adhkar de mañana, tarde y noche, con avisos a la hora que elijas y widgets
 
 **Descripción completa:**
 
@@ -87,11 +93,12 @@ Los adhkar están en árabe. La interfaz está en árabe, inglés y español.
 
 A su hora
 • Hoy muestra el wird del momento: mañana, tarde, antes de dormir o tras la oración.
-• Recibe un aviso después de la oración que elijas o a una hora fija.
+• Recibe un aviso diario para cada wird a la hora que elijas.
 • Añade un widget con el wird actual y otro con una súplica del Corán cada día.
 
 Lectura cómoda
 • Cuenta con un toque, deshaz un error y continúa donde lo dejaste.
+• Tres vistas: un dhikr por página, tarjetas apiladas o lista.
 • Elige el tamaño del texto. Los colores cambian del alba al día, la tarde y la noche.
 • Cada dhikr incluye su fuente, y su virtud cuando consta.
 
@@ -103,9 +110,11 @@ Tu propio wird
 Contenido
 • Los capítulos de Hisn al-Muslim.
 • Súplicas del Corán.
+• Súplicas por los padres, los hijos y la familia, súplicas de los profetas y súplicas de la Sunna.
+• Ruqyah.
 • Capítulos sobre medicina profética.
 
-Sin cuenta ni anuncios. Los adhkar funcionan sin conexión. Los horarios de oración se calculan en tu dispositivo y tu ubicación no se envía.
+Sin cuenta ni anuncios, y sin acceso a tu ubicación. Los adhkar funcionan sin conexión.
 
 ## الصور
 

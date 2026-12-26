@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../core/routes/app_routes.dart';
 import '../../core/text/local_text.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/kufi_logo.dart';
 import '../../core/widgets/text_size_picker.dart';
+import '../../core/widgets/time_sheet.dart';
 import '../../data/models/wird.dart';
 import '../../presentation/controllers/azkary_controller.dart';
 import '../../presentation/controllers/reminder_controller.dart';
-import '../prayers/prayer_controller.dart';
+import '../../presentation/controllers/reminder_model.dart';
 
 /// ثلاث خطوات عند أول تشغيل: الفكرة، ثم حجم النص، ثم التذكيرات
 /// Three steps on first launch: the idea, text size, then reminders
@@ -30,8 +30,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     Wird.sleep,
   ];
 
+  /// ما يختاره المستخدم قبل التفعيل / What the user picks before enabling
+  final Map<String, TimeOfDay> _times = {...Reminder.suggested};
+
   int _step = 0;
   bool _busy = false;
+
+  Future<void> _pickTime(Wird wird) async {
+    final picked = await pickTime(context, _times[wird.id]!);
+    if (picked != null) setState(() => _times[wird.id] = picked);
+  }
 
   void _finish() => Navigator.of(context).pop();
 
@@ -42,11 +50,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     // If refused, don't insist; the reminders screen explains how to allow
     if (await reminders.requestPermission()) {
       for (final wird in _reminded) {
-        await reminders.enable(await reminders.ensureForWird(wird));
-      }
-      // بلا مدينة تبقى المواعيد الثابتة / Without a city, set times remain
-      if (PrayerController.instance.place.value == null) {
-        await Get.toNamed(AppRoutes.place);
+        final reminder = await reminders.ensureForWird(wird);
+        await reminders.edit(reminder, time: _times[wird.id]);
+        await reminders.enable(reminder);
       }
     }
     if (mounted) _finish();
@@ -116,7 +122,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             child: switch (_step) {
                               0 => const _Idea(),
                               1 => const _TextSize(),
-                              _ => const _Reminders(_reminded),
+                              _ => _Reminders(_reminded, _times, _pickTime),
                             },
                           ),
                         ),
@@ -213,9 +219,11 @@ class _TextSize extends StatelessWidget {
 }
 
 class _Reminders extends StatelessWidget {
-  const _Reminders(this.awrad);
+  const _Reminders(this.awrad, this.times, this.onPick);
 
   final List<Wird> awrad;
+  final Map<String, TimeOfDay> times;
+  final ValueChanged<Wird> onPick;
 
   @override
   Widget build(BuildContext context) => _Step(
@@ -225,7 +233,9 @@ class _Reminders extends StatelessWidget {
               ListRow(
                 minHeight: 72,
                 title: Text(wird.title),
-                value: 'afterPrayer'.trParams({'prayer': wird.time.label}),
+                value: timeLabel(context, times[wird.id]!),
+                chevron: true,
+                onTap: () => onPick(wird),
               ),
           ],
         ),

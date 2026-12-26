@@ -1,0 +1,4 @@
+- Nuevas súplicas del Corán y la Sunna: por los padres, los hijos y la familia, además de súplicas de los profetas y ruqyah.
+- Tercera forma de leer: tarjetas apiladas. Toca para contar y, al completar un dhikr, aparece el siguiente. Elígela con el botón de visualización.
+- Los avisos llegan solo a la hora que elijas. Sin horarios de oración ni acceso a tu ubicación.
+- Los avisos que seguían a una oración tienen ahora una hora fija cercana. Revísalos en la pantalla de avisos.

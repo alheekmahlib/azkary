@@ -8,7 +8,6 @@ import 'package:get/get.dart';
 import 'package:home_widget/home_widget.dart';
 
 import '../../core/services/reader_requests.dart';
-import '../../core/time/day_clock.dart';
 import '../../data/content/content_repository.dart';
 import '../../data/storage/progress_repository.dart';
 import '../../presentation/controllers/appearance_controller.dart';
@@ -55,8 +54,8 @@ class PlatformWidgetHost implements WidgetHost {
   }
 }
 
-/// يُبقي ودجت الشاشة الرئيسية على حال الأوراد والمواقيت والألوان
-/// Keeps the home screen widgets in step with awrad, prayer times and colours
+/// يُبقي ودجت الشاشة الرئيسية على حال الأوراد والألوان
+/// Keeps the home screen widgets in step with awrad and colours
 class WidgetSync extends GetxController with WidgetsBindingObserver {
   WidgetSync({
     required ContentRepository content,
@@ -86,7 +85,6 @@ class WidgetSync extends GetxController with WidgetsBindingObserver {
     void later(Object? _) => _schedule();
     _workers = [
       ever(_progress.changes, later),
-      ever(DayClock.changes, later),
       ever(AppearanceController.instance.mode, later),
       ever(AzkaryController.instance.initialLang, later),
     ];
