@@ -22,14 +22,6 @@ abstract interface class ReminderNotifications {
     String? wirdId,
   });
 
-  /// مرة واحدة في موعد بعينه / Once, at one moment
-  Future<void> scheduleOnce({
-    required int notificationId,
-    required String name,
-    required DateTime at,
-    String? wirdId,
-  });
-
   Future<void> cancelNotification(int notificationId);
 
   Future<void> cancelAllSchedules();
@@ -60,20 +52,6 @@ class NotifyHelper implements ReminderNotifications {
   }) =>
       _scheduleReminder(
           notificationId, name, wirdId, dailySchedule(hour, minute));
-
-  @override
-  Future<void> scheduleOnce({
-    required int notificationId,
-    required String name,
-    required DateTime at,
-    String? wirdId,
-  }) =>
-      _scheduleReminder(
-          notificationId,
-          name,
-          wirdId,
-          NotificationCalendar.fromDate(
-              date: at, allowWhileIdle: true, preciseAlarm: true));
 
   Future<void> _scheduleReminder(
           int id, String name, String? wirdId, NotificationCalendar schedule) =>
@@ -225,13 +203,6 @@ class NotifyHelper implements ReminderNotifications {
       'notificationDisplayed 2: ${receivedNotification.body}',
       name: 'NotifyHelper',
     );
-    // log('audioPlayer.allowsExternalPlayback : ${PrayersNotificationsCtrl.instance.state.adhanPlayer.allowsExternalPlayback}',
-    //     name: 'NotifyHelper');
-    // if (prayerList.contains(receivedNotification.title!) ||
-    //     receivedNotification.payload?['sound_type'] == 'sound') {
-    //   await PrayersNotificationsCtrl.instance
-    //       .fullAthanForIos(receivedNotification);
-    // }
     if (receivedNotification.payload?['sound_type'] == 'sound') {
       // playAudio(receivedNotification.id, receivedNotification.title,
       //     receivedNotification.body);
@@ -244,7 +215,6 @@ class NotifyHelper implements ReminderNotifications {
     ReceivedAction receivedAction,
   ) async {
     log('Notification Dismessed: ${receivedAction.body}', name: 'NotifyHelper');
-    // notiCtrl.state.adhanPlayer.stop();
   }
 
   /// Use this method to detect when the user taps on a notification or action button

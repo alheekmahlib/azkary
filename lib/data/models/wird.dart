@@ -5,17 +5,10 @@ import 'package:get/get.dart';
 ///
 /// اسم القيمة محفوظ في التخزين، فلا يُغيّر / Names are stored; do not rename.
 enum WirdTime {
-  fajr,
-  dhuhr,
-  asr,
-  maghrib,
-  isha,
   fixed,
   none;
 
-  bool get isPrayer => index <= isha.index;
-
-  /// «الفجر» / The prayer or option name
+  /// «وقت محدد» / The option's name
   String get label => 'wirdTime_$name'.tr;
 }
 
@@ -57,7 +50,7 @@ class Wird {
   const Wird({
     required this.id,
     required String name,
-    required this.time,
+    this.time = WirdTime.none,
     this.items = const [],
   }) : _name = name;
 
@@ -73,14 +66,10 @@ class Wird {
 
   static const String customPrefix = 'wird-';
 
-  static const Wird morning =
-      Wird(id: 'cat-001', name: 'wirdMorning', time: WirdTime.fajr);
-  static const Wird afterPrayer =
-      Wird(id: 'cat-027', name: 'wirdAfterPrayer', time: WirdTime.none);
-  static const Wird evening =
-      Wird(id: 'cat-002', name: 'wirdEvening', time: WirdTime.asr);
-  static const Wird sleep =
-      Wird(id: 'cat-029', name: 'wirdSleep', time: WirdTime.isha);
+  static const Wird morning = Wird(id: 'cat-001', name: 'wirdMorning');
+  static const Wird afterPrayer = Wird(id: 'cat-027', name: 'wirdAfterPrayer');
+  static const Wird evening = Wird(id: 'cat-002', name: 'wirdEvening');
+  static const Wird sleep = Wird(id: 'cat-029', name: 'wirdSleep');
 
   /// الأربعة التي يمثلها كل يوم في التقويم / The calendar's four squares
   static const List<Wird> daily = [morning, afterPrayer, evening, sleep];
@@ -88,6 +77,9 @@ class Wird {
   /// معرّف ما يُقرأ في شاشة القراءة / Id the reader opens
   final String id;
   final String _name;
+
+  /// للأوراد المخصصة، ووقتها نفسه في تذكيرها
+  /// For custom awrad; the time itself is in their reminder
   final WirdTime time;
 
   /// فارغة لأوراد الحصن / Empty for the built-in ones

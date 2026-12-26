@@ -450,6 +450,28 @@ void _convertCollections(List<Row> adhkar, Row fresh, ContentReview review) {
       },
   ]);
 
+  final family = shelf('family', 'أدعية الأهل');
+  for (final c in (fresh['family'] as List).cast<Row>()) {
+    final id = c['id'] as String;
+    final title = c['title'] as String;
+    review.section(
+        'family-$id',
+        'أدعية الأهل: $title',
+        'الآيات بنصها، والأحاديث منسوخة من الكتاب المذكور. '
+            'والمراد أيضاً مراجعة وضع كل دعاء في بابه.');
+    category(family, 'family-$id', title, [
+      for (final (i, d) in (c['items'] as List).cast<Row>().indexed)
+        {
+          'id': '$id-${_pad(i + 1, 2)}',
+          'text': d['text'],
+          if (d['uthmani'] == true) 'uthmani': d['text'],
+          'repeat': 1,
+          if (d['virtue'] != null) 'virtue': d['virtue'],
+          'source': d['source'],
+        },
+    ]);
+  }
+
   for (final s in shelves) {
     final categories = (s['categories'] as List).cast<Row>();
     for (final c in categories) {

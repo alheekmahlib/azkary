@@ -1,20 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../core/routes/app_routes.dart';
 import '../../core/text/local_text.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/time_sheet.dart';
-import '../../data/models/place.dart';
 import '../../data/models/wird.dart';
 import '../../presentation/controllers/reminder_controller.dart';
 import '../../presentation/controllers/reminder_model.dart';
-import '../prayers/prayer_controller.dart';
 import '../wird/wird_controller.dart';
 import 'reminder_sheet.dart';
-import 'wird_reminder_sheet.dart';
 
 class RemindersScreen extends StatefulWidget {
   const RemindersScreen({super.key});
@@ -44,12 +40,12 @@ class _RemindersScreenState extends State<RemindersScreen> {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  /// أوراد لها صلاة أو تذكير / Awrad with a prayer or a reminder
+  /// أوراد لها تذكير أو وقت مقترح / Awrad with a reminder or a suggested time
   Iterable<(Wird, Reminder)> get _awrad => [
         for (final wird in WirdController.instance.all)
           if (_reminders.forWird(wird.id) case final reminder?)
             (wird, reminder)
-          else if (WirdReminder.of(wird) != null)
+          else if (Reminder.suggested.containsKey(wird.id))
             (wird, _reminders.draftFor(wird)),
       ];
 
@@ -60,25 +56,6 @@ class _RemindersScreenState extends State<RemindersScreen> {
           child: Obx(() {
             final allowed = _reminders.isAllowed.value;
             final hasEnabled = _reminders.reminders.any((r) => r.isEnabled);
-            final place = PrayerController.instance.place.value;
-            final following =
-                _awrad.where((entry) => _reminders.followsPrayer(entry.$2));
-            // ما يتكرر مع كل صلاة بعد ما له موعد واحد
-            // What repeats with every prayer comes after single times
-            final linked = [
-              ...following.where((entry) => entry.$2.prayers.length == 1),
-              ...following.where((entry) => entry.$2.prayers.length > 1),
-            ];
-            final fixed = [
-              for (final entry in _awrad)
-                if (!_reminders.followsPrayer(entry.$2) &&
-                    // بلا مدينة لا وقت لما يتبع الصلاة وحدها
-                    // Without a city, what only follows prayers has no time
-                    (entry.$2.isFixed ||
-                        entry.$2.prayers.isEmpty ||
-                        WirdReminder.usual[entry.$1.id]?.prayers.length == 1))
-                  entry,
-            ];
             return ListView(
               controller: _scroll,
               padding: EdgeInsets.fromLTRB(Gaps.xl, Gaps.m, Gaps.xl,
@@ -92,27 +69,13 @@ class _RemindersScreenState extends State<RemindersScreen> {
                     onPressed: _reminders.openSystemSettings,
                     isLive: true,
                   ),
-                if (place == null)
-                  _Card(
-                    title: 'withPrayerTitle'.tr,
-                    text: 'withPrayerHint'.tr,
-                    action: 'chooseCity'.tr,
-                    onPressed: () => Get.toNamed(AppRoutes.place),
-                  )
-                else ...[
-                  _PlaceRow(place),
-                  if (linked.isNotEmpty) SectionLabel('withPrayer'.tr),
-                  for (final (wird, reminder) in linked)
-                    _linkedRow(wird, reminder, allowed),
-                ],
-                SectionLabel('atSetTime'.tr),
-                for (final (wird, reminder) in fixed)
+                for (final (wird, reminder) in _awrad)
                   _ReminderRow(
                     title: wird.title,
                     detail: 'everyDay'.tr,
                     time: timeLabel(context, reminder.time),
                     isOn: reminder.isEnabled && allowed,
-                    onTap: () => _editFixed(wird, reminder),
+                    onTap: () => _editTime(wird, reminder),
                     onChanged: (value) => _toggleWird(wird, value),
                   ),
                 for (final reminder in _reminders.free)
@@ -157,68 +120,14 @@ class _RemindersScreenState extends State<RemindersScreen> {
         ),
       );
 
-  Widget _linkedRow(Wird wird, Reminder reminder, bool allowed) => _ReminderRow(
-        title: wird.title,
-        detail: afterPrayerLabel(reminder),
-        time: reminder.prayers.length > 1
-            ? 'timesADay'
-                .trParams({'count': localDigits(reminder.prayers.length)})
-            : timeLabel(context, _reminders.timeOf(reminder)),
-        isOn: reminder.isEnabled && allowed,
-        onTap: () => showWirdReminderSheet(context, wird, reminder),
-        onChanged: (value) => _toggleWird(wird, value),
-      );
-
   Future<void> _toggleWird(Wird wird, bool value) async =>
       _toggle(await _reminders.ensureForWird(wird), value);
 
-  /// مع مدينة يمكن أن يعود إلى الصلاة، ودونها الوقت وحده
-  /// With a city it may follow the prayer again; without one, only a time
-  Future<void> _editFixed(Wird wird, Reminder reminder) async {
-    if (reminder.isFixed && PrayerController.instance.place.value != null) {
-      return showWirdReminderSheet(context, wird, reminder);
-    }
+  Future<void> _editTime(Wird wird, Reminder reminder) async {
     final picked = await pickTime(context, reminder.time);
     if (picked == null) return;
     await _reminders.edit(await _reminders.ensureForWird(wird), time: picked);
   }
-}
-
-/// المدينة وطريقة الحساب / The city and its calculation method
-class _PlaceRow extends StatelessWidget {
-  const _PlaceRow(this.place);
-
-  final Place place;
-
-  @override
-  Widget build(BuildContext context) => ListRow(
-        minHeight: 64,
-        divider: false,
-        onTap: () => Get.toNamed(AppRoutes.prayerTimes),
-        title: Row(
-          children: [
-            Icon(Icons.location_on_outlined, color: context.colors.text),
-            const SizedBox(width: Gaps.m),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(place.title),
-                  Text(
-                    'method_${PrayerController.instance.method.name}'.tr,
-                    style: context.texts.bodySmall,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        trailing: Text(
-          'change'.tr,
-          style:
-              context.texts.labelLarge!.copyWith(color: context.colors.accent),
-        ),
-      );
 }
 
 /// يُلمس لتغيير الموعد، ومفتاحه للتفعيل / Tap to edit; the switch enables

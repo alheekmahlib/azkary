@@ -68,18 +68,15 @@ class WirdController extends GetxController with WidgetsBindingObserver {
 
   /// يتبدل مع الوقت، ومنه «ورد هذه الساعة» / Moves with the clock
   late final Rx<DateTime> _now = _progress.now().obs;
-  late final Worker _clock;
 
   @override
   void onInit() {
     super.onInit();
-    _clock = ever(DayClock.changes, (_) => _now.refresh());
     WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void onClose() {
-    _clock.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.onClose();
   }

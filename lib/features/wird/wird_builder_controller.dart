@@ -4,8 +4,6 @@ import 'package:get/get.dart';
 import '../../data/models/wird.dart';
 import '../../data/storage/wird_repository.dart';
 import '../../presentation/controllers/reminder_controller.dart';
-import '../../presentation/controllers/reminder_model.dart';
-import '../prayers/prayer_controller.dart';
 import '../reader/reading_session.dart';
 import 'wird_controller.dart';
 
@@ -69,30 +67,16 @@ class WirdBuilderController extends GetxController {
     return wird;
   }
 
-  /// الوقت الثابت يذكّر دائماً، والصلاة حين تُعرف مدينة المستخدم
-  /// A set time always reminds; a prayer does once the city is known
   Future<void> _syncReminder(Wird wird) async {
     final reminders = ReminderController.instance;
     final existing = reminders.forWird(wird.id);
-    final isFixed = wird.time == WirdTime.fixed;
-    final canRemind = isFixed ||
-        wird.time.isPrayer && PrayerController.instance.place.value != null;
-    if (!canRemind) {
+    if (wird.time != WirdTime.fixed) {
       if (existing != null) await reminders.delete(existing);
       return;
     }
-    final time = isFixed ? fixedTime.value : null;
+    final time = fixedTime.value;
     final reminder = await reminders.ensureForWird(wird, time: time);
-    await reminders.edit(
-      reminder,
-      name: wird.title,
-      time: time,
-      prayers: isFixed ? const [] : [wird.time],
-      // كان بوقت ثابت فصار بعد صلاة / It had a set time and now has a prayer
-      offset: !isFixed && (existing?.prayers.isEmpty ?? false)
-          ? WirdReminder.of(wird)?.offset
-          : null,
-    );
+    await reminders.edit(reminder, name: wird.title, time: time);
     if (existing == null) await reminders.enable(reminder);
   }
 

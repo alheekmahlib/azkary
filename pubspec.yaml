@@ -3,14 +3,13 @@ description: Daily adhkar from the Quran and Sunnah.
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 2.0.0+14
+version: 2.1.0+16
 
 environment:
   sdk: '>=3.0.6 <4.0.0'
   flutter: '>=3.0.0'
 
 dependencies:
-  adhan: ^2.0.0+1
   awesome_notifications: ^0.10.0
   cupertino_icons: ^1.0.9
   desktop_window: ^0.4.4
@@ -20,7 +19,6 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  geolocator: ^14.0.2
   get: ^4.7.3
   get_storage: ^2.1.1
   hijri_date: ^1.1.0
@@ -75,7 +73,6 @@ flutter:
 
   assets:
     - assets/content/
-    - assets/geo/
 
   fonts:
     - family: uthmanic2

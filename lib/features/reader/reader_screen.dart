@@ -21,6 +21,7 @@ import 'reader_controller.dart';
 import 'reader_share.dart';
 import 'reading_collections.dart';
 import 'reading_session.dart';
+import 'stack_view.dart';
 
 /// `/reader?id=cat-001&start=hisn-003`
 class ReaderBinding extends Bindings {
@@ -68,7 +69,12 @@ class ReaderScreen extends StatelessWidget {
                         _Header(c),
                         _ProgressStrip(c),
                         Expanded(
-                            child: c.listMode ? _ListView(c) : _PagedView(c)),
+                          child: switch (c.mode) {
+                            ReaderMode.pages => _PagedView(c),
+                            ReaderMode.stack => StackView(c),
+                            ReaderMode.list => _ListView(c),
+                          },
+                        ),
                       ],
                     ),
             ),
@@ -137,7 +143,7 @@ Future<void> _showDisplaySheet(BuildContext context, ReaderController c) {
     context: context,
     isScrollControlled: true,
     builder: (sheet) => SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsetsDirectional.fromSTEB(
             Gaps.xl, Gaps.m, Gaps.m, Gaps.l),
         child: Column(
@@ -155,20 +161,9 @@ Future<void> _showDisplaySheet(BuildContext context, ReaderController c) {
                 )),
             const SizedBox(height: Gaps.s),
             GetBuilder<ReaderController>(
-              builder: (c) => Row(
-                children: [
-                  _ModeButton(
-                    label: 'onePerPage'.tr,
-                    selected: !c.listMode,
-                    onTap: () => c.setListMode(false),
-                  ),
-                  const SizedBox(width: Gaps.s),
-                  _ModeButton(
-                    label: 'asList'.tr,
-                    selected: c.listMode,
-                    onTap: () => c.setListMode(true),
-                  ),
-                ],
+              builder: (c) => _ModeChoices(
+                selected: c.mode,
+                onChanged: c.setMode,
               ),
             ),
           ],
@@ -178,31 +173,82 @@ Future<void> _showDisplaySheet(BuildContext context, ReaderController c) {
   );
 }
 
+/// طرق العرض الثلاث برسم يبين كل واحدة / The three layouts, each drawn
+class _ModeChoices extends StatelessWidget {
+  const _ModeChoices({required this.selected, required this.onChanged});
+
+  static const Map<ReaderMode, (String, IconData)> _modes = {
+    ReaderMode.pages: ('onePerPage', Icons.crop_portrait),
+    ReaderMode.stack: ('asStack', Icons.layers_outlined),
+    ReaderMode.list: ('asList', Icons.view_agenda_outlined),
+  };
+
+  final ReaderMode selected;
+  final ValueChanged<ReaderMode> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final buttons = [
+      for (final MapEntry(key: mode, value: (label, icon)) in _modes.entries)
+        _ModeButton(
+          label: label.tr,
+          icon: icon,
+          selected: mode == selected,
+          onTap: () => onChanged(mode),
+        ),
+    ];
+    // تحت بعضها حين يكبر الخط / One under another when text is enlarged
+    if (MediaQuery.textScalerOf(context).scale(15) > 20) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gaps.s,
+        children: buttons,
+      );
+    }
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Gaps.s,
+        children: [for (final button in buttons) Expanded(child: button)],
+      ),
+    );
+  }
+}
+
 class _ModeButton extends StatelessWidget {
   const _ModeButton({
     required this.label,
+    required this.icon,
     required this.selected,
     required this.onTap,
   });
 
   final String label;
+  final IconData icon;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return Expanded(
-      child: Semantics(
-        selected: selected,
-        child: FilledButton(
-          onPressed: onTap,
-          style: FilledButton.styleFrom(
-            backgroundColor: selected ? colors.accent : colors.background,
-            foregroundColor: selected ? colors.onAccent : colors.text,
-            elevation: 0,
-          ),
-          child: Text(label, textAlign: TextAlign.center),
+    return Semantics(
+      selected: selected,
+      child: FilledButton(
+        onPressed: onTap,
+        style: FilledButton.styleFrom(
+          backgroundColor: selected ? colors.accent : colors.background,
+          foregroundColor: selected ? colors.onAccent : colors.text,
+          padding:
+              const EdgeInsets.symmetric(horizontal: Gaps.xs, vertical: Gaps.m),
+          elevation: 0,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon),
+            const SizedBox(height: Gaps.xs),
+            Text(label, textAlign: TextAlign.center),
+          ],
         ),
       ),
     );
@@ -286,6 +332,7 @@ class DhikrText extends StatelessWidget {
             TextSpan(text: item.text, style: style(quranFont: item.quranFont)),
           ]),
           textDirection: TextDirection.rtl,
+          textAlign: TextAlign.justify,
         );
       });
 }
@@ -311,7 +358,7 @@ class _PagedView extends StatelessWidget {
                 controller: c.pages,
                 onPageChanged: c.onPageChanged,
                 itemCount: session.items.length,
-                itemBuilder: (_, i) => _DhikrPage(session.items[i]),
+                itemBuilder: (_, i) => DhikrPage(session.items[i]),
               ),
             ),
             if (item.source != null || item.virtue != null) _InfoBar(item),
@@ -340,8 +387,8 @@ class _PagedView extends StatelessWidget {
   }
 }
 
-class _DhikrPage extends StatelessWidget {
-  const _DhikrPage(this.item);
+class DhikrPage extends StatelessWidget {
+  const DhikrPage(this.item, {super.key});
 
   final ReadingItem item;
 
@@ -423,7 +470,7 @@ class _Actions extends StatelessWidget {
               ),
             ),
             FavoriteButton(c.session.current),
-            _ShareButton(c.session.current),
+            ShareButton(c.session.current),
           ],
         ),
       );
@@ -451,8 +498,8 @@ class FavoriteButton extends StatelessWidget {
   }
 }
 
-class _ShareButton extends StatelessWidget {
-  const _ShareButton(this.item);
+class ShareButton extends StatelessWidget {
+  const ShareButton(this.item, {super.key});
 
   final ReadingItem item;
 
@@ -602,7 +649,7 @@ class _DhikrCard extends StatelessWidget {
                     icon: const Icon(Icons.info_outline),
                   ),
                 FavoriteButton(item),
-                _ShareButton(item),
+                ShareButton(item),
               ],
             ),
           ),

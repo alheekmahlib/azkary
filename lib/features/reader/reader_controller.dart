@@ -49,7 +49,10 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
   String get title =>
       collection.title.isEmpty ? 'favorites'.tr : collection.title;
 
-  late bool listMode = _settings.readerListMode;
+  late ReaderMode mode = _settings.readerMode;
+
+  /// اتجاه آخر انتقال، ومنه حركة البطاقات / The last move's direction
+  bool movedForward = true;
 
   final Completer<void> _closed = Completer();
 
@@ -117,8 +120,11 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
     _save();
     update();
     switch (result) {
-      case TapResult.itemCompleted when !listMode:
-        _advance = Timer(advanceDelay, () => goTo(session.nextIncomplete()!));
+      case TapResult.itemCompleted when mode != ReaderMode.list:
+        // قد يعود إلى ذكر فات، وهو مع ذلك تقدّم
+        // It may return to a skipped dhikr, which is still moving on
+        _advance = Timer(
+            advanceDelay, () => goTo(session.nextIncomplete()!, forward: true));
       case TapResult.itemCompleted:
         session.index = session.nextIncomplete()!;
         update();
@@ -138,6 +144,7 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
     _advance?.cancel();
     final wasComplete = session.isComplete;
     session.undo();
+    movedForward = false;
     showDone = false;
     _save();
     if (wasComplete && !_completedBefore) {
@@ -150,6 +157,7 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
   void restart() {
     _advance?.cancel();
     session.restart();
+    movedForward = false;
     showDone = false;
     _completedBefore = _progress.completed().contains(collection.id);
     _save();
@@ -157,9 +165,10 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
     update();
   }
 
-  void goTo(int index) {
+  void goTo(int index, {bool? forward}) {
     if (index < 0 || index >= session.items.length) return;
     _advance?.cancel();
+    movedForward = forward ?? index > session.index;
     session.index = index;
     _showPage(index);
     update();
@@ -177,17 +186,18 @@ class ReaderController extends GetxController with WidgetsBindingObserver {
     update();
   }
 
-  void setListMode(bool value) {
-    if (value == listMode) return;
-    listMode = value;
-    _settings.setReaderListMode(value);
+  void setMode(ReaderMode value) {
+    if (value == mode) return;
+    mode = value;
+    _settings.setReaderMode(value);
     update();
-    if (!value) _showPage(session.index);
+    _showPage(session.index);
   }
 
   bool _moving = false;
 
   void _showPage(int index) {
+    if (mode != ReaderMode.pages) return;
     if (!pages.hasClients) {
       // الصفحات تُبنى في الإطار التالي / The pages are built next frame
       WidgetsBinding.instance.addPostFrameCallback((_) {

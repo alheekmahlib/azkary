@@ -39,6 +39,37 @@ class CounterPanel extends StatelessWidget {
   final double height;
   final VoidCallback onTap;
 
+  @override
+  Widget build(BuildContext context) => InkWell(
+        key: const ValueKey('count-area'),
+        excludeFromSemantics: true,
+        onTap: onTap,
+        child: CounterFace(
+          item: item,
+          count: count,
+          height: height,
+          onTap: onTap,
+        ),
+      );
+}
+
+/// العدد ومربعاته، ويلمسه ما حوله / The count and its squares; the parent taps
+class CounterFace extends StatelessWidget {
+  const CounterFace({
+    super.key,
+    required this.item,
+    required this.count,
+    required this.height,
+    required this.onTap,
+  });
+
+  final ReadingItem item;
+  final int count;
+  final double height;
+
+  /// لقارئ الشاشة / For screen readers
+  final VoidCallback onTap;
+
   bool get _isDone => count >= item.repeat;
 
   String get _hint {
@@ -62,49 +93,45 @@ class CounterPanel extends StatelessWidget {
       hint: _hint,
       onTap: onTap,
       excludeSemantics: true,
-      child: InkWell(
-        key: const ValueKey('count-area'),
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints:
-              BoxConstraints(minHeight: height, minWidth: double.infinity),
-          child: Padding(
-            padding: const EdgeInsets.all(Gaps.l),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(
-                  height: height - 72,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (item.repeat > 1) ...[
-                          Text(
-                            localDigits(count == 0 ? item.repeat : count),
-                            textScaler: TextScaler.noScaling,
-                            style: context.texts.headlineMedium!.copyWith(
-                              fontSize: 72,
-                              height: 88 / 72,
-                              color: count == 0 ? colors.muted : colors.text,
-                            ),
+      child: ConstrainedBox(
+        constraints:
+            BoxConstraints(minHeight: height, minWidth: double.infinity),
+        child: Padding(
+          padding: const EdgeInsets.all(Gaps.l),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                height: height - 72,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (item.repeat > 1) ...[
+                        Text(
+                          localDigits(count == 0 ? item.repeat : count),
+                          textScaler: TextScaler.noScaling,
+                          style: context.texts.headlineMedium!.copyWith(
+                            fontSize: 72,
+                            height: 88 / 72,
+                            color: count == 0 ? colors.muted : colors.text,
                           ),
-                          const SizedBox(width: 28),
-                        ],
-                        _RepeatGrid(repeat: item.repeat, count: count),
+                        ),
+                        const SizedBox(width: 28),
                       ],
-                    ),
+                      _RepeatGrid(repeat: item.repeat, count: count),
+                    ],
                   ),
                 ),
-                const SizedBox(height: Gaps.m),
-                Text(
-                  _hint,
-                  textAlign: TextAlign.center,
-                  style: context.texts.bodySmall,
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(height: Gaps.m),
+              Text(
+                _hint,
+                textAlign: TextAlign.center,
+                style: context.texts.bodySmall,
+              ),
+            ],
           ),
         ),
       ),

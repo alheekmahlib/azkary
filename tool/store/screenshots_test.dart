@@ -169,21 +169,19 @@ final List<_Panel> _panels = [
   _Panel(
       '3-reminders',
       {
-        'ar': ('تذكير مع صلاتك', 'بعد الصلاة التي تختارها، أو في وقت ثابت'),
-        'en': (
-          'Reminders with your prayer',
-          'After the prayer you pick, or at a set time'
-        ),
-        'es': (
-          'Avisos con tu oración',
-          'Tras la oración que elijas o a hora fija'
-        ),
+        'ar': ('تذكير في وقتك', 'لكل ورد وقته الذي تحدده أنت'),
+        'en': ('Reminders at your time', 'Set the time that suits each wird'),
+        'es': ('Avisos a tu hora', 'Elige la hora de cada wird'),
       },
       [
-        _Shot(DateTime(2026, 12, 22, 5, 53), (tester) async {
+        _Shot(DateTime(2026, 12, 22, 6), (tester) async {
           final controller = ReminderController.instance;
           controller.reminders.addAll([
-            for (final (i, wird) in Wird.daily.indexed)
+            for (final (i, wird) in const [
+              Wird.morning,
+              Wird.evening,
+              Wird.sleep,
+            ].indexed)
               controller.draftFor(wird, id: i)..isEnabled = true,
           ]);
         }, home: const RemindersScreen()),
@@ -879,7 +877,6 @@ Future<_Screen> _capture(
     size: device.screen,
     lang: lang,
     now: shot.time,
-    place: cities.search('مكة').first.toPlace(),
     before: () {
       _seedMonth(shot.time, shot.today);
       Get.put(ShellController()).select(shot.tab);

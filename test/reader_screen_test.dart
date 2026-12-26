@@ -1,8 +1,12 @@
 import 'package:azkary/core/routes/app_routes.dart';
+import 'package:azkary/data/content/content_repository.dart';
 import 'package:azkary/data/storage/favorites_repository.dart';
 import 'package:azkary/data/storage/progress_repository.dart';
 import 'package:azkary/data/storage/settings_repository.dart';
+import 'package:azkary/features/library/hisn_screen.dart';
 import 'package:azkary/features/library/shelf_screen.dart';
+import 'package:azkary/features/reader/reader_controller.dart';
+import 'package:azkary/features/reader/reader_screen.dart';
 import 'package:azkary/features/settings/settings_screen.dart';
 import 'package:azkary/features/today/hijri_controller.dart';
 import 'package:azkary/features/today/occasion_strip.dart';
@@ -10,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 import 'screen_harness.dart';
 
@@ -47,6 +52,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('٢ من ٢٤'), findsOneWidget);
     expect(find.text('بقيت مرتان'), findsOneWidget);
+  });
+
+  testWidgets('the dhikr is justified in every layout', (tester) async {
+    for (final mode in ReaderMode.values) {
+      await openApp(tester);
+      await SettingsRepository().setReaderMode(mode);
+      openReader('cat-001');
+      await tester.pumpAndSettle();
+      final text = tester.widget<Text>(find
+          .descendant(of: find.byType(DhikrText), matching: find.byType(Text))
+          .first);
+      expect(text.textAlign, TextAlign.justify, reason: mode.name);
+    }
   });
 
   testWidgets('finishing shows completion, and reopening offers a reread',
@@ -112,13 +130,132 @@ void main() {
 
   testWidgets('list mode counts in place', (tester) async {
     await openApp(tester);
-    await SettingsRepository().setReaderListMode(true);
+    await SettingsRepository().setReaderMode(ReaderMode.list);
     openReader('cat-001');
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('count-0')));
     await tester.pumpAndSettle();
     expect(Get.find<ProgressRepository>().counts('cat-001'), {'hisn-001': 1});
     expect(find.text('اكتمل'), findsOneWidget);
+  });
+
+  group('card stack', () {
+    Finder card(int i) => find.byKey(ValueKey('card-$i'));
+
+    Future<void> openStack(WidgetTester tester) async {
+      await openApp(tester);
+      await SettingsRepository().setReaderMode(ReaderMode.stack);
+      openReader('cat-001');
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a finished card lifts off the one behind', (tester) async {
+      await openStack(tester);
+      expect(card(0), findsOneWidget);
+      expect(card(1), findsNothing);
+      await tester.tapAt(tester.getCenter(card(0)));
+      await tester.pump();
+      // مهلة رؤية الاكتمال ثم بداية الحركة / The pause, then the lift begins
+      await tester.pump(ReaderController.advanceDelay);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 160));
+      expect(card(1), findsOneWidget);
+      expect(tester.getTopLeft(card(0)).dy,
+          lessThan(tester.getTopLeft(card(1)).dy));
+      await tester.pumpAndSettle();
+      expect(card(0), findsNothing);
+      expect(find.text('٢ من ٢٤'), findsOneWidget);
+      expect(Get.find<ProgressRepository>().counts('cat-001'), {'hisn-001': 1});
+
+      // المتكرر يبقى حتى يكتمل / A repeated dhikr stays until complete
+      await tester.tap(card(1));
+      await tester.pumpAndSettle(const Duration(milliseconds: 300));
+      expect(find.text('بقيت مرتان'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('تراجع'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('تراجع'));
+      await tester.pumpAndSettle();
+      expect(card(0), findsOneWidget);
+      expect(card(1), findsNothing);
+      expect(Get.find<ProgressRepository>().counts('cat-001'), isEmpty);
+    });
+
+    testWidgets('dragging sideways moves without counting', (tester) async {
+      await openStack(tester);
+      // أول بطاقة لا شيء قبلها / Nothing comes before the first card
+      await tester.fling(card(0), const Offset(-300, 0), 1000);
+      await tester.pumpAndSettle();
+      expect(card(0), findsOneWidget);
+      await tester.fling(card(0), const Offset(300, 0), 1000);
+      await tester.pumpAndSettle();
+      expect(card(1), findsOneWidget);
+      // سحب قصير يعود / A short drag springs back
+      await tester.drag(card(1), const Offset(40, 0));
+      await tester.pumpAndSettle();
+      expect(card(1), findsOneWidget);
+      await tester.fling(card(1), const Offset(-300, 0), 1000);
+      await tester.pumpAndSettle();
+      expect(card(0), findsOneWidget);
+      expect(Get.find<ProgressRepository>().counts('cat-001'), isEmpty);
+    });
+
+    testWidgets('the last card leads to completion', (tester) async {
+      final single = shipped.categories
+          .firstWhere((c) => c.adhkar.length == 1 && c.adhkar.first.repeat < 4);
+      await openApp(tester);
+      await SettingsRepository().setReaderMode(ReaderMode.stack);
+      openReader(single.id);
+      await tester.pumpAndSettle();
+      for (var i = 0; i < single.adhkar.single.repeat; i++) {
+        await tester.tap(card(0));
+        await tester.pumpAndSettle(const Duration(milliseconds: 300));
+      }
+      expect(find.text('أتممت ${single.title}'), findsOneWidget);
+    });
+
+    testWidgets('is chosen beside the other two and remembered',
+        (tester) async {
+      await openApp(tester);
+      openReader('cat-001');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('حجم الخط وطريقة العرض'));
+      await tester.pumpAndSettle();
+      expect(find.text('ذكر في الصفحة'), findsOneWidget);
+      expect(find.text('قائمة'), findsOneWidget);
+      await tester.tap(find.text('بطاقات مكدّسة'));
+      await tester.pumpAndSettle();
+      expect(card(0), findsOneWidget);
+      expect(SettingsRepository().readerMode, ReaderMode.stack);
+    });
+
+    for (final (size, scale) in [
+      (const Size(320, 568), 1.0),
+      (const Size(320, 568), 2.0),
+      (const Size(390, 844), 2.0),
+      (const Size(844, 390), 1.0),
+      (const Size(844, 390), 2.0),
+      (const Size(1024, 1366), 1.0),
+    ]) {
+      testWidgets('fits $size at ${scale}x', (tester) async {
+        for (final lang in ['ar', 'es']) {
+          await openApp(tester, size: size, textScale: scale, lang: lang);
+          await SettingsRepository().setReaderMode(ReaderMode.stack);
+          openReader('cat-001');
+          await tester.pumpAndSettle();
+          expect(card(0).hitTestable(), findsOneWidget);
+          await tester.tap(find.byIcon(Icons.text_fields));
+          await tester.pumpAndSettle();
+        }
+      });
+    }
+  });
+
+  test('the old list choice is kept', () async {
+    await GetStorage().erase();
+    expect(SettingsRepository().readerMode, ReaderMode.pages);
+    await GetStorage().write('reader_list_mode', true);
+    expect(SettingsRepository().readerMode, ReaderMode.list);
   });
 
   testWidgets('search opens the reader at the dhikr found', (tester) async {
@@ -137,10 +274,42 @@ void main() {
     expect(find.text('١ من ٢٤'), findsOneWidget);
   });
 
+  testWidgets('the Hisn card opens its categories', (tester) async {
+    await openApp(tester);
+    final group = shipped.groups.first.title;
+    // الأبواب في شاشتها، لا في تبويب الأذكار / Only on their own screen
+    expect(find.text(group), findsNothing);
+    expect(find.text('١٣٣ باباً'), findsOneWidget);
+    await tester.tap(find.text('حصن المسلم'));
+    await tester.pumpAndSettle();
+    expect(find.byType(HisnScreen), findsOneWidget);
+    for (final g in shipped.groups) {
+      await tester.scrollUntilVisible(find.text(g.title), 200,
+          scrollable: find.byType(Scrollable).last);
+    }
+    await tester.scrollUntilVisible(find.text(group), -200,
+        scrollable: find.byType(Scrollable).last);
+    await tester.tap(find.text(group));
+    await tester.pumpAndSettle();
+    final first = shipped.categories
+        .firstWhere((c) => c.groupId == shipped.groups.first.id);
+    await tester.tap(find.text(first.title));
+    await tester.pumpAndSettle();
+    expect(countArea, findsOneWidget);
+  });
+
   // أي تجاوز لحدود الشاشة يُفشل الاختبار / Any overflow fails these tests
   testWidgets('unapproved shelves are hidden, approved ones open',
       (tester) async {
-    await openApp(tester);
+    // محتوى لم يُعتمد منه قسم / Content with no shelf approved
+    final none = ContentRepository(
+      groups: shipped.groups,
+      categories: shipped.categories,
+      surahs: shipped.surahs,
+      tib: shipped.tib,
+      adhkar: [for (final c in shipped.categories) ...c.adhkar],
+    );
+    await openApp(tester, content: none);
     expect(find.text('الرقية الشرعية'), findsNothing);
 
     await openApp(tester, content: trial);
@@ -208,6 +377,7 @@ void main() {
           }
           for (final route in [
             AppRoutes.favorites,
+            AppRoutes.hisn,
             AppRoutes.quranDuas,
             AppRoutes.tib,
           ]) {
