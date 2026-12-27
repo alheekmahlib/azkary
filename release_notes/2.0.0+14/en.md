@@ -1,11 +1,11 @@
-Athkary has been redesigned from the ground up:
+Athkary, completely redesigned:
 
-- Today shows the wird for the current time, with colors that change from dawn to day, evening and night.
-- A new reader: count with one tap, undo a mistake, and continue where you stopped.
-- Reminders tied to a prayer or to a fixed time, with prayer times calculated on your device.
-- My wird: build your own awrad and follow what you completed through the Hijri month.
-- Home screen widgets for the current wird and the dua of the day.
-- Search all the adhkar without typing diacritics.
-- The interface is now in Arabic, English and Spanish.
+- Today shows the wird for this moment, in colors that follow the day.
+- New reader: count with a tap, undo, and continue where you stopped.
+- Reminders after a prayer or at a set time.
+- My wird: build your awrad and follow them through the Hijri month.
+- Home screen widgets for the current wird and a daily dua.
+- Search without typing diacritics.
+- Arabic, English and Spanish interface.
 
-Your favourites and reminders move over from the previous version.
+Your favourites and reminders are kept from the previous version.
