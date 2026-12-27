@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -84,7 +84,7 @@
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
-		4A1B98FFE244B147F15A96A1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		4A1B98FFE244B147F15A96A1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4F3C9746B1C686FD62066D2D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		51AC29544979CBE8C02023E8 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		5BF05504BB884C0C6D1D498A /* AzkaryWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AzkaryWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -114,14 +114,14 @@
 		B812453EBFA21973FF14AD2D /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B8E959FB2C5BA7532E94FF63 /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
 		C5124AE532B3498D0861B149 /* AzkaryWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AzkaryWidgets.swift; sourceTree = "<group>"; };
-		C549A2BEE455E7439EB20C3F /* Kufam-VariableFont_wght.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "Kufam-VariableFont_wght.ttf"; path = "../../assets/fonts/Kufam-VariableFont_wght.ttf"; sourceTree = "<group>"; };
+		C549A2BEE455E7439EB20C3F /* Kufam-VariableFont_wght.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; name = "Kufam-VariableFont_wght.ttf"; path = "../../assets/fonts/Kufam-VariableFont_wght.ttf"; sourceTree = "<group>"; };
 		CA16A2CECB05E501565F7AC3 /* ar */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		D4A207A72E4C360100626BA7 /* notification.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; path = notification.aiff; sourceTree = "<group>"; };
 		D4B7A4802A6B4D300051EF93 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		D6FCBE7B49691C368C120389 /* es */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
-		EA030E58A4943173205521D5 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		EA030E58A4943173205521D5 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F0D72E9A30BB50AB8F5CD1A6 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		F4A3A00BEB23AC59A2B1F283 /* UthmanicHafs_V20.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = UthmanicHafs_V20.ttf; path = ../../assets/fonts/UthmanicHafs_V20.ttf; sourceTree = "<group>"; };
+		F4A3A00BEB23AC59A2B1F283 /* UthmanicHafs_V20.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; name = UthmanicHafs_V20.ttf; path = ../../assets/fonts/UthmanicHafs_V20.ttf; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -181,7 +181,6 @@
 				EA030E58A4943173205521D5 /* PrivacyInfo.xcprivacy */,
 				918AD9E5229F2048FB999C22 /* InfoPlist.strings */,
 			);
-			name = AzkaryWidgets;
 			path = AzkaryWidgets;
 			sourceTree = "<group>";
 		};
